@@ -248,4 +248,25 @@ $$('dialog').forEach(d => {
   $$('[data-close]', d).forEach(b => b.addEventListener('click', () => d.close()));
   d.addEventListener('click', ev => { if (ev.target === d) d.close(); });
 });
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Hero video: added only after the page has loaded. Reduced motion or data saver keeps the still picture. */
+const media = $('.hl-media');
+const film = () => {
+  if (calm || navigator.connection?.saveData) return;
+  const wide = matchMedia('(min-width: 768px)'), v = el('video', 'hl-video'), b = el('button', 'hl-toggle');
+  let held = false;
+  v.muted = v.defaultMuted = v.loop = v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
+  b.type = 'button'; b.hidden = true;
+  const label = () => { b.classList.toggle('paused', v.paused); b.setAttribute('aria-label', v.paused ? 'Play background video' : 'Pause background video'); };
+  const play = () => v.play().catch(label);
+  const load = () => { v.classList.remove('on'); v.src = wide.matches ? media.dataset.src16 : media.dataset.src9; if (!held) play(); };
+  v.addEventListener('canplay', () => { v.classList.add('on'); b.hidden = false; label(); });
+  v.addEventListener('play', label); v.addEventListener('pause', label);
+  v.addEventListener('error', () => { v.remove(); b.remove(); });
+  b.addEventListener('click', () => { held = !v.paused; if (held) v.pause(); else play(); });
+  media.append(v, b); load(); wide.addEventListener('change', load);
+  new IntersectionObserver(([e]) => { if (!held) { if (e.isIntersecting) play(); else v.pause(); } }).observe(media);
+};
+if (document.readyState === 'complete') film(); else addEventListener('load', film, { once: true });
 })();
