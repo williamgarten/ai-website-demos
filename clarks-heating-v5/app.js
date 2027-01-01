@@ -27,7 +27,7 @@ const subs=[];const set=p=>{Object.assign(S,p);subs.forEach(f=>f(p))};
  ['scanner','intake','estimate','reviews'].forEach(i=>spy.observe($(i)));
  $$('.svc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
  T.frost($('frost'));
- const typing=e=>document.body.classList.toggle('typing',e.type==='focusin'&&e.target.matches('input[type=text]'));
+ const typing=e=>document.body.classList.toggle('typing',e.type==='focusin'&&e.target.matches('input[type=text],input[type=tel]'));
  addEventListener('focusin',typing);addEventListener('focusout',typing);
  /* phone bar steps aside for the chat and the estimate so it never sits on a field */
  const seen=new Map(),clear=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));$('dock').classList.toggle('away',[...seen.values()].some(Boolean))},{rootMargin:'0px 0px 160px 0px'});
@@ -111,36 +111,58 @@ const STEPS=[
  {k:'urgency',label:'How soon',ask:'How soon do you need us?',opts:['Right away','This week','Just planning']},
  {k:'window',label:'Time',ask:'What time of day works?',opts:['Morning','Afternoon','After hours','Any time']}];
 const show=(k,v)=>k==='equip'?EQ[v]:v;
+const DEMO='Simulated demo — nothing is sent';
 const chat=(()=>{
- const log=$('log'),chips=$('chips'),pane=$('pane');let want='symptom',turn=0;
+ const log=$('log'),chips=$('chips'),pane=$('pane');let want='symptom',turn=0,form=null,who={name:'',tel:''};
  const end=()=>{pane.scrollTop=pane.scrollHeight};
+ const reveal=n=>{pane.scrollTop+=n.getBoundingClientRect().top-pane.getBoundingClientRect().top-14};
  const add=(who,text)=>{const m=el('div','msg '+who,text);log.append(m);end();return m};
- const later=(fn)=>{const id=++turn,d=el('div','msg bot dots');d.append(el('i'),el('i'),el('i'));$$('.dots',log).forEach(n=>n.remove());log.append(d);end();chips.replaceChildren();setTimeout(()=>{d.remove();if(id===turn)fn()},T.reduced.matches?80:520)};
+ /* the name and number live in this variable only, and Start over clears them */
+ const closeForm=()=>{if(form){who={name:form.elements.name.value,tel:form.elements.tel.value};form.remove();form=null}};
+ const later=(fn)=>{closeForm();const id=++turn,d=el('div','msg bot dots');d.append(el('i'),el('i'),el('i'));$$('.dots',log).forEach(n=>n.remove());log.append(d);end();chips.replaceChildren();setTimeout(()=>{d.remove();if(id===turn)fn()},T.reduced.matches?80:520)};
  const setChips=(list,hot)=>{chips.replaceChildren(...list.map(t=>{const b=el('button',t===hot?'hot':'',t);b.type='button';b.addEventListener('click',()=>user(t));return b}));end()};
  const slots=()=>{$('slots').replaceChildren(...STEPS.map(s=>{const b=el('button',S[s.k]?'on':'');b.type='button';b.append(el('small','',s.label),el('b','',S[s.k]?show(s.k,S[s.k]):'Not set'));b.append(el('span','vh',S[s.k]?'. Change':'. Answer now'));
   b.addEventListener('click',()=>{set({[s.k]:null,code:null});want=s.k;later(()=>{add('bot',s.ask);setChips(s.opts)})});return b}))};
- const next=lead=>{const s=STEPS.find(s=>!S[s.k]);want=s?s.k:'confirm';
+ const next=(lead,focus)=>{const s=STEPS.find(s=>!S[s.k]);want=s?s.k:'contact';
   if(s){add('bot',(lead?lead+' ':'')+s.ask);setChips(s.opts)}
-  else{add('bot',`${lead?lead+' ':''}Here's what I have: ${S.symptom.toLowerCase()}, ${EQ[S.equip].toLowerCase()}, ${S.area}, ${S.urgency.toLowerCase()}, ${S.window.toLowerCase()}. Send it?`);setChips(['Send request','Start over'],'Send request')}};
+  else{add('bot',`${lead?lead+' ':''}Here's what I have: ${S.symptom.toLowerCase()}, ${EQ[S.equip].toLowerCase()}, ${S.area}, ${S.urgency.toLowerCase()}, ${S.window.toLowerCase()}. Who do we ask for, and what's a good number?`);contact(focus)}};
+ /* last step before any request wraps up: a name and a number to call back */
+ const nameBad=v=>v.trim()?'':'Put in a name so we know who to ask for.';
+ const digits=v=>v.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+ const telBad=v=>{const d=digits(v);return!v.trim()?'Put in a number we can call back.':!/^[\d\s().+-]+$/.test(v)||d.length!==10?'That needs to be 10 digits, area code first.':/^[01]/.test(d)?'Area codes don\'t start with 0 or 1. Check the number.':''};
+ const contact=focus=>{
+  const f=el('form','contact');f.noValidate=true;f.autocomplete='off';f.setAttribute('aria-label','Name and callback number');
+  const field=(key,type,label,max,bad)=>{const d=el('div','cf'),l=el('label','',label),i=el('input'),e=el('p','cf-err');
+   i.id='c-'+key;i.name=key;i.type=type;i.maxLength=max;i.value=who[key];i.required=true;i.autocomplete='off';l.htmlFor=i.id;e.id=i.id+'-err';e.setAttribute('aria-live','polite');i.setAttribute('aria-describedby',e.id);
+   const check=()=>{const m=bad(i.value);if(e.textContent!==m)e.textContent=m;m?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid');return!m};
+   i.addEventListener('input',()=>{if(i.hasAttribute('aria-invalid'))check()});d.append(l,i,e);f.append(d);return{i,check}};
+  f.append(el('span','badge',DEMO));
+  const n=field('name','text','Your name',60,nameBad),t=field('tel','tel','Callback number',24,telBad);n.i.autocapitalize='words';t.i.placeholder='(860) 555-0123';
+  const b=el('button','btn pri','Send request');b.type='submit';f.append(b);
+  f.addEventListener('submit',e=>{e.preventDefault();const bad=[n,t].filter(x=>!x.check());if(bad.length){bad[0].i.focus();return}
+   const name=n.i.value.trim().replace(/\s+/g,' '),tel=digits(t.i.value).replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3');
+   later(()=>{who={name,tel};const m=add('bot',`Okay, ${name}. The number to call back is ${tel}.`);book();reveal(m)});pane.focus({preventScroll:true})});
+  form=f;log.after(f);setChips(['Start over']);reveal(f);if(focus)n.i.focus({preventScroll:true})};
  const book=()=>{const code='CH-'+(1000+Math.floor(Math.random()*9000));want='done';set({code});
-  const t=el('div','tix'),h=el('header');h.append(el('b','','Service request · Demo'),el('span','',code));const dl=el('dl');
+  const t=el('div','tix'),h=el('header');h.append(el('b','','Service request'),el('span','',code));const dl=el('dl');
+  [['Name',who.name],['Callback number',who.tel]].forEach(([k,v])=>{const d=el('div');d.append(el('dt','',k),el('dd','',v));dl.append(d)});
   STEPS.forEach(s=>{const d=el('div');d.append(el('dt','',s.label),el('dd','',show(s.k,S[s.k])));dl.append(d)});
-  const a=el('a','tk-call',`Call ${PHONE}`);a.href=TEL;t.append(h,dl,el('p','','This one\'s a demo, so nothing was sent. If you need heat today, pick up the phone.'),a);log.append(t);setChips(['See the ballpark estimate','Start over'])};
- const restart=()=>{set({symptom:null,equip:null,area:null,urgency:null,window:null,code:null});later(()=>next('Okay, starting over.'))};
+  const a=el('a','tk-call',`Call ${PHONE}`);a.href=TEL;t.append(h,el('span','badge',DEMO),dl,el('p','','If you need heat today, pick up the phone.'),a);log.append(t);setChips(['See the ballpark estimate','Start over'])};
+ const restart=()=>{closeForm();who={name:'',tel:''};log.replaceChildren();$('say').value='';set({symptom:null,equip:null,area:null,urgency:null,window:null,code:null});later(()=>next('Okay, starting over.'))};
  function user(text){text=text.trim();if(!text)return;
   if(text==='See the ballpark estimate'){go('calc');return}
   add('me',text);
   if(HAZARD.test(text)){later(()=>{const m=add('bot warn','');m.append('Get everybody out of the house now. Leave the switches alone, and call ');const a=el('a','','911');a.href='tel:911';m.append(a,' from outside. The heat can wait.');setChips(['Everybody\'s safe, keep going'])});return}
   if(/^start over/i.test(text)){restart();return}
-  if(want==='confirm'&&/send|lock|\byes\b|yep|sure|\bok|book|confirm|go ahead/i.test(text)){later(()=>{add('bot','All set.');book()});return}
   const got=parse(text);
   if(want==='done'){if(!Object.keys(got).length){later(()=>{add('bot',`That one's written down as ${S.code}. Start over for a new one, or call the shop at ${PHONE}.`);setChips(['See the ballpark estimate','Start over'])});return}got.code=null}
   const had=Object.keys(got).length;
+  if(want==='contact'&&!had&&!/keep going/i.test(text)){later(()=>{add('bot','I just need your name and a number. Put them in the two boxes here.');contact(true)});return}
   /* an unmatched answer still counts for the open questions where any words will do */
   if(!got[want]&&!/keep going/i.test(text)&&(want==='symptom'||want==='area')&&(!had||want==='area'&&!got.symptom)&&text.length>2&&text.length<60)got[want]=text[0].toUpperCase()+text.slice(1);
   const any=Object.keys(got).length;set(got);
   const tip=got.symptom==='Leaking'&&(got.equip||S.equip)==='water'?'If you can reach it safely, shut the cold water valve above the tank.':got.symptom==='No heat'?'Okay. Check the red switch by the cellar stairs while you wait.':any?'Got it, I wrote that down.':/keep going/i.test(text)?'Good. Back to your request.':'I didn\'t catch that one. You can tap an answer too.';
-  later(()=>next(tip))}
+  later(()=>next(tip,true))}
  $('sayForm').addEventListener('submit',e=>{e.preventDefault();const v=$('say').value;$('say').value='';user(v)});
  subs.push(slots);slots();
  add('bot','Hi, this is the Clark\'s Heating demo chat. What\'s it doing? Tap one or type it out.');setChips(STEPS[0].opts);
@@ -157,7 +179,7 @@ const chat=(()=>{
   {t:{symptom:'Needs a cleaning',equip:'furnace',urgency:'Just planning'},l:[['You','I\'d like to get my furnace cleaned. Nothing\'s wrong with it.'],['Desk','Easy one. Changed the filter lately? Any new noises?'],['You','New filter last month. No noises.'],['Desk','Okay. Furnace, needs a cleaning, no rush. Want to put it on a request?']]}];
  let run=0,mode='idle',rec=null,found=null,level=0,mic=null;
  const M=m=>{mode=m;ptt.setAttribute('aria-pressed',m==='listen');$('pttIcon').setAttribute('href',m==='listen'||m==='call'?'#i-stop':'#i-mic');$('pttLabel').textContent=m==='listen'?'Stop':m==='call'?'Stop the message':SR?'Start talking':'Play a sample message'};
- const line=(who,text,cls='')=>{$('vLog').querySelector('.v-empty')?.remove();const p=el('p',(who==='Desk'?'desk-l ':'')+cls);const s=el('span','',text);p.append(el('b','',who==='Desk'?'Chat with us':who),s);vlog.append(p);vlog.scrollTop=vlog.scrollHeight;return s};
+ const line=(who,text,cls='')=>{$('vLog').querySelector('.v-empty')?.remove();const p=el('p',(who==='Desk'?'desk-l ':'')+cls);const s=el('span','',text);p.append(el('b','',who==='Desk'?'Clark\'s Heating':who),s);vlog.append(p);vlog.scrollTop=vlog.scrollHeight;return s};
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const speak=text=>new Promise(r=>{if(!$('speak').checked||!window.speechSynthesis){r(false);return}const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=1.04;let k;const fin=ok=>{clearTimeout(k);r(ok)};u.onend=()=>fin(true);u.onerror=()=>fin(false);k=setTimeout(()=>fin(false),text.length*95+2500);speechSynthesis.cancel();speechSynthesis.speak(u)});
  const hush=()=>{run++;window.speechSynthesis?.cancel();if(rec){rec.onend=rec.onresult=rec.onerror=null;try{rec.abort()}catch{}rec=null}closeMic();M('idle')};
