@@ -180,6 +180,7 @@
  ]
 }
 </script>
+<style>.hl-frame{position:relative;margin:24px auto 0;max-width:1060px;border-radius:14px;overflow:hidden;aspect-ratio:16/10;border:1px solid rgba(0,20,135,.26);box-shadow:0 12px 30px rgba(15,23,42,.12);background:#0f172a;}@media(min-width:768px){.hl-frame{aspect-ratio:16/7;}}.hl-frame .hl-poster,.hl-frame .hl-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:54% 46%;filter:brightness(.92) contrast(1.08) saturate(.90);display:block;}.hl-frame .hl-video{opacity:0;transition:opacity .6s ease;}.hl-frame::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(120deg, rgba(0,20,135,.58) 0%, rgba(0,20,135,.18) 60%, rgba(15,23,42,.36) 100%);pointer-events:none;}.hl-cap{position:absolute;left:14px;bottom:12px;z-index:2;color:#fff;font-size:13px;font-weight:600;letter-spacing:.01em;background:rgba(15,23,42,.74);padding:5px 11px;border-radius:999px;backdrop-filter:blur(4px);}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -191,7 +192,7 @@
 <path d="M392 120c34-32 66-54 118-58 18-1 36-2 54-2v60zM584 60c62-1 116 2 148 10 32 9 62 26 90 50H584z" fill="#D9DFEC" stroke="#001487" stroke-width="5" stroke-linejoin="round"/>
 <path d="M574 120v104M368 124c-6 40-2 76 10 102M826 122c-8 34-26 48-34 64" fill="none" stroke="#7886AB" stroke-width="4"/><path d="M596 148h40M400 148h36" stroke="#001487" stroke-width="7" stroke-linecap="round"/>
 <circle cx="116" cy="164" r="16" fill="#fff" stroke="#001487" stroke-width="6"/><path d="M78 206h74M1060 210h62" stroke="#A9B4CC" stroke-width="14" stroke-linecap="round"/>
-<g stroke="#001487" stroke-width="7"><circle cx="266" cy="222" r="47" fill="#1E2747"/><circle cx="266" cy="222" r="30" fill="#fff"/><circle cx="266" cy="222" r="14" fill="#A9B4CC"/><circle cx="922" cy="222" r="47" fill="#1E2747"/><circle cx="922" cy="222" r="30" fill="#fff"/><circle cx="922" cy="222" r="14" fill="#A9B4CC"/></g></svg></section>
+<g stroke="#001487" stroke-width="7"><circle cx="266" cy="222" r="47" fill="#1E2747"/><circle cx="266" cy="222" r="30" fill="#fff"/><circle cx="266" cy="222" r="14" fill="#A9B4CC"/><circle cx="922" cy="222" r="47" fill="#1E2747"/><circle cx="922" cy="222" r="30" fill="#fff"/><circle cx="922" cy="222" r="14" fill="#A9B4CC"/></g></svg><div class="hl-frame hl-media" data-src16="./hero/repair-bay-16x9.mp4" data-src9="./hero/repair-bay-16x9.mp4"><img class="hl-poster" src="./hero/repair-bay-poster-16x9.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><span class="hl-cap">West Hartford family auto body & mechanical since 1958</span></div></section>
 <section class="book" id="book" aria-labelledby="h-book"><div class="wrap"><h2 id="h-book">Start your estimate</h2><form id="book-form" novalidate>
 <div class="kind" role="radiogroup" aria-label="What kind of work?"><label class="chip"><input type="radio" name="kind" value="body" checked><span>Body damage</span></label><label class="chip"><input type="radio" name="kind" value="mech"><span>Mechanical service</span></label></div>
 <div data-panel="body" class="dmg"><svg id="car" viewBox="0 0 300 560" aria-hidden="true" focusable="false"><g fill="#1E2747"><rect x="22" y="104" width="26" height="76" rx="9"/><rect x="252" y="104" width="26" height="76" rx="9"/><rect x="22" y="392" width="26" height="76" rx="9"/><rect x="252" y="392" width="26" height="76" rx="9"/></g>
@@ -216,5 +217,6 @@
 <form class="ask" id="ask" autocomplete="off"><label class="vh" for="ask-in">Type a message</label><input id="ask-in" type="text" maxlength="240" placeholder="Type your question"><button type="submit" class="btn" aria-label="Send message"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 <p class="note">Automatic replies in a demo preview. Nothing is sent.</p>
 </dialog>
+<script>(function(){var box=document.querySelector('.hl-media');if(!box)return;if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(navigator.connection&&navigator.connection.saveData)return;var go=function(){var desk=window.matchMedia('(min-width:768px)').matches;var src=desk?box.dataset.src16:box.dataset.src9;if(!src)return;var v=document.createElement('video');v.className='hl-video';v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.setAttribute('aria-hidden','true');v.src=src;v.addEventListener('canplay',function(){v.style.opacity='1';},{once:true});box.appendChild(v);var p=v.play();if(p&&p.catch)p.catch(function(){});};if(document.readyState==='complete'){setTimeout(go,200);}else{window.addEventListener('load',function(){setTimeout(go,200);},{once:true});}})();</script>
 </body>
 </html>
