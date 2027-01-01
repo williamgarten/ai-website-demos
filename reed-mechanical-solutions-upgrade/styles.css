@@ -199,3 +199,7 @@ h3{font-size:1.1rem}
 .care dl{grid-template-columns:1fr 1fr;gap:2rem 4rem}.foot .g{grid-template-columns:1fr auto;align-items:center}}
 @media(min-width:60rem){.hero .wrap{grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center;padding-block:3rem 3.5rem}.dial{width:21rem}
 .faq .wrap{grid-template-columns:1fr 2fr;gap:4rem}}
+
+/* phone header: the logo and the phone number always fit side by side, also while the font or the logo is missing */
+@media(max-width:30rem){.top .wrap{gap:1rem}.top .logo-text{min-width:0;font-size:1.2rem}.top .tel small{white-space:normal}}
+@media(max-width:22.4rem){.top .wrap{gap:.75rem}.top .logo-text{font-size:1rem}.top .tel small{font-size:.88rem}}

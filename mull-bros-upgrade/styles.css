@@ -176,3 +176,8 @@ button{cursor:pointer}
 .own .cta .btn{margin-top:1.5rem}
 .own .ow-foot{background:var(--ow-hero);color:var(--ow-hero-ink);padding:1.75rem 0}
 @media(min-width:48rem){.own .ba,.own .calc,.own .cols{grid-template-columns:1fr 1fr}.own .calc{gap:4rem}.own .cols.three{grid-template-columns:repeat(3,1fr)}.own .fix>div{grid-template-columns:1fr 1fr}}
+
+/* phone header: the logo and the phone number always fit side by side, also while the font or the logo is missing */
+@media(max-width:47.99rem){.top .wrap>a:first-child{flex:0 1 15rem;min-width:0}.top img{display:block;width:100%;max-width:none}.tt{flex:none}}
+@media(max-width:26rem){.top .wrap{gap:.75rem}.tt{font-size:1.25rem}}
+@media(max-width:22.4rem){.tt{font-size:1.15rem}.top .logo-text{font-size:1.2rem}}

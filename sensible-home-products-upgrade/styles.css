@@ -200,3 +200,6 @@ body{font-size:1rem;line-height:1.6}
 .rail .wrap{grid-template-columns:auto auto auto auto;align-items:end}
 .work .wrap{grid-template-columns:1fr 2.2fr;gap:4rem}.intro{position:sticky;top:2rem;align-self:start}
 .quote>.wrap{grid-template-columns:1fr 2.2fr;gap:4rem;padding-block:4.5rem}}
+
+/* phone header: the logo and the phone number always fit side by side, also while the font or the logo is missing */
+@media(max-width:22.4rem){.top .wrap{gap:.5rem}.top img{height:2.7rem}.top .logo-text{font-size:1.1rem}.top .tel{gap:.3rem;padding:.6rem .5rem;font-size:.88rem}}

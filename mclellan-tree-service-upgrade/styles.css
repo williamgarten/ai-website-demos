@@ -187,3 +187,6 @@ body{font-size:1.1875rem;line-height:1.5}
 .mulch .wrap{grid-template-columns:1fr 1fr;gap:5rem}.qs{grid-template-columns:repeat(3,1fr);gap:3rem}.step{padding:1.7rem 2rem}
 .hero .wrap{padding-top:2.6rem;z-index:1}.top img{height:6rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* phone header: the logo and the phone number always fit side by side, also while the font or the logo is missing */
+@media(max-width:22.4rem){.top .wrap{gap:.6rem}.top .tel{font-size:1.05rem}.tc p{font-size:.95rem}}

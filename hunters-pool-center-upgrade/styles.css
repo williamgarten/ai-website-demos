@@ -115,3 +115,6 @@ h2{font-size:clamp(1.9rem,5vw,3.1rem)}
 @media(min-width:900px){.top nav{display:flex}.hero{padding:20px 34px 46px}.pool{min-height:560px;border-width:16px;border-radius:60px 60px 60px 260px}.hero-in{padding:40px 60px 70px 92px}.float{width:330px;right:60px;bottom:40px}}
 /* owner */
 .ow-bar img{height:58px}.ow-hero{border-radius:0 0 0 110px}.ow-calc{background:#dcf4fa}.ow-ask{background:#0b3f9e;color:#fff}.ow-ask .fine{opacity:1}.ba img{border-radius:20px;border:0;box-shadow:0 0 0 1px #a9c0d6}
+
+/* phone header: the logo and the phone number always fit side by side, also while the font or the logo is missing */
+@media(max-width:360px){.top .wrap{gap:14px}.top .logo-text{font-size:1.15rem}}

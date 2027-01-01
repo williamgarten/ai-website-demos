@@ -283,3 +283,6 @@ h1,h2,h3{font-weight:800;letter-spacing:-.015em}
 @media(min-width:768px){.hl-media{position:absolute;inset:0;height:auto}.hl-poster,.hl-video{object-position:50% 62%}.hl-media::after{background:linear-gradient(90deg,#00143C 10%,rgb(0 20 60/.84) 40%,rgb(0 20 60/.06) 70%),linear-gradient(0deg,rgb(0 20 60/.9),transparent 24%)}.hl-toggle{right:24px;top:24px}
 .hero-grid{position:relative;min-height:clamp(540px,70svh,680px);padding-top:48px;padding-bottom:120px;pointer-events:none}.hero-copy{max-width:min(560px,54%);pointer-events:auto}
 .guide-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:center;margin-bottom:32px}.guide-top .head,.guide-top .hero-art{margin-bottom:0}}
+
+/* phone header: the logo and the phone number always fit side by side, also while the font or the logo is missing */
+@media(max-width:360px){.top .logo-text{font-size:17px}.brand{padding-right:10px}.top-tel{padding-left:10px}.top-tel a{font-size:18px}}
