@@ -33,5 +33,6 @@ Nothing is sent. Requests are stored in this browser's `localStorage` under `dem
 
 - **`*-v2` sites:** `ai-website-agency-blitz/v5-generator` writes the hooks and the two legal pages.
 - **`*-upgrade` sites and `clarks-heating-v5`:** run `node tools/consent-rollout.mjs` from this repo after replacing any of them. It edits the files in place, is safe to re-run, and doesn't touch videos or images. Pass a folder to patch source copies instead. Preview from this repo, since the sites need `../consent/`.
+- **Self-booking:** run `node tools/booking-rollout.mjs` after the consent rollout. See `booking/README.md`.
 - **Check everything:** `PPTR=<node_modules with puppeteer-core> node tools/consent-check.mjs`
 - **Retake the seven swapped "after" pictures:** `PPTR=... node tools/after-shots.mjs`

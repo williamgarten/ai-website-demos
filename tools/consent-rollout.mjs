@@ -41,6 +41,8 @@ function facts(html) {
 
 const HOOK = /<script type="application\/json" id="site-consent">[\s\S]*?<\/script>\n<script src="[^"]*consent\/consent\.js" defer><\/script>\n/g;
 const hook = (f, page) => `<script type="application/json" id="site-consent">${JSON.stringify({ slug, page, ...f }).replace(/</g, '\\u003c')}</script>\n<script src="../${page === 'home' ? '' : '../'}consent/consent.js" defer></script>\n`;
+/* ../booking hooks belong on the customer and owner pages only (see tools/booking-rollout.mjs) */
+const BOOKING = /<script type="application\/json" id="site-booking">[\s\S]*?<\/script>\n<script src="[^"]*booking\/booking\.js" defer><\/script>\n/g;
 const legal = up => `<span data-legal> · <a href="${up}privacy/">Privacy Policy</a> · <a href="${up}sms-terms/">SMS Terms</a></span>`;
 const LEGAL = /<span data-legal>.*?<\/span>/g;
 const CHAT = '<div data-consent-chat></div>\n';
@@ -64,7 +66,7 @@ const COPY = {
 function legalPages(dir, owner, f, put) {
   for (const [page, title, key] of [['privacy', 'Privacy Policy', 'privacy'], ['sms-terms', 'SMS Terms', 'smsTerms']]) {
     const name = f.business.replace(/&/g, '&amp;');
-    let h = owner.replace(HOOK, '').replace(/<script src="owner\.js" defer><\/script>/, () => hook(f, page).trimEnd()).replace('href="owner.css"', 'href="../owner/owner.css"');
+    let h = owner.replace(HOOK, '').replace(BOOKING, '').replace(/<script src="owner\.js" defer><\/script>/, () => hook(f, page).trimEnd()).replace('href="owner.css"', 'href="../owner/owner.css"');
     h = h.replace(/<title>.*?<\/title>/, () => `<title>${title}: ${name}</title>`).replace(/(<meta name="description" content=")[^"]*/, (_, a) => `${a}${title} for the ${name} demo site.`);
     h = h.replace(/<main id="main">[\s\S]*<\/main>/, () => `<main id="main"><div class="wrap"><div data-consent-doc="${key}"><noscript><p>This page needs JavaScript. Call ${f.phone} instead.</p></noscript></div></div></main>`);
     if (!h.includes('data-consent-doc') || !h.includes('id="site-consent"')) fail(page + ' page is missing its hooks');

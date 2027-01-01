@@ -35,7 +35,7 @@ function rich(node, text, plain) {
 }
 
 /* ---------- Forms ---------- */
-const forms = new WeakMap();
+const forms = new WeakMap(), extras = new WeakMap();
 const validEmail = v => /^[^\s@,;]+@[^\s@,;.]+(\.[^\s@,;.]+)*\.[^\s@,;.]{2,}$/.test(v);
 
 function build(form) {
@@ -116,9 +116,11 @@ function submit(form, ok = true) {
   const bad = f.check();
   if (!ok) return false;
   if (bad) { bad.focus(); return false; }
-  const lead = f.lead();
+  const more = extras.has(form) ? extras.get(form)() : null; /* false = an add-on isn't ready, and has said why */
+  if (more === false) return false;
+  const lead = { ...f.lead(), ...more };
   try { localStorage.setItem(KEY, JSON.stringify([lead, ...stored()].slice(0, 50))); } catch {}
-  setTimeout(() => confirmAs(form, lead));
+  setTimeout(() => { confirmAs(form, lead); document.dispatchEvent(new CustomEvent('consent:lead', { detail: { form, lead } })); });
   return lead;
 }
 const stored = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch { return []; } };
@@ -198,6 +200,7 @@ function setUpDoc() {
 }
 
 /* ---------- Owner page ---------- */
+let moreRows = null, redraw = () => {};
 function setUpOwner() {
   const host = document.querySelector('[data-consent-owner]'); if (!host) return;
   const O = T.owner, L = O.labels, list = el('ul', 'cx-leads'), none = el('p', 'cx-box', O.empty), clear = el('button', 'cx-btn', O.clear); clear.type = 'button';
@@ -206,11 +209,11 @@ function setUpOwner() {
   const card = (l, sample) => {
     const li = el('li', 'cx-lead'), log = el('details'), tick = v => v ? L.checked : L.unchecked;
     li.append(el('p', 'cx-tag' + (sample ? '' : ' cx-own'), sample ? O.sampleTag : O.browserTag), el('h4', '', l.name),
-      rows([[L.preference, l.preference], [L.sms, l.sms ? L.yes : L.no], [L.newsletter, l.newsletter ? L.yes : L.no], [L.phone, l.phone], [L.email, l.email || L.noEmail]]));
+      rows([...(moreRows ? moreRows(l) : []), [L.preference, l.preference], [L.sms, l.sms ? L.yes : L.no], [L.newsletter, l.newsletter ? L.yes : L.no], [L.phone, l.phone], [L.email, l.email || L.noEmail]]));
     log.append(el('summary', '', L.log), rows([[L.time, when(l.time)], [L.boxes, `${L.sms}: ${tick(l.sms)}. ${L.newsletter}: ${tick(l.newsletter)}.`], [L.version, l.version], [L.url, l.url], [L.ip, O.ipNote], [L.agent, l.agent]]));
     li.append(log); return li;
   };
-  const draw = () => {
+  const draw = redraw = () => {
     const mine = stored(), home = new URL('../', location.href).href;
     none.hidden = mine.length > 0; clear.hidden = !mine.length;
     list.replaceChildren(...mine.map(l => card(l)), ...O.samples.map(l => card({ ...l, time: Date.now() - l.hoursAgo * 36e5, version: T.version, url: home, agent: O.sampleAgent }, true)));
@@ -307,6 +310,10 @@ window.SiteConsent = {
   /* for forms a site builds later in script. Forms already in the HTML are found on their own */
   attach: form => { if (T) build(form); else ready.then(() => build(form), () => {}); },
   submit, t, greet, bot, answer, adapt,
+  /* for add-ons such as ../booking/booking.js. extend: fn returns extra fields to save with the request, or false to hold it back.
+     addRows: fn(lead) returns extra [label, value] rows for the owner's leads */
+  extend: (form, fn) => { extras.set(form, fn); },
+  addRows: fn => { moreRows = fn; redraw(); },
   /* "text you at (860) 555-0100", "email you at a@b.com" */
   reach: l => `${l.preference.toLowerCase()} you at ${l.preference === 'Email' ? l.email : l.phone}`
 };

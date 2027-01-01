@@ -1,0 +1,96 @@
+{
+  "version": "2027-01-01.1",
+  "calendar": {
+    "businessDays": 10,
+    "windows": [
+      { "id": "8-11", "label": "8–11 a.m.", "start": 8 },
+      { "id": "11-2", "label": "11 a.m.–2 p.m.", "start": 11 },
+      { "id": "2-5", "label": "2–5 p.m.", "start": 14 }
+    ],
+    "takenFirstDays": 0.6,
+    "takenLastDays": 0.2
+  },
+  "defaults": { "on": true, "approval": false },
+  "customer": {
+    "title": "Pick a time",
+    "intro": "Choose the service, a day and an open arrival window.",
+    "tag": "Sample calendar",
+    "tagNote": "Open and taken times are made up for this demo.",
+    "service": "What do you need?",
+    "day": "Which day?",
+    "window": "Arrival window",
+    "windowHint": "Pick a day to see its open arrival windows.",
+    "open": "open",
+    "full": "Full",
+    "windowOpen": "Open",
+    "windowTaken": "Taken",
+    "who": "Your details",
+    "name": "Your name",
+    "phone": "Phone number",
+    "submit": "Confirm this time",
+    "submitApproval": "Ask for this time",
+    "emergency": "Is it an emergency? Don't wait for a time slot.",
+    "callNow": "Call now",
+    "chosen": "You picked {day}, {window}",
+    "byPhone": "{service} is scheduled by phone, not online.",
+    "noTimes": "No online times are open right now.",
+    "errors": {
+      "service": "Pick a service.",
+      "slot": "Pick a day and an open arrival window.",
+      "window": "Pick an open arrival window.",
+      "gone": "That time was just taken. Pick another one.",
+      "name": "Add your name so we know who to ask for.",
+      "phone": "Add a 10-digit phone number."
+    },
+    "done": {
+      "title": "You picked a time",
+      "labels": { "service": "Service", "day": "Day", "window": "Arrival window", "status": "Status", "name": "Name", "phone": "Phone" },
+      "booked": "Booked on the sample calendar",
+      "pending": "Waiting for approval on the sample calendar",
+      "nextBooked": "On the live site, this time would now be held on [Business]'s calendar.",
+      "nextPending": "On the live site, [Business] would approve this time before it's final.",
+      "again": "Pick another time"
+    },
+    "replace": [
+      ["We call back to set the time.", "You choose the arrival window."],
+      ["We'd call to set a time to look at it.", "Choose an arrival window below."],
+      ["Saturday visits are mornings only. The office calls to confirm every time.", "Choose an open arrival window below."],
+      ["These are the next five working days. Choose one and we'll call to confirm it.", "Choose an open arrival window."],
+      ["Then you're done, and we call to confirm.", "Then you're done."],
+      ["We'll call to confirm.", "You choose the arrival window."],
+      ["We call back to confirm a time and answer your questions.", "You choose the arrival window."],
+      ["We call you back to confirm.", "You choose the arrival window."],
+      ["Fill in all three and we call you to set it up.", "Fill in all three to pick your visit."],
+      ["We call to confirm.", "You choose the arrival window."]
+    ]
+  },
+  "owner": {
+    "title": "Let customers book themselves (optional add-on)",
+    "price": "Add-on — ask William",
+    "intro": "Customers choose a service, a day and an open arrival window on your site, without a phone call. It's an upgrade tier on top of the monthly plan. Leave it off and the rest of the site works the same.",
+    "toggle": "Self-booking on the customer page",
+    "on": "On",
+    "off": "Off",
+    "stateOn": "Customers can pick a time on the customer page.",
+    "stateOff": "The time picker is hidden on the customer page.",
+    "view": "See it on the customer page",
+    "settingsTitle": "You decide what can be booked",
+    "settingsIntro": "Try these. They change the sample calendar on the customer page in this browser.",
+    "windows": "Arrival windows customers can book",
+    "jobs": "Job types customers can book",
+    "approval": "Require my approval before a time is confirmed",
+    "approvalNote": "Customers see \"Waiting for approval\" instead of \"Booked\".",
+    "nothingOpen": "Nothing is bookable with these settings, so customers are asked to call.",
+    "syncTitle": "Syncs with your real calendar",
+    "sync": "On the live site, the add-on reads and writes the calendar you already use, so customers only see times you have open.",
+    "calendars": ["Google Calendar", "Housecall Pro", "ServiceTitan", "Jobber"],
+    "assistantTitle": "An assistant watches the schedule",
+    "assistant": [
+      ["Fills cancellations", "When a job drops off, it offers the open time to customers who are waiting."],
+      ["Prevents double-booking", "A window closes as soon as it's taken, online or on your own calendar."],
+      ["Sends reminders", "Customers get a reminder before the visit, by the method they chose."],
+      ["Flags anything odd", "Back-to-back jobs too far apart, a repeat booking or a strange note goes to the office to check."]
+    ],
+    "demoNote": "In this demo the calendar is a sample and nothing syncs. Times you book on the customer page show up under Leads on this page."
+  }
+}

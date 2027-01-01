@@ -158,7 +158,8 @@ new MutationObserver(() => {
   const f = form.elements, tree = $('#bk-tree').value, town = f['bk-town'].value.trim();
   const job = { 'Take a tree down': 'I need a tree taken down', 'Clean up a fallen tree': 'I have a fallen tree to clean up', 'Grind a stump': 'I have a stump to grind', 'Not sure, come look': "I'd like you to come look at a tree" }[picked('service')];
   const soon = { 'Right away': 'right away', 'This week': 'this week', 'Whenever you can': 'whenever you can' }[picked('when')];
-  $('#bub').textContent = `Hi, it's ${f.name.value.trim()}. ${job}${tree ? ` (${tree.toLowerCase()})` : ''}, ${soon}. ${picked('window')} are good.${town ? ` I'm at ${town}.` : ''} Please ${picked('reach').toLowerCase()} me at ${pretty(f.phone.value)}.`.replace('Early evening are', 'Early evening is');
+  const slot = picked('sb_window') && `${picked('sb_day')}, ${picked('sb_window')}`;
+  $('#bub').textContent = `Hi, it's ${f.name.value.trim()}. ${job}${tree ? ` (${tree.toLowerCase()})` : ''}${slot ? `. I picked ${slot.replace(/\.$/, '')}.` : `, ${soon}. ${picked('window')} are good.`}${town ? ` I'm at ${town}.` : ''} Please ${picked('contact_preference').toLowerCase()} me at ${pretty(f.phone.value)}.`.replace('Early evening are', 'Early evening is');
   $('#copied').textContent = '';
 }).observe(done, { attributes: true, attributeFilter: ['hidden'] });
 $('#copy').addEventListener('click', async () => {
