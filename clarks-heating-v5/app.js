@@ -1,5 +1,5 @@
 /* Clark's Heating · page behaviour. Everything runs in this tab: nothing is sent or booked.
-   ../consent/consent.js supplies the consent and AI-disclosure wording and keeps finished demo requests in this browser. */
+   ../consent/consent.js supplies the consent and disclosure wording and keeps finished demo requests in this browser. */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -166,7 +166,7 @@ const chat=(()=>{
   later(()=>next(tip,true))}
  $('sayForm').addEventListener('submit',e=>{e.preventDefault();const v=$('say').value;$('say').value='';user(v)});
  subs.push(slots);slots();
- /* the chat opens once the AI disclosure above it is showing */
+ /* the chat opens once the disclosure above it is showing */
  SiteConsent.ready.then(()=>{if(!log.children.length){add('bot',SiteConsent.greet('What\'s it doing? Tap one or type it out.'));setChips(STEPS[0].opts)}},()=>{});
  $$('.svc').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.equip;set({equip:k,code:null});calc.load({sys:k});later(()=>next(`${EQ[k]}, got it.`))}));
  return{handoff(p,lead){set({...p,code:null});later(()=>next(lead))}}

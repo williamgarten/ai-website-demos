@@ -129,7 +129,7 @@ function clarks(dir, get, put) {
 
   let a = get('app.js'); const has = 'SiteConsent.';
   if (!a.includes(has)) {
-    a = edit(a, 'nothing is sent, stored or booked. */', 'nothing is sent or booked.\n   ../consent/consent.js supplies the consent and AI-disclosure wording and keeps finished demo requests in this browser. */');
+    a = edit(a, 'nothing is sent, stored or booked. */', 'nothing is sent or booked.\n   ../consent/consent.js supplies the consent and disclosure wording and keeps finished demo requests in this browser. */');
     a = edit(a, "  f.append(el('span','badge',DEMO));\n  const n=field", '  const n=field');
     a = edit(a, 'if(bad.length){bad[0].i.focus();return}', 'const lead=SiteConsent.submit(f,!bad.length);if(bad.length)bad[0].i.focus();if(!lead)return;');
     a = edit(a, 'who={name,tel};const m=add(\'bot\',`Okay, ${name}. The number to call back is ${tel}.`);book()', 'who={name,tel,pref:lead.preference};const m=add(\'bot\',`Okay, ${name}. On the live site we\'d ${SiteConsent.reach(lead)}.`);book()');
@@ -137,7 +137,7 @@ function clarks(dir, get, put) {
     a = edit(a, "['Callback number',who.tel]]", "['Callback number',who.tel],[SiteConsent.t('form.summaryLabel'),who.pref]]");
     a = edit(a, "  if(/^start over/i.test(text)){restart();return}\n", "  if(SiteConsent.bot(text)){later(()=>{add('bot',SiteConsent.bot(text));if(want==='done')setChips(['See the ballpark estimate','Start over']);else next('')});return}\n  if(/^start over/i.test(text)){restart();return}\n");
     a = edit(a, "m.append(a,' from outside. The heat can wait.');", "m.append(a,' from outside. The heat can wait.');const ai=SiteConsent.bot(text);if(ai)add('bot',ai);");
-    a = edit(a, "add('bot','Hi, this is the Clark\\'s Heating demo chat. What\\'s it doing? Tap one or type it out.');setChips(STEPS[0].opts);", "/* the chat opens once the AI disclosure above it is showing */\n SiteConsent.ready.then(()=>{if(!log.children.length){add('bot',SiteConsent.greet('What\\'s it doing? Tap one or type it out.'));setChips(STEPS[0].opts)}},()=>{});");
+    a = edit(a, "add('bot','Hi, this is the Clark\\'s Heating demo chat. What\\'s it doing? Tap one or type it out.');setChips(STEPS[0].opts);", "/* the chat opens once the disclosure above it is showing */\n SiteConsent.ready.then(()=>{if(!log.children.length){add('bot',SiteConsent.greet('What\\'s it doing? Tap one or type it out.'));setChips(STEPS[0].opts)}},()=>{});");
     a = edit(a, "who==='Desk'?'Clark\\'s Heating':who", "who==='Desk'?`Clark\\'s Heating ${SiteConsent.t('chat.sender')}`:who");
     a = edit(a, "  M('call');mode='reply';status('Replying…');line('Desk',r)", "  r=SiteConsent.answer(text,r);\n  M('call');mode='reply';status('Replying…');line('Desk',r)");
   }
