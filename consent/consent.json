@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-01.1",
+  "version": "2027-01-01.2",
   "linkText": {
     "privacy": "Privacy Policy",
     "sms": "SMS Terms"
@@ -14,7 +14,11 @@
   },
   "form": {
     "preferenceLabel": "How should we reach you about this request?",
-    "preferenceOptions": ["Text", "Call", "Email"],
+    "preferenceOptions": [
+      "Text",
+      "Call",
+      "Email"
+    ],
     "phoneNote": "[Business] will use this number to respond to your request. If you choose Text, msg & data rates may apply. Reply STOP to opt out or HELP for help.",
     "emailLabel": "Email (optional)",
     "emailLabelRequired": "Email (required)",
@@ -31,9 +35,9 @@
   },
   "chat": {
     "disclosure": "You're chatting with [Business]'s AI assistant, not a person. A team member can follow up. Please don't share payment or health details. Emergency? If you smell gas or a CO alarm goes off, leave the home and call 911. If you're in crisis, call or text 988.",
-    "greeting": "Hi, I'm [Business]'s AI assistant.",
+    "greeting": "Hi, I'm [Business]'s assistant.",
     "botReply": "I'm an AI assistant for [Business], not a person. A team member can follow up if you leave your details, or you can call {phone}.",
-    "sender": "AI assistant"
+    "sender": "Assistant"
   },
   "privacy": {
     "title": "Privacy Policy",
@@ -44,10 +48,22 @@
       {
         "heading": "Who we are",
         "facts": [
-          ["Business", "[Business]"],
-          ["Phone", "{phone}"],
-          ["Email", "{email}"],
-          ["Mail", "{address}"]
+          [
+            "Business",
+            "[Business]"
+          ],
+          [
+            "Phone",
+            "{phone}"
+          ],
+          [
+            "Email",
+            "{email}"
+          ],
+          [
+            "Mail",
+            "{address}"
+          ]
         ]
       },
       {
@@ -61,7 +77,9 @@
           "Chat transcripts",
           "Basic device and IP data, such as your IP address, browser type and the page you used"
         ],
-        "after": ["We don't ask for health information, payment details or your precise location. Please don't put them in a form or the chat."]
+        "after": [
+          "We don't ask for health information, payment details or your precise location. Please don't put them in a form or the chat."
+        ]
       },
       {
         "heading": "Why we collect it",
@@ -75,7 +93,9 @@
       },
       {
         "heading": "Vendors who help us",
-        "text": ["These vendors handle information for us so we can run the site and reply to you. They may use it only to provide that service."],
+        "text": [
+          "These vendors handle information for us so we can run the site and reply to you. They may use it only to provide that service."
+        ],
         "list": [
           "Website host: serves the site and logs basic device and IP data",
           "SMS provider: sends and receives our text messages",
@@ -101,7 +121,9 @@
       },
       {
         "heading": "Your Connecticut privacy rights",
-        "text": ["If you live in Connecticut, you can ask us to:"],
+        "text": [
+          "If you live in Connecticut, you can ask us to:"
+        ],
         "list": [
           "Confirm whether we have your personal data and give you access to it",
           "Correct it",
@@ -116,7 +138,9 @@
       },
       {
         "heading": "Children",
-        "text": ["This site is not aimed at children under 13, and we don't knowingly collect their information."]
+        "text": [
+          "This site is not aimed at children under 13, and we don't knowingly collect their information."
+        ]
       },
       {
         "heading": "How to unsubscribe",
@@ -128,7 +152,9 @@
       },
       {
         "heading": "Changes",
-        "text": ["If we change this policy, we will post the new version here with a new effective date."]
+        "text": [
+          "If we change this policy, we will post the new version here with a new effective date."
+        ]
       }
     ]
   },
@@ -140,7 +166,9 @@
     "sections": [
       {
         "heading": "Program name",
-        "text": ["[Business] Text Messages"]
+        "text": [
+          "[Business] Text Messages"
+        ]
       },
       {
         "heading": "Messages you may get, and how often",
@@ -148,27 +176,39 @@
           "Replies about your request, if you chose Text. The number of messages depends on your request.",
           "Offers and maintenance reminders, only if you checked the box for them. Up to 4 msgs/month."
         ],
-        "after": ["Texts may be sent using automated technology, including an AI assistant. Consent is not a condition of any purchase or service."]
+        "after": [
+          "Texts may be sent using automated technology, including an AI assistant. Consent is not a condition of any purchase or service."
+        ]
       },
       {
         "heading": "Cost",
-        "text": ["Msg & data rates may apply. Check your mobile plan for details."]
+        "text": [
+          "Msg & data rates may apply. Check your mobile plan for details."
+        ]
       },
       {
         "heading": "How to get help",
-        "text": ["Reply HELP to any message, call {phone} or email {email}."]
+        "text": [
+          "Reply HELP to any message, call {phone} or email {email}."
+        ]
       },
       {
         "heading": "How to stop",
-        "text": ["Reply STOP to any message. QUIT, END, REVOKE, OPT OUT, CANCEL and UNSUBSCRIBE work too. You may get one last text confirming that you opted out."]
+        "text": [
+          "Reply STOP to any message. QUIT, END, REVOKE, OPT OUT, CANCEL and UNSUBSCRIBE work too. You may get one last text confirming that you opted out."
+        ]
       },
       {
         "heading": "Carriers",
-        "text": ["Mobile carriers are not liable for delayed or undelivered messages."]
+        "text": [
+          "Mobile carriers are not liable for delayed or undelivered messages."
+        ]
       },
       {
         "heading": "Privacy",
-        "text": ["Mobile numbers and SMS opt-in data are not shared with third parties or affiliates for marketing. Read our Privacy Policy."]
+        "text": [
+          "Mobile numbers and SMS opt-in data are not shared with third parties or affiliates for marketing. Read our Privacy Policy."
+        ]
       }
     ]
   },
@@ -176,10 +216,22 @@
     "title": "Compliant lead capture",
     "intro": "Every form and the chat ask how the customer wants to be reached, and keep marketing texts and the newsletter as separate, unchecked boxes. On the live site, each request would come with:",
     "points": [
-      ["A consent log", "Timestamp, checkbox states, consent text version, page URL, IP address and user agent for every request, kept 5 years."],
-      ["Opt-outs honored", "STOP, QUIT, END, REVOKE, OPT OUT, CANCEL and UNSUBSCRIBE honored within 10 business days."],
-      ["Quiet hours", "Marketing texts sent only 9 a.m.–8 p.m. ET."],
-      ["Carrier registration", "10DLC registration in your business's name ([Business])."]
+      [
+        "A consent log",
+        "Timestamp, checkbox states, consent text version, page URL, IP address and user agent for every request, kept 5 years."
+      ],
+      [
+        "Opt-outs honored",
+        "STOP, QUIT, END, REVOKE, OPT OUT, CANCEL and UNSUBSCRIBE honored within 10 business days."
+      ],
+      [
+        "Quiet hours",
+        "Marketing texts sent only 9 a.m.–8 p.m. ET."
+      ],
+      [
+        "Carrier registration",
+        "10DLC registration in your business's name ([Business])."
+      ]
     ],
     "leadsTitle": "Leads",
     "leadsIntro": "Requests you submit on the demo site in this browser show up here. The rest are simulated samples, not real people.",
@@ -209,10 +261,42 @@
     "ipNote": "not collected in this demo",
     "sampleAgent": "simulated, no real device",
     "samples": [
-      { "name": "Sample customer A", "phone": "(860) 555-0101", "email": "", "preference": "Text", "sms": true, "newsletter": false, "hoursAgo": 1 },
-      { "name": "Sample customer B", "phone": "(860) 555-0102", "email": "", "preference": "Call", "sms": false, "newsletter": false, "hoursAgo": 3 },
-      { "name": "Sample customer C", "phone": "(860) 555-0103", "email": "sample.c@example.com", "preference": "Email", "sms": false, "newsletter": true, "hoursAgo": 6 },
-      { "name": "Sample customer D", "phone": "(860) 555-0104", "email": "sample.d@example.com", "preference": "Text", "sms": true, "newsletter": true, "hoursAgo": 9 }
+      {
+        "name": "Sample customer A",
+        "phone": "(860) 555-0101",
+        "email": "",
+        "preference": "Text",
+        "sms": true,
+        "newsletter": false,
+        "hoursAgo": 1
+      },
+      {
+        "name": "Sample customer B",
+        "phone": "(860) 555-0102",
+        "email": "",
+        "preference": "Call",
+        "sms": false,
+        "newsletter": false,
+        "hoursAgo": 3
+      },
+      {
+        "name": "Sample customer C",
+        "phone": "(860) 555-0103",
+        "email": "sample.c@example.com",
+        "preference": "Email",
+        "sms": false,
+        "newsletter": true,
+        "hoursAgo": 6
+      },
+      {
+        "name": "Sample customer D",
+        "phone": "(860) 555-0104",
+        "email": "sample.d@example.com",
+        "preference": "Text",
+        "sms": true,
+        "newsletter": true,
+        "hoursAgo": 9
+      }
     ]
   }
 }
