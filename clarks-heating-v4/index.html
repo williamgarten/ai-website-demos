@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clark's Heating, Middletown, CT: boilers, furnaces, water heaters, oil tanks</title>
+<meta name="description" content="No heat in Middletown? Call the shop at (860) 346-1137. Clark's Heating works on oil and gas boilers, furnaces, water heaters and oil tanks.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="thermal.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="./">Clark's Heating</a>
+    <p class="where"><span>Middletown, CT</span><a href="tel:+18603461137" aria-label="Call (860) 346-1137">(860) 346-1137</a></p>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="hero" aria-labelledby="h-hero">
+  <div class="film" id="film" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio:4/5) and (max-width:600px)" srcset="assets/hero-poster-9x16-828.webp" width="828" height="1472">
+      <source media="(max-aspect-ratio:4/5)" srcset="assets/hero-poster-9x16.webp" width="1200" height="2133">
+      <img id="poster" src="assets/hero-poster-16x9-1600.webp" srcset="assets/hero-poster-16x9-1600.webp 1600w, assets/hero-poster-16x9.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="lens" id="lens" aria-hidden="true" hidden><canvas></canvas><span>Thermal preview · Demo</span></div>
+  <div class="wrap">
+    <div class="pitch">
+      <h1 id="h-hero">No heat in Middletown? Call the shop.</h1>
+      <p class="lede">We work on oil and gas boilers, furnaces, water heaters and oil tanks.</p>
+      <div class="acts" id="heroActs">
+        <a class="btn rust" href="tel:+18603461137">Call (860) 346-1137</a>
+        <a class="btn line" href="#request">Request service</a>
+      </div>
+      <a class="rating" href="#reviews">4.8 ★ · 63 reviews on BestProsInTown</a>
+    </div>
+  </div>
+</section>
+
+<section class="paper work" id="work" aria-labelledby="h-work">
+  <div class="wrap">
+    <div class="work-top">
+      <h2 id="h-work">Old houses, honest work.</h2>
+      <p class="serif">Plenty of houses around here have stood for a century or two, and the heat's been added to and patched the whole way. So we go down and look at what's there first. Then we tell you what it needs, in plain English.</p>
+    </div>
+    <div class="work-grid">
+      <img class="craft" src="assets/craft-copper-manifold-4x3.webp" srcset="assets/craft-copper-manifold-4x3-800.webp 800w, assets/craft-copper-manifold-4x3.webp 1600w" sizes="(min-width:960px) 560px, 92vw" width="1600" height="1200" alt="Copper heating pipe and a brass pressure gauge running into a cast-iron manifold" loading="lazy" decoding="async">
+      <ul class="jobs">
+        <li><a href="#request" data-unit="boiler"><h3>Oil &amp; gas boilers</h3><p>Radiators or baseboard gone cold? It usually starts here.</p></a></li>
+        <li><a href="#request" data-unit="furnace"><h3>Furnaces</h3><p>Repair, maintenance and cleaning.</p></a></li>
+        <li><a href="#request" data-unit="water"><h3>Water heaters</h3><p>Installation and repair.</p></a></li>
+        <li><a href="#request" data-unit="tank"><h3>Oil tanks</h3><p>Not sure about the one in your cellar? Ask.</p></a></li>
+      </ul>
+    </div>
+
+    <div class="first" aria-labelledby="h-first" role="group">
+      <div class="first-head">
+        <h3 id="h-first">Check these four things first ($0)</h3>
+        <p>We'd rather you find it yourself than pay us to flip a switch.</p>
+      </div>
+      <ol>
+        <li><b>Thermostat batteries.</b> Swap them, even if the screen still lights up.</li>
+        <li><b>The red switch by the cellar stairs.</b> It gets bumped off more than you'd think.</li>
+        <li><b>The breaker.</b> Reset it once. If it trips again, leave it off and call.</li>
+        <li><b>The oil gauge.</b> If it's sitting on empty, you need a delivery before you need us. On gas? Skip this one.</li>
+      </ol>
+      <p class="gas"><strong>Smell gas, or is a CO alarm going off?</strong> Skip the list. Get everybody out and call <a href="tel:911">911</a> from outside.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stone" id="service" aria-labelledby="h-service">
+  <div class="wrap">
+    <h2 id="h-service">Not an emergency? Write it down for us.</h2>
+
+    <div class="photo" id="photo">
+      <div class="photo-head">
+        <h3>Send us a photo of your boiler</h3>
+        <p>Or your water heater, or your furnace. A decent picture can save a lot of guessing. Try it with one of these.</p>
+        <p class="tag">Simulated demo</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Sample photos" id="tabs">
+        <button type="button" role="tab" id="tab-boiler" data-kind="boiler" aria-controls="reading" aria-selected="true">Boiler</button>
+        <button type="button" role="tab" id="tab-water" data-kind="water" aria-controls="reading" aria-selected="false" tabindex="-1">Water heater</button>
+        <button type="button" role="tab" id="tab-furnace" data-kind="furnace" aria-controls="reading" aria-selected="false" tabindex="-1">Furnace</button>
+      </div>
+      <div class="reading" id="reading" role="tabpanel" aria-labelledby="tab-boiler">
+        <div class="shot">
+          <div class="frame"><img id="shot" src="assets/sample-boiler-scan-4x3-800.webp" width="1200" height="900" alt="Sample photo of a cast-iron boiler in a block-wall basement" loading="lazy" decoding="async"><canvas id="heat" width="400" height="300" aria-hidden="true" hidden></canvas></div>
+          <div class="shot-foot">
+            <label class="check"><input type="checkbox" id="overlay"><span>Thermal overlay</span></label>
+            <label class="upload"><input type="file" id="file" accept="image/*"><span>Use your own photo</span></label>
+          </div>
+          <p class="small" id="fileMsg" role="status">Your photo stays on this device.</p>
+        </div>
+        <div class="notes">
+          <p class="small own" id="ownNote" hidden>Sample reading. This demo didn't analyze your photo.</p>
+          <dl>
+            <div><dt>Looks like</dt><dd class="big" id="rType">Cast-iron boiler, hot water</dd></div>
+            <div><dt>Age, roughly</dt><dd class="big" id="rAge">14 to 18 years</dd></div>
+            <div><dt>What to look for</dt><dd id="rLook">Rust or white crust where the pipes meet the boiler, and a pressure gauge sitting near zero. If the pipe going out is hot and the one coming back is cold, mention it. That often means the circulator.</dd></div>
+          </dl>
+          <button type="button" class="btn line" id="usePhoto">Add this to my request</button>
+          <p class="small">Phone cameras don't read temperature. The thermal overlay is drawn on for the demo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="request" id="request">
+      <div class="form-col">
+        <form id="form" novalidate aria-labelledby="h-form">
+          <h3 id="h-form">Request service</h3>
+          <p class="tag">Simulated demo</p>
+          <fieldset><legend>What is it?</legend>
+            <div class="picks" id="units">
+              <label><input type="radio" name="unit" value="boiler" checked><span>Boiler</span></label>
+              <label><input type="radio" name="unit" value="furnace"><span>Furnace</span></label>
+              <label><input type="radio" name="unit" value="water"><span>Water heater</span></label>
+              <label><input type="radio" name="unit" value="tank"><span>Oil tank</span></label>
+            </div>
+          </fieldset>
+          <fieldset><legend>What's it doing?</legend>
+            <div class="picks" id="issues">
+              <label><input type="radio" name="issue" value="0" checked><span>No heat</span></label>
+              <label><input type="radio" name="issue" value="1"><span>Some rooms cold</span></label>
+              <label><input type="radio" name="issue" value="2"><span>Leaking</span></label>
+              <label><input type="radio" name="issue" value="3"><span>Needs a cleaning</span></label>
+            </div>
+          </fieldset>
+          <div class="two">
+            <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name" hidden>We need a name to put on it.</p></div>
+            <div class="field"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone"><p class="err" id="e-phone" hidden>That number looks short. Include the area code.</p></div>
+          </div>
+          <div class="field"><label for="notes">Anything else we should know <i>(optional)</i></label><textarea id="notes" name="notes" rows="3"></textarea></div>
+          <label class="check"><input type="checkbox" id="after"><span>I need someone after hours</span></label>
+          <button class="btn rust" type="submit">Send request</button>
+          <p class="small">This is a demo, so nothing gets sent. No heat right now? <a href="tel:+18603461137">Call the shop</a>.</p>
+        </form>
+        <div class="done" id="done" tabindex="-1" hidden></div>
+      </div>
+
+      <div class="side">
+        <section class="ballpark" aria-labelledby="h-ball">
+          <h3 id="h-ball">Ballpark estimate</h3>
+          <p class="tag">Sample pricing — demo</p>
+          <p class="sum" id="sum" aria-live="polite"></p>
+          <dl id="lines"></dl>
+          <p class="small">Made-up numbers to show how this works. They aren't Clark's Heating's prices.</p>
+        </section>
+        <section class="voice" aria-labelledby="voiceBtn">
+          <button type="button" class="btn line" id="voiceBtn" aria-expanded="false" aria-controls="voice">Line busy? Leave it with the voice desk</button>
+          <div id="voice" hidden>
+            <p class="tag" id="vTag">Simulated demo</p>
+            <p id="vStatus" role="status">Press start, then say what's wrong in a sentence or two.</p>
+            <div class="v-acts"><button type="button" class="btn ink" id="mic">Start talking</button><button type="button" class="textbtn" id="vSample">Play a sample message</button></div>
+            <dl class="tape" id="tape" aria-live="polite" hidden><div><dt id="tWho">You</dt><dd id="tYou"></dd></div><div id="tReplyRow" hidden><dt>Voice desk</dt><dd id="tReply"></dd></div></dl>
+            <button type="button" class="btn line" id="vUse" hidden>Put this on my request</button>
+            <label class="check"><input type="checkbox" id="aloud"><span>Read the reply out loud</span></label>
+            <p class="small">Your browser's speech service turns this into text. This page doesn't record or save audio.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="From a customer review">
+  <img src="assets/warm-living-room-16x9.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+  <div class="wrap"><blockquote><p>“No BS or overselling.”</p><footer>Frank M., Aug 2026, on BestProsInTown</footer></blockquote></div>
+</section>
+
+<section class="paper reviews" id="reviews" aria-labelledby="h-rev">
+  <div class="wrap">
+    <div class="rev-top">
+      <h2 id="h-rev">What the neighbors say.</h2>
+      <p class="score"><b>4.8 ★</b><span>63 reviews on BestProsInTown<br>92% are five stars</span></p>
+    </div>
+    <div class="quotes">
+      <figure><blockquote>We had an emergency situation with our home furnace, Bill Clark was phenomenal, timely, and came out after hours to rectify the issue with a smile on his face. He had us up and running in no time! Five stars, highly recommend.</blockquote><figcaption><b>Fred F.</b> Jan 2026 · BestProsInTown</figcaption></figure>
+      <figure><blockquote>The only heating company we will use! Super knowledgeable &amp; friendly, expert tradesmanship &amp; reasonable pricing. Have used them for routine maintenance &amp; recently had an emergency and they got to us in less than an hour and resolved the issue right away.</blockquote><figcaption><b>Rozalynd K.</b> Dec 2025 · BestProsInTown</figcaption></figure>
+      <figure><blockquote>My gas furnace stopped working since Thanksgiving . I called 3 different companies and they wanted way too much money. I was referred to Clark's by a friend and I am so pleased with the work they did... No gimmicks, just facts and great work.</blockquote><figcaption><b>Rita J.</b> Dec 2023 · BestProsInTown</figcaption></figure>
+      <figure><blockquote>We are so happy we switched to Clark's Heating for our heating needs. As an owner of a 200 year old home, it is important to find skilled tradesman.</blockquote><figcaption><b>Megan E.</b> Oct 2024 · BestProsInTown</figcaption></figure>
+      <figure><blockquote>Great all round experience. Great workmanship on time and on budget. No BS or overselling.</blockquote><figcaption><b>Frank M.</b> Aug 2026 · BestProsInTown</figcaption></figure>
+      <figure><blockquote>Always a pleasure. Knowledgeable, quick and efficient, friendly. Couldn't be happier.</blockquote><figcaption><b>Suz</b> Jul 2026 · BestProsInTown</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="thaw" data-clip="assets/frost-thaw-window-16x9.mp4" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="foot-name">Clark's Heating</p>
+    <address>16 Alsop Ave, Middletown, CT 06457 <a href="tel:+18603461137">(860) 346-1137</a></address>
+    <p class="credit"><span>Demo built for Clark's Heating by William Garten</span> <a href="owner/">Owner preview</a></p>
+  </div>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Call or request service"><a class="rust" href="tel:+18603461137">Call (860) 346-1137</a><a href="#request">Request service</a></nav>
+</body>
+</html>

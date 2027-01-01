@@ -1,0 +1,62 @@
+{
+  "available": [
+    "hero-winter-hearth-16x9.mp4",
+    "hero-winter-hearth-9x16.mp4",
+    "hero-poster-16x9.webp",
+    "hero-poster-9x16.webp",
+    "macro-burner-flame-16x9.mp4",
+    "frost-thaw-window-16x9.mp4",
+    "craft-copper-manifold-4x3.webp",
+    "sample-boiler-scan-4x3.webp",
+    "sample-water-heater-scan-4x3.webp",
+    "sample-furnace-scan-4x3.webp",
+    "warm-living-room-16x9.webp"
+  ],
+  "howTo": "Filenames are referenced directly in index.html, app.js and thermal.js. The -800, -828 and -1600 files are smaller copies of the stills; regenerate them if you swap an original.",
+  "expected": [
+    {
+      "file": "hero-winter-hearth-16x9.mp4",
+      "slot": "Hero background, landscape screens"
+    },
+    {
+      "file": "hero-winter-hearth-9x16.mp4",
+      "slot": "Hero background, portrait phones"
+    },
+    {
+      "file": "hero-poster-16x9.webp",
+      "slot": "Hero poster and reduced-motion still, landscape"
+    },
+    {
+      "file": "hero-poster-9x16.webp",
+      "slot": "Hero poster and reduced-motion still, portrait"
+    },
+    {
+      "file": "macro-burner-flame-16x9.mp4",
+      "slot": "Not used in v4"
+    },
+    {
+      "file": "frost-thaw-window-16x9.mp4",
+      "slot": "Footer accent, masked, 20% opacity, 768px and up"
+    },
+    {
+      "file": "craft-copper-manifold-4x3.webp",
+      "slot": "Services photo"
+    },
+    {
+      "file": "sample-boiler-scan-4x3.webp",
+      "slot": "Photo tab 1 (default): boiler"
+    },
+    {
+      "file": "sample-water-heater-scan-4x3.webp",
+      "slot": "Photo tab 2: water heater"
+    },
+    {
+      "file": "sample-furnace-scan-4x3.webp",
+      "slot": "Photo tab 3: furnace"
+    },
+    {
+      "file": "warm-living-room-16x9.webp",
+      "slot": "Pull-quote band"
+    }
+  ]
+}

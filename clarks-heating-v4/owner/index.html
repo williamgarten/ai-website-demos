@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner preview: Clark's Heating</title>
+<meta name="description" content="What missed calls might be worth to Clark's Heating, and how follow-up texts could work. A demo with sample numbers.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#131210">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../assets/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script src="owner.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap"><a class="name" href="../">Clark's Heating</a><a class="back" href="../">Customer site</a></div></header>
+<main id="main">
+<section class="own-top"><div class="wrap">
+  <h1>The phone rings while you're under a boiler.</h1>
+  <p class="lede">Some of those callers leave a message. Some just dial the next name on the list. Here's a way to put a rough number on it, and a look at what the follow-up could be.</p>
+</div></section>
+
+<section class="paper" aria-labelledby="h-calc"><div class="wrap">
+  <div class="sec-head"><h2 id="h-calc">What a missed call is worth.</h2>
+    <p class="serif">The starting numbers are placeholders. We don't know yours, so move them until they look like your week.</p>
+    <p class="tag">Illustrative demo model</p></div>
+  <div class="calc">
+    <div id="sliders">
+      <div class="slide"><div><label for="calls">Calls missed a week while on a job</label><output for="calls" id="o-calls">4</output></div><input type="range" id="calls" min="0" max="20" value="4"></div>
+      <div class="slide"><div><label for="ticket">Average ticket</label><output for="ticket" id="o-ticket">$425</output></div><input type="range" id="ticket" min="100" max="2000" step="25" value="425"></div>
+      <div class="slide"><div><label for="rate">Share of those you'd win back</label><output for="rate" id="o-rate">50%</output></div><input type="range" id="rate" min="5" max="100" step="5" value="50"></div>
+      <div class="slide"><div><label for="months">Busy heating months a year</label><output for="months" id="o-months">6</output></div><input type="range" id="months" min="1" max="12" value="6"></div>
+    </div>
+    <div>
+      <dl class="ledger" aria-live="polite">
+        <div><dt>Calls missed a month</dt><dd id="r-missed">17.3</dd></div>
+        <div><dt>Calls won back a month</dt><dd id="r-won">8.7</dd></div>
+        <div><dt>Work won back a month</dt><dd id="r-month">$3,681</dd></div>
+        <div class="total"><dt>Over a heating season</dt><dd id="r-season">$22,083</dd></div>
+      </dl>
+      <p class="small math">Missed calls × 4.33 weeks × share won back × average ticket × months. That's sales before parts, labor and fuel, not profit, and it isn't a promise.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="stone" aria-labelledby="h-texts"><div class="wrap">
+  <div class="sec-head"><h2 id="h-texts">Four texts nobody has to remember to send.</h2>
+    <p class="serif">One job, start to finish, the way a customer would see it.</p>
+    <p class="tag">Simulated demo</p></div>
+  <ol class="texts">
+    <li><div><span class="tag">Right after booking</span><h3>You're on the list</h3></div><p>Clark's Heating: you're down for Thursday morning, boiler, no heat upstairs. Need to change it? Reply here or call (860) 346-1137.</p></li>
+    <li><div><span class="tag">Day of the visit</span><h3>On the way</h3></div><p>Clark's Heating: heading to you now, about 25 minutes out. If you can, clear a few feet around the boiler.</p></li>
+    <li><div><span class="tag">The day after</span><h3>Still running right?</h3></div><p>Clark's Heating: checking in on that boiler. Heat holding steady? If anything's off, or anything wasn't clear, tell us.</p></li>
+    <li><div><span class="tag">Next September</span><h3>Fall tune-up</h3></div><p>Clark's Heating: cold weather's coming. Want the boiler cleaned before you need it? Reply YES and we'll send a couple of times.</p></li>
+  </ol>
+</div></section>
+
+<section class="paper" aria-labelledby="h-real"><div class="wrap">
+  <h2 id="h-real">What's real and what's pretend.</h2>
+  <div class="real">
+    <div><h3>Works today</h3><ul><li>Every phone number on the site dials the shop</li><li>The voice desk's microphone, in browsers that support it</li><li>Reviews, quoted from BestProsInTown</li></ul></div>
+    <div><h3>Just for show, for now</h3><ul><li>Photo readings and the thermal overlay</li><li>Estimates, which use made-up prices</li><li>The voice desk's replies, service requests and texts</li></ul></div>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p class="foot-name">Clark's Heating</p>
+  <p class="credit"><span>Demo built for Clark's Heating by William Garten</span> <a href="../">Back to the customer site</a></p>
+</div></footer>
+</body>
+</html>
