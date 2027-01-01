@@ -90,7 +90,7 @@ async function site(s) {
     await p.evaluate(() => { const h = [...document.querySelectorAll('.lc-host')].filter(n => n.getClientRects().length).at(-1); h.shadowRoot.querySelector('button').focus(); });
     const says = () => p.evaluate(() => [...document.querySelectorAll('.lc-host')].filter(n => n.getClientRects().length).at(-1).shadowRoot.querySelector('[role=status]').textContent);
     await p.keyboard.press('Enter'); const one = await says(); await p.keyboard.press('Tab'); await p.keyboard.press('Space'); const two = await says();
-    ok(/^Demo only\./.test(one) && one.includes(w.name) && /Nothing was scheduled\.$/.test(two) && one !== two, `${tag}: buttons say "${one}" / "${two}"`); ok(p.url() === before[0] && JSON.stringify(await leads()) === before[1], `${tag}: a button did something`);
+    ok(!/\.\./.test(one + two), `${tag}: double period in "${two}"`); ok(/^Demo only\./.test(one) && one.includes(w.name) && /Nothing was scheduled\.$/.test(two) && one !== two, `${tag}: buttons say "${one}" / "${two}"`); ok(p.url() === before[0] && JSON.stringify(await leads()) === before[1], `${tag}: a button did something`);
     const L = await leads(); ok(L.length === want && L[0].name === w.name && L[0].phone === w.phone && L[0].sms === false && L[0].newsletter === false && L[0].preference === w.pref && L[0].version, `${tag}: saved as ${JSON.stringify(L[0])}`);
     for (const k of ['town', 'issue', 'urgency', 'availability']) if (!PLACE.includes(c.v[k])) ok(L[0]?.request?.[k] && L[0].request[k] === c.v[k], `${tag}: lead ${k} "${L[0]?.request?.[k]}" is not the card's "${c.v[k]}"`);
   };

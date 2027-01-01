@@ -117,7 +117,7 @@ function build(lead, { site, demo }) {
   row('preference', lead.preference === 'Email' ? `Email, ${lead.email}` : lead.preference);
   const acts = el('div', 'acts'), says = el('p', 'says'); says.setAttribute('role', 'status');
   const act = (text, line) => { const b = el('button', '', text); b.type = 'button'; b.addEventListener('click', () => { says.textContent = line; says.scrollIntoView({ block: 'nearest' }); }); acts.append(b); };
-  const v = { name: lead.name, phone: nb(lead.phone), when: lead.booking ? r.availability : '' };
+  const v = { name: lead.name, phone: nb(lead.phone), when: lead.booking ? r.availability.replace(/\.$/, '') : '' }; /* "2 p.m." brings its own period, and so does the sentence */
   act(W.call, fill(W.callSays, v)); act(W.visit, fill(v.when ? W.visitSaysSlot : W.visitSays, v));
   note.append(top, dl, acts, says);
   card.append(el('span', 'tag', W.tag), h, note, el('p', 'foot', demo + '.')); root.append(el('style', '', CSS), card);
