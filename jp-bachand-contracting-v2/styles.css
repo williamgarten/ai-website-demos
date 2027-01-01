@@ -1,7 +1,7 @@
-/* Chalk, earth and ochre, split hero with the sunset photo cut to a gable */
+/* Chalk, earth and ochre, split hero with the French drain scene cut to a gable */
 @font-face{font-family:"Zilla Slab";src:url(assets/fonts/zilla-slab.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Karla";src:url(assets/fonts/karla.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--disp:"Zilla Slab",Georgia,serif;--body:"Karla",system-ui,sans-serif;--hw:600;--ls:-.028em;--lh:1.02;--tt:none;--h1:clamp(40px,4.9vw,76px);--h2:clamp(32px,4vw,56px);--r:3px;--rb:3px;--pad:clamp(20px,3.6vw,56px);--wm:clamp(19px,1.9vw,25px);--op:78% 50%;--opm:60% 90%;--grade:brightness(1.12) saturate(1.05);--flip:none}
+:root{--disp:"Zilla Slab",Georgia,serif;--body:"Karla",system-ui,sans-serif;--hw:600;--ls:-.028em;--lh:1.02;--tt:none;--h1:clamp(40px,4.9vw,76px);--h2:clamp(32px,4vw,56px);--r:3px;--rb:3px;--pad:clamp(20px,3.6vw,56px);--wm:clamp(19px,1.9vw,25px);--op:92% 60%;--opm:40% 72%;--grade:brightness(1.45) saturate(1.05);--flip:none}
 .sf-base{--bg:#E6EBE8;--fg:#22211C;--mut:#50514A;--card:#F7F9F7;--acc:#1F5673;--acci:#FFFFFF;--link:#1B4D68;--line:color-mix(in srgb,#22211C 20%,#E6EBE8);--hard:color-mix(in srgb,#22211C 62%,#E6EBE8);background:var(--bg);color:var(--fg)}
 .sf-alt{--bg:#D3DBD6;--fg:#22211C;--mut:#484941;--card:#EAEFEC;--acc:#1F5673;--acci:#FFFFFF;--link:#194A64;--line:color-mix(in srgb,#22211C 20%,#D3DBD6);--hard:color-mix(in srgb,#22211C 62%,#D3DBD6);background:var(--bg);color:var(--fg)}
 .sf-deep{--bg:#2C2219;--fg:#F3ECE0;--mut:#CDBDA8;--card:#3A2E23;--acc:#E3AC3D;--acci:#22180A;--link:#EFC164;--line:color-mix(in srgb,#F3ECE0 20%,#2C2219);--hard:color-mix(in srgb,#F3ECE0 62%,#2C2219);background:var(--bg);color:var(--fg)}

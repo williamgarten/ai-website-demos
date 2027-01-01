@@ -26,16 +26,23 @@ const seen = new Set(), io = new IntersectionObserver(es => { es.forEach(e => e.
 const wheel = document.querySelector('.wheel');
 if (wheel && !calm) addEventListener('scroll', () => { if (scrollY < innerHeight) wheel.style.setProperty('--turn', (scrollY * .14).toFixed(1) + 'deg'); }, { passive: true });
 
-/* optional hero clip: loads after the page is done, and not for reduced motion, data saver or slow connections */
-const hv = $('hv'), hvp = $('hvp'), net = navigator.connection || {};
-if (hv && !calm && !net.saveData && !/2g|3g/.test(net.effectiveType || '')) {
-  let held = false;
-  const load = () => { hv.src = hv.dataset.src; hv.addEventListener('playing', () => { hv.classList.add('on'); hvp.hidden = false; }, { once: true }); hv.play().catch(() => {}); };
-  const later = () => setTimeout(load, 1200);
-  document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
-  hvp.addEventListener('click', () => { held = !held; held ? hv.pause() : hv.play(); hvp.textContent = held ? 'Play video' : 'Pause video'; });
-  new IntersectionObserver(([e]) => { if (!hv.src || held) return; e.isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
-}
+/* hero video: built only after the page has finished loading. Reduced motion or data saver keeps the still picture */
+const still = document.querySelector('.hero .ph'), wide = matchMedia('(min-width: 720px)');
+const film = () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData === true) return;
+  const v = el('video', 'hv'), b = el('button', 'hvp'); let held = false;
+  v.muted = v.defaultMuted = v.playsInline = v.loop = v.autoplay = v.disablePictureInPicture = true; v.preload = 'metadata'; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
+  const label = () => { b.classList.toggle('paused', v.paused); b.setAttribute('aria-label', v.paused ? 'Play background video' : 'Pause background video'); };
+  const play = () => v.play().catch(label), show = () => { v.classList.add('on'); b.hidden = false; label(); };
+  const load = () => { v.src = window.innerWidth >= 720 ? 'assets/hero-desktop.mp4' : 'assets/hero-mobile.mp4'; if (!held) play(); };
+  b.type = 'button'; b.hidden = true; b.addEventListener('click', () => { held = !v.paused; held ? v.pause() : play(); });
+  ['canplay', 'playing'].forEach(t => v.addEventListener(t, show)); ['play', 'pause'].forEach(t => v.addEventListener(t, label));
+  v.addEventListener('error', () => { v.remove(); b.remove(); });
+  still.after(v, b); load();
+  wide.addEventListener('change', () => { v.classList.remove('on'); load(); });
+  new IntersectionObserver(([e]) => { if (!held) e.isIntersecting ? play() : v.pause(); }).observe(still);
+};
+document.readyState === 'complete' ? film() : addEventListener('load', film, { once: true });
 
 /* symptom helper */
 const btns = $$('#sym button'), panels = $$('.ans');

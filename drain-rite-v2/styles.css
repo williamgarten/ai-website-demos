@@ -1,7 +1,7 @@
-/* Porcelain + deep teal, a pale card standing on the bottom edge of the under-sink scene */
+/* Porcelain + deep teal, a pale card standing on the bottom edge of the floor drain scene */
 @font-face{font-family:"Libre Caslon Display";src:url(assets/fonts/libre-caslon.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Hanken Grotesk";src:url(assets/fonts/hanken-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{--disp:"Libre Caslon Display",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--hw:400;--ls:-.02em;--lh:1.02;--tt:none;--h1:clamp(40px,4.3vw,66px);--h2:clamp(34px,4.2vw,62px);--r:2px;--rb:2px;--pad:clamp(20px,3.6vw,56px);--wm:clamp(19px,1.9vw,25px);--op:100% 46%;--opm:50% 74%;--grade:saturate(.45) brightness(1.5) contrast(1.02);--flip:none}
+:root{--disp:"Libre Caslon Display",Georgia,serif;--body:"Hanken Grotesk",system-ui,sans-serif;--hw:400;--ls:-.02em;--lh:1.02;--tt:none;--h1:clamp(40px,4.3vw,66px);--h2:clamp(34px,4.2vw,62px);--r:2px;--rb:2px;--pad:clamp(20px,3.6vw,56px);--wm:clamp(19px,1.9vw,25px);--op:100% 60%;--opm:50% 74%;--grade:brightness(1.5) saturate(.9);--flip:none}
 .sf-base{--bg:#FBFAF7;--fg:#10282B;--mut:#48605F;--card:#FFFFFF;--acc:#0E5A61;--acci:#FFFFFF;--link:#0E5A61;--line:color-mix(in srgb,#10282B 20%,#FBFAF7);--hard:color-mix(in srgb,#10282B 62%,#FBFAF7);background:var(--bg);color:var(--fg)}
 .sf-alt{--bg:#E4ECEA;--fg:#10282B;--mut:#40595A;--card:#F4F8F7;--acc:#0E5A61;--acci:#FFFFFF;--link:#0C5157;--line:color-mix(in srgb,#10282B 20%,#E4ECEA);--hard:color-mix(in srgb,#10282B 62%,#E4ECEA);background:var(--bg);color:var(--fg)}
 .sf-deep{--bg:#0C353A;--fg:#F1F8F6;--mut:#B3CCCB;--card:#15474D;--acc:#F3D3B4;--acci:#1E1409;--link:#F3D3B4;--line:color-mix(in srgb,#F1F8F6 20%,#0C353A);--hard:color-mix(in srgb,#F1F8F6 62%,#0C353A);background:var(--bg);color:var(--fg)}
