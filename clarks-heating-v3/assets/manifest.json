@@ -1,0 +1,62 @@
+{
+  "available": [
+    "hero-winter-hearth-16x9.mp4",
+    "hero-winter-hearth-9x16.mp4",
+    "hero-poster-16x9.webp",
+    "hero-poster-9x16.webp",
+    "macro-burner-flame-16x9.mp4",
+    "frost-thaw-window-16x9.mp4",
+    "craft-copper-manifold-4x3.webp",
+    "sample-boiler-scan-4x3.webp",
+    "sample-water-heater-scan-4x3.webp",
+    "sample-furnace-scan-4x3.webp",
+    "warm-living-room-16x9.webp"
+  ],
+  "howTo": "Every file below is live. Videos are requested only if listed in \"available\". Stills are referenced directly in index.html and app.js, so replace them under the same filename.",
+  "expected": [
+    {
+      "file": "hero-winter-hearth-16x9.mp4",
+      "slot": "Hero background, landscape screens"
+    },
+    {
+      "file": "hero-winter-hearth-9x16.mp4",
+      "slot": "Hero background, portrait phones"
+    },
+    {
+      "file": "hero-poster-16x9.webp",
+      "slot": "Hero poster and reduced-motion still, landscape"
+    },
+    {
+      "file": "hero-poster-9x16.webp",
+      "slot": "Hero poster and reduced-motion still, portrait"
+    },
+    {
+      "file": "macro-burner-flame-16x9.mp4",
+      "slot": "Small masked ember glow behind the pull quote (ambient accent, ping-pong loop)"
+    },
+    {
+      "file": "frost-thaw-window-16x9.mp4",
+      "slot": "Small masked thaw glow in the estimate banner (ambient accent, ping-pong loop)"
+    },
+    {
+      "file": "craft-copper-manifold-4x3.webp",
+      "slot": "Craft section photo"
+    },
+    {
+      "file": "sample-boiler-scan-4x3.webp",
+      "slot": "Scanner preset 1 (default): boiler"
+    },
+    {
+      "file": "sample-water-heater-scan-4x3.webp",
+      "slot": "Scanner preset 2: water heater"
+    },
+    {
+      "file": "sample-furnace-scan-4x3.webp",
+      "slot": "Scanner preset 3: furnace"
+    },
+    {
+      "file": "warm-living-room-16x9.webp",
+      "slot": "Reviews backdrop"
+    }
+  ]
+}

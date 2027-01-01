@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clark's Heating · Oil &amp; gas heating in Middletown, CT</title>
+<meta name="description" content="Oil and gas boilers, furnaces, water heaters and oil tanks in Middletown, CT and the surrounding area. Call Clark's Heating at (860) 346-1137.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060709">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23060709'/%3E%3Cpath d='M12.3 3c.6 3.6 6.5 5.5 6.5 11.1a6.8 6.8 0 0 1-13.6 0c0-2.8 1.5-4.5 2.8-6 .2 1.6.7 2.6 1.6 3.1C9.5 8.1 10.3 5.2 12.3 3Z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="thermal.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<!-- Lucide icons (ISC), inlined as one sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-ember" viewBox="0 0 17 21"><path d="M8.8 0c.7 4.2 7.7 6.3 7.7 13A8 8 0 0 1 .5 13c0-3.3 1.8-5.3 3.3-7 .2 1.9.8 3 1.9 3.6C5.5 6 6.5 2.6 8.8 0Z" fill="#FF5A1F"/><path d="M8.6 10.5c.4 2.1 3.3 2.9 3.3 5.4a3.4 3.4 0 0 1-6.8 0c0-2.2 2.2-3.2 3.5-5.4Z" fill="#FFB020"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.380-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+    <symbol id="i-tank" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.730 18-8-14a2 2 0 0 0-3.480 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.730-3M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav glass" id="nav">
+  <a class="brand" href="#hero" aria-label="Clark's Heating, back to top"><svg class="em" aria-hidden="true"><use href="#i-ember"/></svg><span>Clark's Heating</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#scanner">Scanner</a><a href="#intake">Intake</a><a href="#estimate">Estimate</a><a href="#reviews">Reviews</a>
+    <span class="tele"><i aria-hidden="true"></i><span>MIDDLETOWN, CT · <b>19°F</b> · DEMO</span></span>
+  </nav>
+  <div class="acts">
+    <button class="own" type="button" data-owner>Owner View</button>
+    <a class="call" href="tel:+18603461137" aria-label="Call (860) 346-1137"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call<span class="num">(860) 346-1137</span></a>
+  </div>
+  <div class="warmth" aria-hidden="true"><i id="warmth"></i></div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" id="hero" aria-labelledby="h-hero">
+  <div class="layers" id="layers" aria-hidden="true">
+    <canvas id="scene"></canvas>
+    <div class="media" id="heroMedia"><picture><source media="(max-aspect-ratio:4/5)" srcset="assets/hero-poster-9x16.webp" width="1200" height="2133"><img src="assets/hero-poster-16x9.webp" width="2560" height="1440" alt="" fetchpriority="high" decoding="async"></picture></div>
+    <canvas id="thermal"></canvas>
+    <div class="scrim"></div>
+  </div>
+  <div class="stage">
+    <div class="copy">
+      <a class="proof glass" href="#reviews"><b>4.8 <em>★</em></b> 63 reviews on BestProsInTown</a>
+      <h1 id="h-hero">Cold house in Middletown? <span class="hot">Let's get the heat back on.</span></h1>
+      <p class="sub">Oil &amp; gas boilers, furnaces, water heaters, and oil tanks. Straight answers, no overselling.</p>
+      <div class="cta">
+        <a class="btn pri" href="#scanner"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg>Scan My Furnace</a>
+        <a class="btn sec glass" href="tel:+18603461137">Call Now</a>
+      </div>
+    </div>
+    <aside class="preview glass" aria-label="AI thermal scanner preview">
+      <a class="pv-scan" href="#scanner">
+        <span class="pv-head"><strong>AI Thermal Scanner</strong><span class="badge">Simulated demo</span></span>
+        <span class="pv-view"><canvas id="pvHeat" width="600" height="450" role="img" aria-label="Simulated thermal view of a cast-iron boiler"></canvas><i class="laser" aria-hidden="true"></i></span>
+        <span class="pv-read"><span><b>Cast-Iron Hydronic Boiler</b><small>Est. 14–18 years · Sample</small></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="pv-voice" href="#desk"><span class="micdot"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></span>Talk to the AI desk<span class="miniwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
+    </aside>
+  </div>
+</section>
+
+<!-- Craft -->
+<section class="sec craft" id="craft" aria-labelledby="h-craft">
+  <div class="wrap">
+    <div class="head split rv">
+      <h2 id="h-craft">Old-school craft. <span class="nb">Zero overselling.</span></h2>
+      <p>Some Middletown houses have been standing for 100 to 200 years, and their heating has been added to and patched the whole way. The right fix starts with looking at what's actually there, then telling you plainly what it needs.</p>
+    </div>
+    <div class="bento">
+      <figure class="manifold rv">
+        <img src="assets/craft-copper-manifold-4x3.webp" width="1600" height="1200" alt="Copper heating pipes and a pressure gauge feeding a cast-iron manifold" loading="lazy" decoding="async">
+        <figcaption><blockquote>“As an owner of a 200 year old home, it is important to find skilled tradesman.”</blockquote><cite>Megan E. · BestProsInTown</cite></figcaption>
+      </figure>
+      <a class="svc rv" href="#intake" data-equip="boiler"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg><h3>Oil &amp; Gas Boilers</h3><p>The heat behind your radiators and baseboards, oil-fired or gas.</p><span class="go">Start with a boiler<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="svc rv" href="#intake" data-equip="furnace"><svg class="ic" aria-hidden="true"><use href="#i-wind"/></svg><h3>Furnace Repair &amp; Cleaning</h3><p>Repair, maintenance and cleaning for forced-air heat.</p><span class="go">Start with a furnace<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="svc rv" href="#intake" data-equip="water"><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><h3>Water Heaters</h3><p>Hot water heater installation and repair.</p><span class="go">Start with a water heater<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="svc rv" href="#intake" data-equip="tank"><svg class="ic" aria-hidden="true"><use href="#i-tank"/></svg><h3>Oil Tanks</h3><p>Not sure about the tank in your basement? Describe what you see.</p><span class="go">Start with an oil tank<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+
+      <div class="ticket rv" id="firstCheck">
+        <div class="tk-intro">
+          <h3>Check This First <span>($0)</span></h3>
+          <p>Three things worth a look before you pay anyone for a service call.</p>
+          <div class="tk-out" aria-live="polite"><p id="fcMsg">0 of 3 checked</p><a class="tk-call" href="tel:+18603461137" id="fcCall" hidden>Call (860) 346-1137</a></div>
+        </div>
+        <ul>
+          <li><label><input type="checkbox" name="fc"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Thermostat batteries fresh?</b><small>Swap them even if the screen still lights up. Then set it to Heat, a few degrees above the room.</small></span><em>$0</em></label></li>
+          <li><label><input type="checkbox" name="fc"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Red emergency switch on?</b><small>Usually a red plate by the basement stairs or near the burner. It gets bumped off more than you'd think.</small></span><em>$0</em></label></li>
+          <li><label><input type="checkbox" name="fc"><span class="bx"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Oil tank gauge above 1/8?</b><small>Look for the float gauge on top of the tank. Heating with gas? Check this one off.</small></span><em>$0</em></label></li>
+        </ul>
+        <p class="tk-safe"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Smell gas, or is a CO alarm sounding? Leave the house first, then call 911 from outside.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Flame band -->
+<section class="flame" aria-label="Review excerpt">
+  <div class="ember" data-clip="macro-burner-flame-16x9.mp4" aria-hidden="true"></div>
+  <blockquote class="rv"><p>“No BS or overselling.”</p><cite>Frank M. · BestProsInTown</cite></blockquote>
+</section>
+
+<!-- Scanner -->
+<section class="sec scanner" id="scanner" aria-labelledby="h-scan">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="badge">Simulated demo</span>
+      <h2 id="h-scan">Show it the furnace. <span class="nb">Get a straight read.</span></h2>
+      <p>Pick a sample, or use a photo of your own system.</p>
+    </div>
+    <div class="scan-grid">
+      <div class="scan-side">
+        <div class="presets" role="group" aria-label="Sample equipment">
+          <button type="button" class="preset" data-kind="boiler" aria-pressed="true"><span class="ph"><img src="assets/sample-boiler-scan-4x3.webp" width="1200" height="900" alt="" loading="lazy" decoding="async"></span><span>Cast-Iron Hydronic Boiler</span></button>
+          <button type="button" class="preset" data-kind="water" aria-pressed="false"><span class="ph"><img src="assets/sample-water-heater-scan-4x3.webp" width="1200" height="900" alt="" loading="lazy" decoding="async"></span><span>Tank Water Heater</span></button>
+          <button type="button" class="preset" data-kind="furnace" aria-pressed="false"><span class="ph"><img src="assets/sample-furnace-scan-4x3.webp" width="1056" height="792" alt="" loading="lazy" decoding="async"></span><span>Forced-Air Furnace</span></button>
+        </div>
+        <label class="drop" id="drop"><input type="file" id="file" accept="image/*"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><span><b>Upload your own photo</b><small id="dropMsg">Stays on this device. Drag it here or tap to choose.</small></span></label>
+      </div>
+      <div class="scope" id="scope">
+        <div class="view" id="view">
+          <canvas id="vis" width="1200" height="900" role="img" aria-label="Sample photo: Cast-Iron Hydronic Boiler (Oil/Gas)"></canvas>
+          <canvas id="heat" width="960" height="720" aria-hidden="true"></canvas>
+          <i class="beam" aria-hidden="true"></i>
+          <div class="spots" id="spots" aria-hidden="true"></div>
+          <i class="corners" aria-hidden="true"></i>
+          <span class="scale" aria-hidden="true"><em>180°</em><i></i><em>40°</em></span>
+          <button type="button" class="btn pri runscan" id="runScan"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg>Run the scan</button>
+          <div class="lensbtns" id="lensbtns" role="group" aria-label="View" hidden><button type="button" data-v="heat" aria-pressed="true">Thermal</button><button type="button" data-v="vis" aria-pressed="false">Visible</button></div>
+        </div>
+        <div class="result" id="result" aria-live="polite">
+          <p class="r-wait" id="rWait">Run the scan to see the equipment type, an age estimate and what to check first.</p>
+          <div class="r-body" id="rBody" hidden>
+            <div class="r-id"><h3 id="rType"></h3><p id="rAge"></p></div>
+            <dl><div><dt>Likely fault</dt><dd id="rFault"></dd></div><div><dt>Suggested fix</dt><dd id="rFix"></dd></div></dl>
+            <p class="r-note" id="rNote" hidden>Sample output. This demo did not analyze your photo, and the photo never left this tab.</p>
+            <button type="button" class="btn pri" id="rSend">Send to Estimate &amp; Booking<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="fine">Simulated demo — in production, a vision model reads your furnace nameplate and symptoms automatically.</p>
+  </div>
+</section>
+
+<!-- Intake + Voice -->
+<section class="sec desk" id="intake" aria-labelledby="h-intake">
+  <div class="wrap">
+    <div class="head split rv">
+      <h2 id="h-intake">Type it or say it. <span class="nb">The ticket fills itself in.</span></h2>
+      <p>Five quick details, in any order. Write them all in one message and the desk will only ask for what's missing.</p>
+    </div>
+    <div class="duo">
+      <div class="panel chatp">
+        <div class="p-head"><h3>Intake &amp; booking</h3><span class="badge ok">Working intake · Simulated booking</span></div>
+        <div class="slots" id="slots" role="group" aria-label="Ticket details"></div>
+        <div class="pane" id="pane" tabindex="0" role="region" aria-label="Conversation"><div class="log" id="log" role="log"></div><div class="chips" id="chips" role="group" aria-label="Quick replies"></div></div>
+        <form class="say" id="sayForm" autocomplete="off"><label class="vh" for="say">Message the desk</label><input id="say" type="text" placeholder="No heat, oil boiler, Westfield" maxlength="240" enterkeyhint="send"><button type="submit" aria-label="Send message"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button></form>
+      </div>
+      <div class="panel voicep" id="desk">
+        <div class="p-head"><h3>AI Voice Desk</h3><span class="badge" id="vBadge">Simulated demo</span></div>
+        <div class="v-stage">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <button type="button" class="ptt" id="ptt" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-mic" id="pttIcon"/></svg><span class="vh" id="pttLabel">Push to talk</span></button>
+          <p class="v-status" id="vStatus" role="status">Tap to talk, or hold while you speak.</p>
+        </div>
+        <div class="v-log" id="vLog" role="log" aria-label="Call transcript" tabindex="0"><p class="v-empty">Your transcript shows up here as you speak.</p></div>
+        <button type="button" class="btn sec wide" id="vSend" hidden>Continue this in booking<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <div class="v-samples"><h4>Try a sample voice call</h4>
+          <button type="button" data-call="0">No heat in a 1920s colonial</button>
+          <button type="button" data-call="1">Water heater leaking in basement</button>
+          <button type="button" data-call="2">Annual furnace cleaning</button></div>
+        <label class="switch"><input type="checkbox" id="speak" checked><span aria-hidden="true"></span>Read the desk's replies aloud</label>
+        <p class="fine" id="vFine">This page doesn't record or save audio. Your browser's own speech service turns it into text.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Estimate + follow-up -->
+<section class="sec est" id="estimate" aria-labelledby="h-est">
+  <div class="wrap">
+    <div class="window rv" id="window">
+      <div class="thaw" data-clip="frost-thaw-window-16x9.mp4" aria-hidden="true"></div><canvas id="frost" aria-hidden="true"></canvas>
+      <div class="w-copy"><h2 id="h-est">Know the range before anyone knocks.</h2><p>Move the controls and see exactly what each line adds.</p></div>
+    </div>
+    <div class="duo">
+      <form class="panel calc" id="calc" onsubmit="return false">
+        <div class="p-head"><h3>Estimate calculator</h3><span class="badge">Sample pricing — simulated demo</span></div>
+        <p class="from" id="calcFrom" hidden></p>
+        <fieldset><legend>System type</legend><div class="seg four">
+          <label><input type="radio" name="sys" value="furnace"><span>Furnace</span></label><label><input type="radio" name="sys" value="boiler" checked><span>Boiler</span></label><label><input type="radio" name="sys" value="water"><span>Water heater</span></label><label><input type="radio" name="sys" value="tank"><span>Oil tank</span></label></div></fieldset>
+        <div class="field"><label for="age">Equipment age</label><output for="age" id="ageOut">16 years</output><input type="range" id="age" min="1" max="35" value="16"></div>
+        <fieldset><legend>Issue severity</legend><div class="seg three">
+          <label><input type="radio" name="sev" value="tune"><span>Tune-up</span></label><label><input type="radio" name="sev" value="repair" checked><span>Repair</span></label><label><input type="radio" name="sev" value="major"><span>Major part</span></label></div></fieldset>
+        <label class="switch"><input type="checkbox" id="after"><span aria-hidden="true"></span>After-hours visit</label>
+        <div class="price" aria-live="polite"><p><span id="pLo">$0</span><i>to</i><span id="pHi">$0</span></p>
+          <dl><div><dt>Diagnostic</dt><dd id="lDiag"></dd></div><div><dt>Parts est.</dt><dd id="lParts"></dd></div><div><dt>Labor est.</dt><dd id="lLabor"></dd></div><div id="lAfterRow" hidden><dt>After-hours</dt><dd id="lAfter"></dd></div></dl>
+          <p class="advice" id="advice"></p></div>
+        <div class="row"><button type="button" class="btn pri" id="calcBook">Use this in booking<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="btn sec" href="tel:+18603461137">Call for a real quote</a></div>
+        <p class="fine">Made-up sample numbers to show how the tool works. These are not Clark's Heating prices.</p>
+      </form>
+      <div class="panel follow">
+        <div class="p-head"><h3>Automated follow-up</h3><span class="badge">Simulated demo</span></div>
+        <div class="f-grid">
+          <div class="stages" role="tablist" aria-label="Follow-up texts" id="stages">
+            <button role="tab" type="button" id="st0" aria-controls="thread" aria-selected="true"><b>Booking confirmation</b><small>Right after booking</small></button>
+            <button role="tab" type="button" id="st1" aria-controls="thread" aria-selected="false" tabindex="-1"><b>On the way</b><small>Day of the visit</small></button>
+            <button role="tab" type="button" id="st2" aria-controls="thread" aria-selected="false" tabindex="-1"><b>Honesty check-in</b><small>The day after</small></button>
+            <button role="tab" type="button" id="st3" aria-controls="thread" aria-selected="false" tabindex="-1"><b>Fall tune-up reminder</b><small>Next September</small></button>
+          </div>
+          <div class="phone"><div class="ph-top"><svg class="em" aria-hidden="true"><use href="#i-ember"/></svg><b>Clark's Heating</b><small>Sample texts</small></div><div class="thread" id="thread" role="tabpanel" aria-labelledby="st0" tabindex="0"></div></div>
+        </div>
+        <p class="fine">No texts are sent from this page. Details come from the ticket above once you book one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="sec reviews" id="reviews" aria-labelledby="h-rev">
+  <div class="backdrop" aria-hidden="true"><img src="assets/warm-living-room-16x9.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap">
+    <div class="head split rv">
+      <h2 id="h-rev">Middletown's heat, <span class="nb">handled right.</span></h2>
+      <div class="score"><p class="big">4.8<em>★</em></p><p>63 reviews on BestProsInTown<br>92% are 5-star</p></div>
+    </div>
+    <div class="quotes">
+      <figure class="rv"><blockquote>“We had an emergency situation with our home furnace, Bill Clark was phenomenal, timely, and came out after hours to rectify the issue with a smile on his face. He had us up and running in no time! Five stars, highly recommend.”</blockquote><figcaption><b>Fred F.</b> Jan 2026<span>BestProsInTown</span></figcaption></figure>
+      <figure class="rv"><blockquote>“The only heating company we will use! Super knowledgeable &amp; friendly, expert tradesmanship &amp; reasonable pricing. Have used them for routine maintenance &amp; recently had an emergency and they got to us in less than an hour and resolved the issue right away.”</blockquote><figcaption><b>Rozalynd K.</b> Dec 2025<span>BestProsInTown</span></figcaption></figure>
+      <figure class="rv"><blockquote>“Great all round experience. Great workmanship on time and on budget. No BS or overselling.”</blockquote><figcaption><b>Frank M.</b> Aug 2026<span>BestProsInTown</span></figcaption></figure>
+      <figure class="rv"><blockquote>“We are so happy we switched to Clark's Heating for our heating needs. As an owner of a 200 year old home, it is important to find skilled tradesman.”</blockquote><figcaption><b>Megan E.</b> Oct 2024<span>BestProsInTown</span></figcaption></figure>
+      <figure class="rv"><blockquote>“My gas furnace stopped working since Thanksgiving . I called 3 different companies and they wanted way too much money. I was referred to Clark's by a friend and I am so pleased with the work they did... No gimmicks, just facts and great work.”</blockquote><figcaption><b>Rita J.</b> Dec 2023<span>BestProsInTown</span></figcaption></figure>
+      <figure class="rv"><blockquote>“Always a pleasure. Knowledgeable, quick and efficient, friendly. Couldn't be happier.”</blockquote><figcaption><b>Suz</b> Jul 2026<span>BestProsInTown</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="f-main">
+      <div><p class="brand"><svg class="em" aria-hidden="true"><use href="#i-ember"/></svg><span>Clark's Heating</span></p>
+        <address>16 Alsop Ave, Middletown, CT 06457<br>Near Alsop Ave &amp; Washington St. Serving Middletown and the surrounding area.</address></div>
+      <a class="f-call" href="tel:+18603461137">(860) 346-1137</a>
+    </div>
+    <div class="f-sub"><button type="button" data-owner>Owner View (ROI Demo)</button><p>Demo built for Clark's Heating by William Garten</p></div>
+  </div>
+</footer>
+
+<nav class="dock" aria-label="Quick actions"><a class="btn pri" href="tel:+18603461137"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call Now</a><a class="btn sec" href="#intake"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>AI Desk</a></nav>
+
+<!-- Owner View -->
+<dialog class="drawer" id="owner" aria-labelledby="h-own">
+  <div class="d-in">
+    <div class="d-head"><h2 id="h-own">What is a missed call worth?</h2><button type="button" class="x" id="ownClose" aria-label="Close Owner View"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <span class="badge">Illustrative ROI calculator · Simulated demo</span>
+    <p class="d-lede">When you're in a basement with both hands full, the phone still rings. Set these to match your own week.</p>
+    <div class="d-big" aria-live="polite"><p>Heating-season revenue recovered</p><strong id="oSeason">$0</strong></div>
+    <div class="d-two"><div><p>Recovered calls / month</p><strong id="oCalls">0</strong></div><div><p>Monthly revenue recovered</p><strong id="oMonth">$0</strong></div></div>
+    <div class="d-sliders">
+      <div class="field"><label for="s1">Missed calls a week while on a job</label><output id="s1o" for="s1"></output><input type="range" id="s1" min="0" max="20" value="4"></div>
+      <div class="field"><label for="s2">Average job value</label><output id="s2o" for="s2"></output><input type="range" id="s2" min="100" max="2000" step="25" value="425"></div>
+      <div class="field"><label for="s3">AI capture &amp; booking rate</label><output id="s3o" for="s3"></output><input type="range" id="s3" min="10" max="100" step="5" value="65"></div>
+      <div class="field"><label for="s4">Active heating months a year</label><output id="s4o" for="s4"></output><input type="range" id="s4" min="1" max="12" value="6"></div>
+    </div>
+    <div class="d-break"><h3>Inside those recovered calls, each month</h3>
+      <div class="meter"><p><span>After-hours calls caught</span><b id="oAfter"></b></p><i><u id="mAfter"></u></i><small>Assumes 40% of missed calls come in after hours</small></div>
+      <div class="meter"><p><span>Photo-triaged truck rolls</span><b id="oPhoto"></b></p><i><u id="mPhoto"></u></i><small>Assumes 30% of callers send a photo before the visit</small></div></div>
+    <p class="d-note">Illustrative demo model using sample assumptions — not guaranteed revenue. Uses 4.33 weeks a month. A call can count in both bars.</p>
+  </div>
+</dialog>
+</body>
+</html>
