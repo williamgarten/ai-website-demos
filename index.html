@@ -1,220 +1,498 @@
 <!DOCTYPE html>
-<html lang="en" data-accent="slate">
+<html lang="en" data-base="charcoal" data-accent="orange">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Demo sites</title>
+<title>Demo sites by William Garten</title>
+<meta name="description" content="Demo websites for local home and auto service companies in Connecticut, built by William Garten.">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Space+Grotesk:wght@500..700&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Space+Grotesk:wght@500..700&amp;display=swap"></noscript>
 <style>
-/* Accent is chosen per trade by generate.py via <html data-accent="..."> */
+/* Fallbacks matched to the web fonts' size, so the swap doesn't move the page. */
+@font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust: 107%; ascent-override: 90.5%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: "Grotesk Fallback"; src: local("Arial Bold"), local("Arial"); size-adjust: 103%; ascent-override: 95.5%; descent-override: 28.3%; line-gap-override: 0%; }
+
+/* ---- Palette: 3 dark bases x 3 accents ---- */
 :root {
-  --accent: #1559a6; --accent-deep: #0d3a6e; --accent-soft: #eaf1f9;
-  --ink: #1c2126; --muted: #56606a; --line: #d9dee3; --paper: #fff; --tint: #f5f6f7;
-  --bar: 76px;
+  --base: #0B0D11; --base-2: #151920; --base-3: #20252E;
+  --accent: #F97316; --accent-ink: #C2410C; --on-accent: #0B0D11;
+  --paper: #F5F6F8; --white: #FFF; --ink: #14171D; --ink-2: #4A515E; --line: #DFE2E8;
+  --mute: #B4BBC8; --edge: rgba(255, 255, 255, .13);
+  --display: "Space Grotesk", "Grotesk Fallback", system-ui, sans-serif;
+  --body: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --r: 16px; --ease: cubic-bezier(.2, .7, .2, 1);
 }
-[data-accent="warm"]  { --accent: #b03f0c; --accent-deep: #7a2a07; --accent-soft: #fbeee7; }
-[data-accent="blue"]  { --accent: #1559a6; --accent-deep: #0d3a6e; --accent-soft: #eaf1f9; }
-[data-accent="slate"] { --accent: #47586c; --accent-deep: #2b3746; --accent-soft: #edf0f3; }
-[data-accent="teal"]  { --accent: #0b6b68; --accent-deep: #074845; --accent-soft: #e6f2f1; }
-[data-accent="amber"] { --accent: #855600; --accent-deep: #5a3a00; --accent-soft: #faf1de; }
-[data-accent="violet"] { --accent: #6d3fa0; --accent-deep: #472670; --accent-soft: #f2ecf9; }
-[data-accent="red"]   { --accent: #a82a2a; --accent-deep: #721919; --accent-soft: #faeaea; }
-[data-accent="sky"]   { --accent: #0b6a8f; --accent-deep: #07475f; --accent-soft: #e5f2f8; }
-[data-accent="olive"] { --accent: #5c6414; --accent-deep: #3d430c; --accent-soft: #f2f4e2; }
-[data-accent="green"] { --accent: #2c6e2f; --accent-deep: #1b481e; --accent-soft: #e9f3ea; }
+[data-base="slate"] { --base: #0F172A; --base-2: #18233A; --base-3: #1F2B43; --ink: #111A2E; --on-accent: #0F172A; }
+[data-base="navy"] { --base: #0A1628; --base-2: #112238; --base-3: #182B44; --ink: #0D1B30; --on-accent: #0A1628; }
+[data-accent="amber"] { --accent: #F59E0B; --accent-ink: #A8430A; }
+[data-accent="copper"] { --accent: #D97757; --accent-ink: #9A3412; }
 
+/* ---- Base ---- */
 *, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0; padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom));
-  font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--ink); background: var(--paper); overflow-wrap: break-word;
-}
-h1, h2, p, ul, blockquote, figure { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.0625rem/1.6 var(--body); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, figure, blockquote, fieldset { margin: 0; padding: 0; }
 ul { list-style: none; }
-a { color: var(--accent); }
+fieldset { border: 0; min-width: 0; }
+h1, h2, h3, .brand-name { font-family: var(--display); font-weight: 700; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: break-word; }
+h2 { font-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem); line-height: 1.06; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.hero :focus-visible { outline-color: #fff; }
-.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.icon { width: 1.25em; height: 1.25em; fill: currentColor; flex: none; }
-.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-.narrow { max-width: 720px; }
+.section:not(.dark) :focus-visible, .strip :focus-visible, .form-card :focus-visible { outline-color: var(--accent-ink); }
+.wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: 20px; }
+.icon { width: 1.25em; height: 1.25em; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; top: 8px; left: 8px; z-index: 60; padding: 12px 18px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 600; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.fine { font-size: .875rem; color: var(--ink-2); }
+.section { padding-block: clamp(72px, 9vw, 128px); }
+.white { background: var(--white); }
+.dark { background: var(--base); color: var(--white); }
+.head { max-width: 720px; margin-bottom: clamp(32px, 4vw, 56px); }
+.head p { margin-top: 16px; font-size: 1.125rem; color: var(--ink-2); }
+.dark .head p { color: var(--mute); }
 
-/* Header */
-.site-header { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.header-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.brand > div { min-width: 0; }
-.brand-mark { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 10px; background: var(--accent); color: #fff; }
-.brand-name { font-weight: 700; font-size: 1.125rem; line-height: 1.25; }
-.brand-sub { color: var(--muted); font-size: .9rem; line-height: 1.35; margin-top: 2px; }
-.header-call { display: none; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 20px; border: 1px solid transparent; border-radius: 12px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: transform .2s var(--ease), background-color .2s, border-color .2s; }
+.btn:active { transform: scale(.98); }
+.btn-lg { min-height: 56px; padding-inline: 26px; font-size: 1.0625rem; }
+.btn-accent { background: var(--accent); color: var(--on-accent); }
+.btn-accent:hover { background: color-mix(in srgb, var(--accent) 86%, white); }
+.btn-ghost { border-color: rgba(255, 255, 255, .34); background: rgba(255, 255, 255, .06); color: var(--white); }
+.btn-ghost:hover { background: rgba(255, 255, 255, .14); }
+.btn-dark { background: var(--base); color: var(--white); }
+.btn-dark:hover { background: var(--base-3); }
+.full { width: 100%; }
+.tag { display: inline-block; padding: 5px 11px; border: 1px solid var(--edge); border-radius: 8px; font-size: .875rem; font-weight: 500; line-height: 1.3; color: var(--white); background: rgba(255, 255, 255, .07); }
 
-/* Hero */
-.hero { position: relative; overflow: hidden; background: var(--accent-deep); color: #fff; padding: 48px 0 44px; }
-.hero .wrap { position: relative; }
-.hero-art { position: absolute; right: -50px; bottom: -60px; width: 280px; height: 280px; fill: #fff; opacity: .07; }
-h1 { font-size: clamp(2rem, 7vw, 3.25rem); line-height: 1.12; letter-spacing: -.02em; max-width: 18ch; text-wrap: balance; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 24px;
-  border: 2px solid transparent; border-radius: 10px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
-}
-.hero .btn { flex: 1 1 260px; }
-.btn-call { background: #fff; color: var(--accent-deep); font-size: 1.1875rem; }
-.btn-ghost { border-color: rgba(255,255,255,.65); color: #fff; }
-.btn-submit { background: var(--accent); color: #fff; }
-.btn-submit:hover { background: var(--accent-deep); }
-.rating { margin-top: 24px; font-weight: 600; }
-.rating-secondary { margin-top: 4px; font-size: .9rem; opacity: .9; }
+/* ---- Nav ---- */
+.nav { position: sticky; top: 0; z-index: 30; color: var(--white); background: color-mix(in srgb, var(--base) 78%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); border-bottom: 1px solid var(--edge); }
+.nav-row { display: flex; align-items: center; gap: 20px; min-height: 72px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; margin-right: auto; text-decoration: none; }
+.brand-name { font-size: 1.125rem; line-height: 1.15; letter-spacing: -.015em; }
+.mark-tile { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: var(--on-accent); }
+.mark { width: 26px; height: 26px; }
+.nav-links { display: none; gap: 4px; }
+.nav-links a { padding: 10px 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: #E3E7EE; text-decoration: none; white-space: nowrap; }
+.nav-links a:hover { background: rgba(255, 255, 255, .1); color: var(--white); }
+.nav-call-num { display: none; }
 
-/* Highlight */
-.highlight { background: var(--accent-soft); padding: 32px 0; }
-.highlight blockquote, .highlight .plain { font-size: 1.1875rem; line-height: 1.5; max-width: 62ch; }
-.highlight figcaption { margin-top: 10px; color: var(--muted); font-size: .9rem; }
+/* ---- Hero ---- */
+.hero { position: relative; isolation: isolate; overflow: hidden; margin-top: -73px; padding-top: 73px; background: var(--base); color: var(--white); }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background:
+  radial-gradient(60% 70% at 78% 62%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+  radial-gradient(50% 60% at 100% 0%, var(--base-3), transparent 75%); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--base) 92%, transparent) 0 40%, transparent 72% 88%, var(--base)); }
+.art { position: absolute; z-index: -2; right: max(-30px, calc(50% - 190px)); bottom: 8px; width: 380px; max-width: none; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.art .w { stroke: rgba(255, 255, 255, .5); stroke-width: 2.5; }
+.art .f, .art .g { stroke: rgba(255, 255, 255, .26); stroke-width: 1.5; }
+.art .h { stroke: rgba(255, 255, 255, .15); stroke-width: 1.5; }
+.art .win { stroke: rgba(255, 255, 255, .34); stroke-width: 1.5; fill: color-mix(in srgb, var(--accent) 13%, transparent); }
+.sys { stroke: var(--accent); stroke-width: 3; }
+.sys .k { stroke-width: 5; }
+.sys .t { stroke-width: 2; opacity: .75; }
+.sys .s { fill: var(--base-2); }
+.sys .d { stroke-dasharray: 3 11; }
+.sys .fill, .sys .fill2, .sys .fill3 { stroke: none; fill: var(--accent); opacity: .5; }
+.sys .fill2 { opacity: .24; }
+.sys .fill3 { opacity: .13; }
+.hero-in { display: flex; align-items: flex-start; padding-block: 40px 350px; }
+.hero-copy { width: 100%; max-width: 640px; }
+.hero h1 { font-size: clamp(2.625rem, 1.5rem + 5vw, 5rem); line-height: 1; letter-spacing: -.04em; }
+.lede { margin-top: 22px; max-width: 34em; font-size: 1.125rem; color: #D5DAE3; text-wrap: pretty; }
+.pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border: 1px solid var(--edge); border-radius: 99px; background: color-mix(in srgb, var(--base-3) 80%, transparent); font-size: .875rem; font-weight: 500; line-height: 1.4; }
+.pulse { position: relative; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #34D399; }
+.pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #34D399; animation: pulse 2s ease-out infinite; }
+@keyframes pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.cta-row .btn { flex: 1 1 240px; }
 
-/* Sections */
-.section { padding: 48px 0; }
-.tinted { background: var(--tint); }
-.section h2 { font-size: 1.625rem; line-height: 1.2; letter-spacing: -.01em; margin-bottom: 20px; }
-.services { display: grid; gap: 0 32px; }
-.services li { display: flex; align-items: center; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
-.services .icon { color: var(--accent); }
+/* ---- Trust strip and brands ---- */
+.strip { padding-block: 36px 40px; background: var(--white); border-bottom: 1px solid var(--line); }
+.badges { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-bottom: 12px; }
+.badges li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.badges .icon { color: var(--accent-ink); }
+.brands { margin-top: 32px; }
+.brands-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brands h2 { font-size: 1.125rem; line-height: 1.3; letter-spacing: -.01em; }
+.mq-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; border: 0; border-radius: 10px; background: none; font-size: .875rem; font-weight: 500; color: var(--ink-2); }
+.mq-toggle:hover { background: var(--paper); }
+.mq-toggle .icon { width: 16px; height: 16px; }
+[aria-pressed="false"] > .when-off, [aria-pressed="true"] > .when-on { display: none; }
+.marquee { overflow: hidden; margin-block: 12px 14px; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.track { display: flex; width: max-content; animation: slide 90s linear infinite; }
+.track ul { display: flex; gap: 12px; padding-right: 12px; }
+.track li { padding: 11px 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-family: var(--display); font-weight: 500; white-space: nowrap; }
+.marquee:hover .track, .marquee.paused .track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
 
+/* ---- Bento services ---- */
+.bento { display: grid; gap: 16px; margin-top: clamp(32px, 4vw, 56px); }
+.tile { position: relative; border-radius: var(--r); background: var(--white); border: 1px solid var(--line); overflow: hidden; }
+.service > a { display: flex; align-items: flex-start; gap: 16px; height: 100%; padding: 22px; text-decoration: none; }
+.tile h3 { font-size: 1.25rem; line-height: 1.2; }
+.tile-text { flex: 1; min-width: 0; }
+.tile-note { display: block; margin-top: 6px; color: var(--ink-2); text-wrap: pretty; }
+.tile-icon { width: 28px; height: 28px; color: var(--accent-ink); }
+.tile-go { width: 20px; height: 20px; color: var(--ink-2); transition: transform .25s var(--ease); }
+.service:hover .tile-go { transform: translate(3px, -3px); }
+.service { transition: border-color .2s; }
+.service:hover { border-color: var(--ink-2); }
+.service a:focus-visible { outline-offset: -4px; }
+.service:first-child { background: var(--base); border-color: var(--base); color: var(--white); }
+.service:first-child .tile-note, .service:first-child .tile-go { color: var(--mute); }
+.service:first-child .tile-icon { color: var(--accent); }
+.service:first-child a:focus-visible { outline-color: var(--accent); }
+.quote-tile { display: flex; align-items: flex-end; padding: 26px 22px; }
+.quote-tile blockquote, .quote-tile > p { font: 500 1.25rem/1.4 var(--display); letter-spacing: -.01em; text-wrap: pretty; }
+.quote-tile figcaption { margin-top: 14px; font-size: .9375rem; color: var(--ink-2); }
+.cta { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 22px; padding: 26px 22px; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.cta :focus-visible { outline-color: var(--base) !important; }
+
+/* ---- AI Dispatch ---- */
+.dispatch { display: grid; gap: 20px; }
+.ask { display: grid; gap: 32px; min-width: 0; }
+legend { padding: 0; margin-bottom: 14px; font: 700 1.25rem/1.3 var(--display); letter-spacing: -.01em; }
+.issues { display: grid; gap: 12px; }
+.issue { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px solid var(--edge); border-radius: 14px; background: var(--base-2); cursor: pointer; transition: border-color .2s, background-color .2s; }
+.issue:hover, .switch:hover { border-color: rgba(255, 255, 255, .4); }
+.issue input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.issue .icon { width: 26px; height: 26px; color: var(--accent); }
+.issue strong, .switch strong { display: block; font-weight: 600; line-height: 1.35; }
+.issue small, .switch small { display: block; font-size: .9375rem; line-height: 1.45; color: var(--mute); }
+.issue:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--base-3); }
+.issue:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px; border: 1px solid var(--edge); border-radius: 14px; background: var(--base-2); cursor: pointer; transition: border-color .2s; }
+.switch + .switch { margin-top: 12px; }
+.switch input { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 54px; height: 32px; margin: 0; border: 2px solid #8C95A5; border-radius: 99px; background: transparent; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.switch input::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--white); transition: transform .25s var(--ease), background-color .2s; }
+.switch input:checked { background: var(--accent); border-color: var(--accent); }
+.switch input:checked::after { transform: translateX(22px); background: var(--base); }
+.quote { align-self: start; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: 26px 22px; border-radius: 20px; border: 1px solid var(--edge); background: linear-gradient(160deg, var(--base-3), var(--base-2)); }
+.quote > div { width: 100%; }
+.q-label { color: var(--mute); font-size: 1rem; }
+.q-price { margin: 2px 0 20px; font: 700 clamp(2.25rem, 1.5rem + 3vw, 3.375rem)/1.1 var(--display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.q-slot { font: 500 1.375rem/1.3 var(--display); letter-spacing: -.01em; }
+.q-foot { color: var(--mute); }
+.q-foot a, .done a, .no-reviews a { font-weight: 600; color: var(--white); text-underline-offset: 3px; white-space: nowrap; }
+.lock-form { display: grid; gap: 16px; }
+.field label { display: block; margin-bottom: 6px; font-size: .9375rem; font-weight: 600; }
+.field input, .field select, .field textarea { display: block; width: 100%; min-height: 50px; padding: 11px 14px; border: 1px solid #7C8596; border-radius: 10px; background: var(--white); color: var(--ink); font-size: 1rem; }
+.field textarea { resize: vertical; }
+.done { display: grid; gap: 12px; justify-items: start; outline: none; }
+.done-icon { width: 44px; height: 44px; padding: 10px; border-radius: 50%; background: #34D399; color: #06251A; }
+.done p { font-size: 1.125rem; }
+.done .done-note { font-size: .875rem; color: var(--mute); }
+.link { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- VIP plan ---- */
+.plan { display: grid; gap: 40px; align-items: center; }
+.plan-card { padding: 28px 22px; border-radius: 24px; background: var(--base); color: var(--white); }
+.plan-card h2 { margin-top: 20px; }
+.plan-sub { margin-top: 12px; font-size: 1.125rem; color: var(--mute); }
+.seg { display: inline-flex; margin-top: 28px; padding: 4px; border-radius: 12px; background: var(--base-3); }
+.seg button { min-height: 44px; padding: 8px 22px; border: 0; border-radius: 9px; background: none; font-weight: 600; color: #E3E7EE; }
+.seg [aria-pressed="true"] { background: var(--white); color: var(--ink); }
+.plan-price { display: flex; align-items: baseline; gap: 4px; margin-top: 22px; font-family: var(--display); font-size: 1.5rem; color: var(--mute); }
+.plan-price strong { font-size: clamp(4rem, 3rem + 4vw, 6rem); line-height: 1; letter-spacing: -.05em; color: var(--white); }
+.plan-save { margin: 10px 0 28px; color: var(--mute); }
+table { width: 100%; border-collapse: collapse; }
+caption { margin-bottom: 12px; text-align: left; font: 700 1.5rem/1.2 var(--display); letter-spacing: -.02em; }
+.plan-table th, .plan-table td { padding: 17px 6px; border-bottom: 1px solid var(--line); text-align: center; font-weight: 500; }
+.plan-table th[scope="row"] { padding-left: 0; text-align: left; font-weight: 400; line-height: 1.4; }
+.plan-table thead th { width: 24%; font-weight: 600; }
+.plan-table .yes { width: 22px; height: 22px; color: var(--accent-ink); stroke-width: 3; vertical-align: middle; }
+.plan-table .no { color: #6B7280; vertical-align: middle; }
+.plan-table .fine { margin-top: 16px; }
+
+/* ---- Reviews ---- */
 .reviews { display: grid; gap: 16px; }
-.review { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-.stars { display: flex; gap: 2px; color: #b26a00; margin-bottom: 10px; }
-.stars .icon { width: 18px; height: 18px; }
-.stars .off { color: #cdd3d9; }
-.review blockquote { white-space: pre-line; }
-.review figcaption { margin-top: 14px; font-size: .9375rem; }
-.review .author { font-weight: 700; }
-.review .date, .review .source { color: var(--muted); }
-.review .source { display: block; font-size: .8125rem; margin-top: 2px; }
+.review { display: flex; flex-direction: column; padding: 26px 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--white); }
+.stars { display: flex; gap: 3px; margin-bottom: 18px; color: var(--accent-ink); }
+.star { width: 20px; height: 20px; fill: currentColor; }
+.star.off { fill: none; }
+.review blockquote { margin-bottom: 24px; text-wrap: pretty; overflow-wrap: break-word; }
+.review.short blockquote { font: 500 1.5rem/1.35 var(--display); letter-spacing: -.015em; }
+.review.mid blockquote { font-size: 1.125rem; }
+.review.long blockquote { font-size: 1rem; }
+.review figcaption { margin-top: auto; font-size: .9375rem; line-height: 1.5; color: var(--ink-2); }
+.author { font-weight: 600; color: var(--ink); }
+.date::before { content: "· "; }
+.source { display: block; }
+.no-reviews { padding: clamp(28px, 5vw, 56px); border-radius: 20px; background: var(--base); color: var(--white); }
+.no-reviews p { max-width: 20em; font: 500 clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem)/1.3 var(--display); letter-spacing: -.02em; }
 
-.chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.chips li { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-weight: 600; }
-.chips .icon { width: 1em; height: 1em; }
-.area-note { margin-top: 14px; color: var(--muted); }
+/* ---- Area and request ---- */
+.contact { display: grid; gap: 56px; }
+.area { scroll-margin-top: 100px; }
+.towns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.towns li { display: inline-flex; align-items: center; gap: 12px; padding: 14px 20px; border: 1px solid var(--edge); border-radius: 12px; background: var(--base-2); font: 500 1.375rem/1.2 var(--display); letter-spacing: -.01em; }
+.towns.many li { padding: 10px 14px; gap: 8px; font-size: 1.0625rem; }
+.towns .icon { color: var(--accent); }
+.area-note { margin-top: 18px; font-size: 1.125rem; color: var(--mute); }
+.area-note::first-letter { text-transform: uppercase; }
+.big-phone { display: inline-flex; align-items: center; gap: 14px; margin-top: 32px; font: 700 clamp(1.75rem, 1.3rem + 2vw, 2.5rem)/1.2 var(--display); letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
+.big-phone:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.big-phone .icon { width: 28px; height: 28px; color: var(--accent); }
+.form-card { padding: 28px 22px; border-radius: 24px; background: var(--white); color: var(--ink); }
+.form-card h2 { margin-bottom: 24px; font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem); }
+#request-form { display: grid; gap: 18px; }
+.form-card .done a { color: var(--accent-ink); }
 
-/* Form */
-.form { display: grid; gap: 16px; }
-.field { min-width: 0; }
-.field label { display: block; font-weight: 600; margin-bottom: 6px; }
-.field input, .field select, .field textarea {
-  display: block; width: 100%; min-height: 50px; padding: 11px 14px; font: inherit; font-size: 1rem; color: var(--ink);
-  background: var(--paper); border: 1px solid #87919b; border-radius: 8px;
+/* ---- Footer ---- */
+.footer { padding-block: 32px; background: var(--base); color: var(--mute); border-top: 1px solid var(--edge); font-size: .9375rem; }
+.footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; }
+.footer a { padding-block: 10px; }
+
+/* ---- Chat and sticky bar ---- */
+.bubble { display: none; position: fixed; right: 24px; bottom: 24px; z-index: 35; place-items: center; width: 64px; height: 64px; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 30px rgba(5, 8, 14, .34), 0 0 0 1px rgba(5, 8, 14, .12); transition: transform .3s var(--ease), opacity .2s, visibility .2s; }
+.bubble .icon { width: 28px; height: 28px; }
+.bubble:hover { transform: scale(1.06); }
+.bubble:focus-visible { outline: 3px solid var(--white); outline-offset: -7px; }
+.bubble.tucked, .chatting .bubble { opacity: 0; visibility: hidden; transform: translateY(24px) scale(.8); }
+.chat { position: fixed; z-index: 40; inset: auto 0 0 0; width: 100%; max-width: none; height: min(620px, 86dvh); max-height: none; margin: 0; padding: 0; border: 0; border-radius: 20px 20px 0 0; background: var(--white); color: var(--ink); box-shadow: 0 24px 70px rgba(5, 8, 14, .4); overflow: hidden; }
+.chat[open] { display: flex; flex-direction: column; animation: rise .32s var(--ease); }
+.chat::backdrop { background: rgba(5, 8, 14, .62); }
+@keyframes rise { from { transform: translateY(32px); opacity: 0; } }
+body:has(dialog:modal) { overflow: hidden; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--base); color: var(--white); }
+.chat-head h2 { font-size: 1.125rem; line-height: 1.3; }
+.chat-head p { font-size: .875rem; line-height: 1.4; color: var(--mute); }
+.chat-x { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border: 0; border-radius: 10px; background: none; color: inherit; }
+.chat-x:hover { background: rgba(255, 255, 255, .12); }
+.chat-log { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px; background: var(--paper); }
+.chat :focus-visible { outline-color: var(--accent-ink); outline-offset: -3px; }
+.chat-head :focus-visible { outline-color: var(--accent); }
+.msg { width: fit-content; max-width: 86%; margin-bottom: 10px; padding: 11px 15px; border-radius: 16px; font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.bot { background: var(--white); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+.me { margin-left: auto; background: var(--base-3); color: var(--white); border-bottom-right-radius: 5px; }
+.msg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.msg-actions > *, .chips button { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid #A9B0BD; border-radius: 10px; background: var(--white); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.msg-actions > *:hover, .chips button:hover { border-color: var(--ink); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px 4px; scrollbar-width: none; }
+.chips button { flex: none; font-weight: 500; }
+.chat-form { display: flex; gap: 8px; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); }
+.chat-form input { flex: 1; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1px solid #7C8596; border-radius: 10px; background: var(--white); font-size: 1rem; }
+.chat-form button { display: grid; place-items: center; width: 48px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); }
+.bar { position: fixed; inset: auto 0 0 0; z-index: 30; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--base) 88%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid var(--edge); }
+.bar .btn { min-height: 52px; }
+.btn-bar { border-color: rgba(255, 255, 255, .34); background: var(--base-3); color: var(--white); }
+
+/* ---- Scroll reveal: only once script.js is known to run ---- */
+.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---- Breakpoints ---- */
+@media (max-width: 767px) {
+  body:not(.directory) .footer { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: 96px; }
 }
-.form-result { margin-top: 20px; padding: 16px 18px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 10px; }
-.form-result a { font-weight: 700; white-space: nowrap; }
-
-.site-footer { padding: 24px 0 84px; color: var(--muted); font-size: .8125rem; border-top: 1px solid var(--line); }
-
-/* Mobile call bar */
-.call-bar { position: fixed; inset: auto 0 0; z-index: 10; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
-.call-bar .btn { width: 100%; background: var(--accent); color: #fff; }
-
-/* Chat mockup */
-.chat-launcher {
-  position: fixed; right: 16px; bottom: calc(var(--bar) + 12px + env(safe-area-inset-bottom)); z-index: 20;
-  display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 20px; border: 2px solid #fff; border-radius: 999px;
-  background: var(--ink); color: #fff; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.22);
+@media (max-width: 479px) {
+  .brand-name { font-size: 1rem; }
+  .nav-row { gap: 12px; }
 }
-.chat-panel {
-  position: fixed; right: 16px; bottom: calc(var(--bar) + 12px + env(safe-area-inset-bottom)); z-index: 30;
-  display: flex; flex-direction: column; width: min(360px, calc(100vw - 32px)); max-height: calc(100vh - var(--bar) - 36px);
-  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 12px 36px rgba(0,0,0,.25);
+@media (min-width: 600px) {
+  .issues { grid-template-columns: 1fr 1fr; }
+  .bento { grid-template-columns: 1fr 1fr; }
+  .s4, .s6, .quote-tile { grid-column: span 2; }
+  #request-form { grid-template-columns: 1fr 1fr; }
+  .wide { grid-column: 1 / -1; }
+  .nav-call-word { display: none; }
+  .nav-call-num { display: inline; }
 }
-.chat-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 8px 10px 16px; background: var(--ink); color: #fff; }
-.chat-head > div { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
-.chat-head h2 { font-size: 1.0625rem; }
-.chat-badge { padding: 2px 8px; border-radius: 4px; background: #fff; color: var(--ink); font-size: .75rem; font-weight: 700; }
-.chat-close { width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 1.75rem; line-height: 1; cursor: pointer; }
-.chat-close:focus-visible { outline-color: #fff; outline-offset: -4px; }
-.chat-log { display: flex; flex-direction: column; gap: 10px; padding: 16px; overflow-y: auto; }
-.msg { max-width: 86%; padding: 9px 13px; border-radius: 12px; font-size: .9375rem; line-height: 1.45; }
-.msg .who { display: block; font-size: .75rem; font-weight: 700; }
-.msg.visitor { align-self: flex-end; background: var(--accent); color: #fff; }
-.msg.assistant { align-self: flex-start; background: #eceff1; }
-.chat-caption { padding: 10px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; text-align: center; }
-
-/* Directory page */
-.directory li { border-bottom: 1px solid var(--line); }
-.directory a { display: block; padding: 14px 0; text-decoration: none; }
-.directory strong { display: block; text-decoration: underline; text-underline-offset: 3px; }
-.directory span { color: var(--muted); font-size: .9375rem; }
-
-@media (min-width: 720px) {
-  :root { --bar: 0px; }
-  .call-bar { display: none; }
-  .header-call { display: inline-flex; }
-  .hero { padding: 84px 0 76px; }
-  .hero-art { right: 4%; width: 400px; height: 400px; }
-  .hero .btn { flex: 0 0 auto; }
-  .section { padding: 68px 0; }
-  .services, .form { grid-template-columns: 1fr 1fr; }
-  .full { grid-column: 1 / -1; }
-  .reviews { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); align-items: start; }
-  .site-footer { padding-bottom: 24px; }
+@media (min-width: 768px) {
+  .wrap { padding-inline: 32px; }
+  .bar { display: none; }
+  .bubble { display: grid; }
+  .footer { padding-bottom: 112px; }
+  .cta-row .btn { flex: none; }
+  .art { right: -70px; bottom: 20px; width: 480px; }
+  .hero::after { background: linear-gradient(90deg, var(--base) 50%, color-mix(in srgb, var(--base) 72%, transparent) 72%, transparent 96%), linear-gradient(0deg, var(--base), transparent 7%); }
+  .hero-in { align-items: center; min-height: min(780px, calc(100svh - 150px)); padding-block: 72px 96px; }
+  .chat { inset: auto 24px 24px auto; width: 400px; height: min(620px, calc(100dvh - 120px)); border-radius: 20px; }
+  .chips { flex-wrap: wrap; }
+  .quote, .plan-card, .form-card { padding: 36px; }
+  .review, .quote-tile, .cta, .service > a { padding: 28px; }
+  .reviews.n2, .reviews.n3 { grid-template-columns: 1fr 1fr; }
+  .reviews.n3 .review:first-child { grid-column: span 2; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (min-width: 1000px) {
+  .nav-links { display: flex; }
+  .bento { grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(216px, auto); }
+  .s2 { grid-column: span 2; }
+  .s3 { grid-column: span 3; }
+  .s4 { grid-column: span 4; }
+  .s6 { grid-column: span 6; }
+  .s6 { min-height: 0; }
+  .service > a { flex-direction: column; justify-content: space-between; }
+  .service .tile-text { flex: none; }
+  .service .tile-go { position: absolute; top: 28px; right: 28px; }
+  .service .tile-icon { width: 32px; height: 32px; }
+  .s4.service h3 { font-size: 2rem; letter-spacing: -.03em; }
+  .s4.service .tile-icon { width: 44px; height: 44px; }
+  .s4.service .tile-note { font-size: 1.125rem; }
+  .cta.s6, .cta.s4, .cta.s3 { flex-direction: row; align-items: center; }
+  .cta h3 { font-size: 1.5rem; }
+  .dispatch { grid-template-columns: 1.35fr 1fr; gap: 32px; }
+  .plan { grid-template-columns: 1fr 1.15fr; gap: 72px; }
+  .reviews.n3 { grid-template-columns: repeat(3, 1fr); }
+  .reviews.n3 .review:first-child { grid-column: auto; }
+  .reviews.n1 { max-width: 760px; }
+  .contact { grid-template-columns: 1fr 1.1fr; gap: 72px; align-items: start; }
+  .art { right: max(-40px, calc(50vw - 660px)); bottom: 34px; width: min(660px, 54vw); }
+  .hero::after { background: linear-gradient(90deg, var(--base) 30%, color-mix(in srgb, var(--base) 55%, transparent) 54%, transparent 74%), linear-gradient(0deg, var(--base), transparent 7%); }
+}
+
+/* ---- Directory page ---- */
+.d-head { padding-block: 40px 64px; background: radial-gradient(60% 120% at 90% 0%, var(--base-3), transparent 70%), var(--base); color: var(--white); }
+.d-by { font: 700 1.125rem var(--display); }
+.d-head h1 { max-width: 15em; margin-top: 56px; font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem); line-height: 1.04; letter-spacing: -.035em; }
+.d-search { position: relative; max-width: 520px; margin-top: 32px; }
+.d-search .icon { position: absolute; top: 18px; left: 18px; color: var(--ink-2); }
+.d-search input { width: 100%; min-height: 56px; padding: 12px 18px 12px 50px; border: 0; border-radius: 12px; background: var(--white); color: var(--ink); }
+.d-main { padding-block: 32px 80px; }
+.d-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.d-filters button { min-height: 44px; padding: 8px 16px; border: 1px solid #A9B0BD; border-radius: 99px; background: var(--white); font-size: .9375rem; font-weight: 500; }
+.d-filters [aria-pressed="true"] { background: var(--base); border-color: var(--base); color: var(--white); }
+.d-main :focus-visible { outline-color: var(--accent-ink); }
+.d-count { margin: 20px 0 16px; color: var(--ink-2); }
+.d-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.d-grid a { display: flex; flex-direction: column; height: 100%; padding: 22px; border-radius: var(--r); background: var(--base); color: var(--white); text-decoration: none; transition: transform .25s var(--ease); }
+.d-grid a:hover { transform: translateY(-4px); }
+.d-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 36px; }
+.d-tag { font-size: .875rem; color: var(--accent); }
+.d-grid h2 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -.02em; }
+.d-where { margin: 6px 0 18px; color: var(--mute); }
+.d-rating { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--edge); font-size: .9375rem; }
+.d-rating.none { color: var(--mute); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .track { width: auto; }
+  .track ul { flex-wrap: wrap; justify-content: center; padding-inline: 20px; }
+  .clone, .mq-toggle { display: none !important; }
+  .track ul.clone { display: none; }
+  .marquee { -webkit-mask: none; mask: none; }
+}
 </style>
 </head>
-<body>
-<main class="section"><div class="wrap narrow">
-  <h2>Demo sites</h2>
-  <ul class="directory">
-    <li><a href="clarks-heating/index.html"><strong>Clark&#x27;s Heating</strong><span>Middletown, CT · Heating</span></a></li>
-    <li><a href="j-and-j-tonucci-plumbing-heating/index.html"><strong>J &amp; J Tonucci Plumbing Heating</strong><span>Wethersfield, CT · Plumbing &amp; heating</span></a></li>
-    <li><a href="air-on-time-llc/index.html"><strong>Air on Time LLC</strong><span>Cromwell, CT · HVAC</span></a></li>
-    <li><a href="napolitano-roofing/index.html"><strong>Napolitano Roofing</strong><span>East Glastonbury, CT · Roofing</span></a></li>
-    <li><a href="jp-bachand-contracting/index.html"><strong>JP Bachand Contracting</strong><span>Newington, CT · Waterproofing &amp; restoration</span></a></li>
-    <li><a href="prime-time-heating-llc/index.html"><strong>Prime Time Heating, LLC</strong><span>Middletown, CT · HVAC</span></a></li>
-    <li><a href="r-follo-and-sons-plumbing-heating-and-mechanical-llc/index.html"><strong>R Follo &amp; Sons Plumbing Heating &amp; Mechanical LLC</strong><span>Newington, CT · Plumbing &amp; HVAC</span></a></li>
-    <li><a href="cantin-plumbing-co/index.html"><strong>Cantin Plumbing Co</strong><span>Wethersfield, CT · Plumbing</span></a></li>
-    <li><a href="p-and-m-plumbing-contractors/index.html"><strong>P &amp; M Plumbing Contractors</strong><span>Rocky Hill, CT · Plumbing</span></a></li>
-    <li><a href="turner-and-sons-roofing-and-siding-llc/index.html"><strong>Turner &amp; Sons Roofing &amp; Siding LLC</strong><span>Middletown, CT · Roofing &amp; siding</span></a></li>
-    <li><a href="mylo-plumbing-and-heating/index.html"><strong>Mylo Plumbing &amp; Heating</strong><span>Glastonbury, CT · Plumbing &amp; heating</span></a></li>
-    <li><a href="general-sewer-service-llc/index.html"><strong>General Sewer Service LLC</strong><span>Wethersfield, CT · Sewer &amp; drain</span></a></li>
-    <li><a href="drain-rite/index.html"><strong>Drain-Rite</strong><span>Wethersfield, CT · Plumbing &amp; drains</span></a></li>
-    <li><a href="s-j-pizzella-plumbing-and-heating/index.html"><strong>S J Pizzella Plumbing &amp; Heating</strong><span>Newington, CT · Plumbing &amp; heating</span></a></li>
-    <li><a href="campbell-cooling-llc/index.html"><strong>Campbell Cooling LLC</strong><span>Newington, CT · HVAC</span></a></li>
-    <li><a href="debow-mechanical-services/index.html"><strong>DeBow Mechanical Services</strong><span>Wethersfield, CT · HVAC &amp; plumbing</span></a></li>
-    <li><a href="pelletier-roofing-and-siding-llc/index.html"><strong>Pelletier Roofing &amp; Siding, LLC</strong><span>Newington, CT · Roofing &amp; siding</span></a></li>
-    <li><a href="spagnolo-plumbing-and-heating/index.html"><strong>Spagnolo Plumbing &amp; Heating</strong><span>Rocky Hill, CT · Plumbing &amp; heating</span></a></li>
-    <li><a href="house-brothers-plumbing-contractors-inc/index.html"><strong>House Bros. Plumbing Contractors Inc.</strong><span>Glastonbury, CT · Plumbing</span></a></li>
-    <li><a href="lonsdale-electric-llc/index.html"><strong>Lonsdale Electric</strong><span>Rocky Hill, CT · Electrician</span></a></li>
-    <li><a href="kyes-the-limit-painting-plus/index.html"><strong>Kyes the Limit Painting Plus</strong><span>Middletown, CT · Painting</span></a></li>
-    <li><a href="michael-sheehy-plumbing-and-heating/index.html"><strong>Michael Sheehy Plumbing &amp; Heating</strong><span>Wallingford, CT · Plumbing</span></a></li>
-    <li><a href="keiths-dependable-auto-service/index.html"><strong>Keith&#x27;s Dependable Auto Service</strong><span>Middletown, CT · Auto repair</span></a></li>
-    <li><a href="dany-cleaning-services/index.html"><strong>Dany Cleaning Services</strong><span>Hartford, CT · Cleaning</span></a></li>
-    <li><a href="reaper-pest-control/index.html"><strong>Reaper Pest Control</strong><span>Newington, CT · Pest control</span></a></li>
-    <li><a href="jet-plumbing/index.html"><strong>Jet Plumbing</strong><span>West Hartford, CT · Plumbing</span></a></li>
-    <li><a href="integrity-auto/index.html"><strong>Integrity Auto</strong><span>West Hartford, CT · Auto repair</span></a></li>
-    <li><a href="wethersfield-automotive/index.html"><strong>Wethersfield Automotive</strong><span>Wethersfield, CT · Auto repair</span></a></li>
-    <li><a href="billy-carlson-heating-and-air-conditioning/index.html"><strong>Billy Carlson Heating &amp; Air Conditioning</strong><span>Southington, CT · HVAC</span></a></li>
-    <li><a href="contrast-painting-plus/index.html"><strong>Contrast Painting Plus</strong><span>Cromwell, CT · Painting</span></a></li>
-    <li><a href="glastonbury-automotive/index.html"><strong>Glastonbury Automotive</strong><span>Glastonbury, CT · Auto repair</span></a></li>
-    <li><a href="dana-depercio-electric/index.html"><strong>Dana DePercio Electric</strong><span>Rocky Hill, CT · Electrician</span></a></li>
-    <li><a href="mao-electric-llc/index.html"><strong>Mao Electric</strong><span>Wethersfield, CT · Electrician</span></a></li>
-    <li><a href="hanns-on-siding/index.html"><strong>Hann&#x27;s on Siding</strong><span>Rocky Hill, CT · Siding &amp; roofing</span></a></li>
-    <li><a href="alpha-techs-hvac/index.html"><strong>Alpha Techs HVAC</strong><span>Wallingford, CT · HVAC</span></a></li>
-    <li><a href="toms-landscape-company/index.html"><strong>Tom&#x27;s Landscape Company</strong><span>Rocky Hill, CT · Landscaping</span></a></li>
-    <li><a href="jack-goldberg-and-son-ace-electric-sewer-service/index.html"><strong>Ace Electric Sewer Service</strong><span>Glastonbury, CT · Sewer &amp; drain</span></a></li>
-    <li><a href="joes-foreign-car-repair/index.html"><strong>Joe&#x27;s Foreign Car Repair</strong><span>Newington, CT · Auto repair</span></a></li>
-    <li><a href="st-lawrence-electric/index.html"><strong>St. Lawrence Electric</strong><span>Middletown, CT · Electrician</span></a></li>
-    <li><a href="santoro-electric/index.html"><strong>Santoro Electric</strong><span>Berlin, CT · Electrician</span></a></li>
-    <li><a href="total-tree-service-and-landscaping/index.html"><strong>Total Tree Service &amp; Landscaping</strong><span>Rocky Hill, CT · Landscaping &amp; tree service</span></a></li>
-    <li><a href="costa-pro-painting/index.html"><strong>Costa Pro Painting</strong><span>West Hartford, CT · Painting</span></a></li>
-    <li><a href="lidy-brazilian-cleaning-services/index.html"><strong>Lidy Brazilian Cleaning Services</strong><span>West Hartford, CT · Cleaning</span></a></li>
-    <li><a href="lawnranger/index.html"><strong>Lawnranger</strong><span>West Hartford, CT · Landscaping</span></a></li>
-    <li><a href="maids-of-hartford/index.html"><strong>Maids of Hartford</strong><span>Hartford, CT · Cleaning</span></a></li>
-    <li><a href="yalesville-roofing/index.html"><strong>Yalesville Roofing</strong><span>Wallingford, CT · Roofing</span></a></li>
-    <li><a href="jp-bellamo-and-sons-pest-controls/index.html"><strong>JP Bellamo &amp; Sons Pest Controls</strong><span>Cromwell, CT · Pest control</span></a></li>
-    <li><a href="okies-landscaping/index.html"><strong>Okie&#x27;s Landscaping</strong><span>West Hartford, CT · Landscaping</span></a></li>
-  </ul>
-</div></main>
+<body class="directory">
+<header class="d-head">
+  <div class="wrap">
+    <p class="d-by">William Garten</p>
+    <h1>48 local service companies, each with a site ready to look at.</h1>
+    <p class="lede">Every rating and review is taken from a public listing. Prices, time slots and plans are samples.</p>
+    <div class="d-search"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><label class="sr" for="d-q">Search by name or town</label><input id="d-q" type="search" placeholder="Search by name or town" autocomplete="off"></div>
+  </div>
+</header>
+<main class="d-main">
+  <div class="wrap">
+    <div class="d-filters" role="group" aria-label="Filter by trade">
+        <button type="button" data-filter="" aria-pressed="true">All trades</button>
+        <button type="button" data-filter="hvac" aria-pressed="false">Heating &amp; cooling</button>
+        <button type="button" data-filter="plumbing" aria-pressed="false">Plumbing</button>
+        <button type="button" data-filter="drains" aria-pressed="false">Sewer &amp; drain</button>
+        <button type="button" data-filter="roofing" aria-pressed="false">Roofing &amp; siding</button>
+        <button type="button" data-filter="waterproofing" aria-pressed="false">Waterproofing</button>
+        <button type="button" data-filter="electrical" aria-pressed="false">Electrical</button>
+        <button type="button" data-filter="painting" aria-pressed="false">Painting</button>
+        <button type="button" data-filter="auto" aria-pressed="false">Auto repair</button>
+        <button type="button" data-filter="cleaning" aria-pressed="false">Cleaning</button>
+        <button type="button" data-filter="pest" aria-pressed="false">Pest control</button>
+        <button type="button" data-filter="landscaping" aria-pressed="false">Landscaping &amp; tree</button>
+    </div>
+    <p class="d-count" id="d-count" role="status">48 demos</p>
+    <ul class="d-grid" id="d-grid">
+      <li data-kind="hvac" data-search="clark&#x27;s heating clark&#x27;s heating middletown heating" data-base="charcoal" data-accent="orange"><a href="clarks-heating/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2l10 10-10 10L6 12z"/><path d="M6 20l10 10 10-10v-5L16 25 6 15z" opacity=".55"/></svg></span><span class="d-tag">charcoal + orange</span></span><h2>Clark&#x27;s Heating</h2><span class="d-where">Heating · Middletown, CT</span><span class="d-rating">4.8 ★ · 63 reviews on BestProsInTown</span></a></li>
+      <li data-kind="plumbing" data-search="j &amp; j tonucci plumbing heating j &amp; j tonucci plumbing heating wethersfield plumbing &amp; heating" data-base="navy" data-accent="copper"><a href="j-and-j-tonucci-plumbing-heating/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5h10v11a10 10 0 1 1-10-11z"/></svg></span><span class="d-tag">navy + copper</span></span><h2>J &amp; J Tonucci Plumbing Heating</h2><span class="d-where">Plumbing &amp; heating · Wethersfield, CT</span><span class="d-rating">5.0 ★ · 20 reviews on BestProsInTown</span></a></li>
+      <li data-kind="hvac" data-search="air on time llc air on time llc cromwell hvac" data-base="slate" data-accent="amber"><a href="air-on-time-llc/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2l10 10-10 10L6 12z"/><path d="M6 20l10 10 10-10v-5L16 25 6 15z" opacity=".55"/></svg></span><span class="d-tag">slate + amber</span></span><h2>Air on Time LLC</h2><span class="d-where">HVAC · Cromwell, CT</span><span class="d-rating">5.0 ★ · 16 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="roofing" data-search="napolitano roofing napolitano roofing east glastonbury roofing" data-base="charcoal" data-accent="copper"><a href="napolitano-roofing/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5l12 10v5L16 10 4 20v-5z"/><path d="M16 15l12 10v3h-5l-7-6-7 6H4v-3z" opacity=".55"/></svg></span><span class="d-tag">charcoal + copper</span></span><h2>Napolitano Roofing</h2><span class="d-where">Roofing · East Glastonbury, CT</span><span class="d-rating">4.6 ★ · 27 reviews on BestProsInTown</span></a></li>
+      <li data-kind="waterproofing" data-search="jp bachand contracting jp bachand contracting newington waterproofing &amp; restoration" data-base="slate" data-accent="copper"><a href="jp-bachand-contracting/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M5 5h6v16h10V5h6v22H5z"/><path d="M13 7h6v12h-6z" opacity=".55"/></svg></span><span class="d-tag">slate + copper</span></span><h2>JP Bachand Contracting</h2><span class="d-where">Waterproofing &amp; restoration · Newington, CT</span><span class="d-rating">5.0 ★ · 8 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="hvac" data-search="prime time heating, llc prime time heating, llc middletown hvac" data-base="charcoal" data-accent="orange"><a href="prime-time-heating-llc/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2l10 10-10 10L6 12z"/><path d="M6 20l10 10 10-10v-5L16 25 6 15z" opacity=".55"/></svg></span><span class="d-tag">charcoal + orange</span></span><h2>Prime Time Heating, LLC</h2><span class="d-where">HVAC · Middletown, CT</span><span class="d-rating">5.0 ★ · 16 reviews on BestProsInTown</span></a></li>
+      <li data-kind="plumbing" data-search="r follo &amp; sons plumbing heating &amp; mechanical llc r follo &amp; sons plumbing heating &amp; mechanical llc newington plumbing &amp; hvac" data-base="slate" data-accent="amber"><a href="r-follo-and-sons-plumbing-heating-and-mechanical-llc/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5h10v11a10 10 0 1 1-10-11z"/></svg></span><span class="d-tag">slate + amber</span></span><h2>R Follo &amp; Sons Plumbing Heating &amp; Mechanical LLC</h2><span class="d-where">Plumbing &amp; HVAC · Newington, CT</span><span class="d-rating">4.6 ★ · 22 reviews on BestProsInTown</span></a></li>
+      <li data-kind="plumbing" data-search="cantin plumbing co cantin plumbing co wethersfield plumbing" data-base="slate" data-accent="copper"><a href="cantin-plumbing-co/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5h10v11a10 10 0 1 1-10-11z"/></svg></span><span class="d-tag">slate + copper</span></span><h2>Cantin Plumbing Co</h2><span class="d-where">Plumbing · Wethersfield, CT</span><span class="d-rating">5.0 ★ · 8 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="plumbing" data-search="p &amp; m plumbing contractors p &amp; m plumbing contractors rocky hill plumbing" data-base="navy" data-accent="amber"><a href="p-and-m-plumbing-contractors/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5h10v11a10 10 0 1 1-10-11z"/></svg></span><span class="d-tag">navy + amber</span></span><h2>P &amp; M Plumbing Contractors</h2><span class="d-where">Plumbing · Rocky Hill, CT</span><span class="d-rating">5.0 ★ · 14 reviews on BestProsInTown</span></a></li>
+      <li data-kind="roofing" data-search="turner &amp; sons roofing &amp; siding llc turner &amp; sons roofing &amp; siding llc middletown roofing &amp; siding" data-base="navy" data-accent="amber"><a href="turner-and-sons-roofing-and-siding-llc/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5l12 10v5L16 10 4 20v-5z"/><path d="M16 15l12 10v3h-5l-7-6-7 6H4v-3z" opacity=".55"/></svg></span><span class="d-tag">navy + amber</span></span><h2>Turner &amp; Sons Roofing &amp; Siding LLC</h2><span class="d-where">Roofing &amp; siding · Middletown, CT</span><span class="d-rating">4.8 ★ · 58 reviews on BestProsInTown</span></a></li>
+      <li data-kind="plumbing" data-search="mylo plumbing &amp; heating mylo plumbing &amp; heating glastonbury plumbing &amp; heating" data-base="navy" data-accent="amber"><a href="mylo-plumbing-and-heating/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5h10v11a10 10 0 1 1-10-11z"/></svg></span><span class="d-tag">navy + amber</span></span><h2>Mylo Plumbing &amp; Heating</h2><span class="d-where">Plumbing &amp; heating · Glastonbury, CT</span><span class="d-rating">4.9 ★ · 38 reviews on BestProsInTown</span></a></li>
+      <li data-kind="drains" data-search="general sewer service llc general sewer service llc wethersfield sewer &amp; drain" data-base="navy" data-accent="copper"><a href="general-sewer-service-llc/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M6 6h8v12h12v8H6z"/><path d="M18 6h8v8h-8z" opacity=".55"/></svg></span><span class="d-tag">navy + copper</span></span><h2>General Sewer Service LLC</h2><span class="d-where">Sewer &amp; drain · Wethersfield, CT</span><span class="d-rating">4.5 ★ · 15 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="drains" data-search="drain-rite drain-rite wethersfield plumbing &amp; drains" data-base="navy" data-accent="copper"><a href="drain-rite/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M6 6h8v12h12v8H6z"/><path d="M18 6h8v8h-8z" opacity=".55"/></svg></span><span class="d-tag">navy + copper</span></span><h2>Drain-Rite</h2><span class="d-where">Plumbing &amp; drains · Wethersfield, CT</span><span class="d-rating">4.5 ★ · 9 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="plumbing" data-search="s j pizzella plumbing &amp; heating s j pizzella plumbing &amp; heating newington plumbing &amp; heating" data-base="slate" data-accent="amber"><a href="s-j-pizzella-plumbing-and-heating/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5h10v11a10 10 0 1 1-10-11z"/></svg></span><span class="d-tag">slate + amber</span></span><h2>S J Pizzella Plumbing &amp; Heating</h2><span class="d-where">Plumbing &amp; heating · Newington, CT</span><span class="d-rating">4.3 ★ · 15 reviews on BestProsInTown</span></a></li>
+      <li data-kind="hvac" data-search="campbell cooling llc campbell cooling llc newington hvac" data-base="navy" data-accent="orange"><a href="campbell-cooling-llc/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2l10 10-10 10L6 12z"/><path d="M6 20l10 10 10-10v-5L16 25 6 15z" opacity=".55"/></svg></span><span class="d-tag">navy + orange</span></span><h2>Campbell Cooling LLC</h2><span class="d-where">HVAC · Newington, CT</span><span class="d-rating">4.5 ★ · 89 reviews on BestProsInTown</span></a></li>
+      <li data-kind="hvac" data-search="debow mechanical services debow mechanical services wethersfield hvac &amp; plumbing" data-base="charcoal" data-accent="copper"><a href="debow-mechanical-services/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2l10 10-10 10L6 12z"/><path d="M6 20l10 10 10-10v-5L16 25 6 15z" opacity=".55"/></svg></span><span class="d-tag">charcoal + copper</span></span><h2>DeBow Mechanical Services</h2><span class="d-where">HVAC &amp; plumbing · Wethersfield, CT</span><span class="d-rating">5.0 ★ · 2 reviews on Angi</span></a></li>
+      <li data-kind="roofing" data-search="pelletier roofing &amp; siding, llc pelletier roofing &amp; siding, llc newington roofing &amp; siding" data-base="slate" data-accent="orange"><a href="pelletier-roofing-and-siding-llc/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5l12 10v5L16 10 4 20v-5z"/><path d="M16 15l12 10v3h-5l-7-6-7 6H4v-3z" opacity=".55"/></svg></span><span class="d-tag">slate + orange</span></span><h2>Pelletier Roofing &amp; Siding, LLC</h2><span class="d-where">Roofing &amp; siding · Newington, CT</span><span class="d-rating none">No verified rating</span></a></li>
+      <li data-kind="plumbing" data-search="spagnolo plumbing &amp; heating spagnolo plumbing &amp; heating rocky hill plumbing &amp; heating" data-base="navy" data-accent="copper"><a href="spagnolo-plumbing-and-heating/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5h10v11a10 10 0 1 1-10-11z"/></svg></span><span class="d-tag">navy + copper</span></span><h2>Spagnolo Plumbing &amp; Heating</h2><span class="d-where">Plumbing &amp; heating · Rocky Hill, CT</span><span class="d-rating none">No verified rating</span></a></li>
+      <li data-kind="plumbing" data-search="house bros. plumbing contractors inc. house brothers plumbing contractors inc. glastonbury plumbing" data-base="slate" data-accent="copper"><a href="house-brothers-plumbing-contractors-inc/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5h10v11a10 10 0 1 1-10-11z"/></svg></span><span class="d-tag">slate + copper</span></span><h2>House Bros. Plumbing Contractors Inc.</h2><span class="d-where">Plumbing · Glastonbury, CT</span><span class="d-rating">4.6 ★ · 44 reviews on BestProsInTown</span></a></li>
+      <li data-kind="electrical" data-search="lonsdale electric lonsdale electric llc rocky hill electrician" data-base="charcoal" data-accent="orange"><a href="lonsdale-electric-llc/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M19 4v10h8L13 28V18H5z"/></svg></span><span class="d-tag">charcoal + orange</span></span><h2>Lonsdale Electric</h2><span class="d-where">Electrician · Rocky Hill, CT</span><span class="d-rating">5.0 ★ · 5 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="painting" data-search="kyes the limit painting plus kyes the limit painting plus middletown painting" data-base="navy" data-accent="amber"><a href="kyes-the-limit-painting-plus/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M5 5h22v10H5z"/><path d="M5 17h10v10H5z" opacity=".55"/><path d="M17 17h10v4H17z"/></svg></span><span class="d-tag">navy + amber</span></span><h2>Kyes the Limit Painting Plus</h2><span class="d-where">Painting · Middletown, CT</span><span class="d-rating">5.0 ★ · 3 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="plumbing" data-search="michael sheehy plumbing &amp; heating michael sheehy plumbing &amp; heating wallingford plumbing" data-base="slate" data-accent="copper"><a href="michael-sheehy-plumbing-and-heating/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5h10v11a10 10 0 1 1-10-11z"/></svg></span><span class="d-tag">slate + copper</span></span><h2>Michael Sheehy Plumbing &amp; Heating</h2><span class="d-where">Plumbing · Wallingford, CT</span><span class="d-rating">4.0 ★ · 9 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="auto" data-search="keith&#x27;s dependable auto service keith&#x27;s dependable auto service middletown auto repair" data-base="slate" data-accent="orange"><a href="keiths-dependable-auto-service/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16 4l10.400 6v12L16 28 5.600 22V10zM16 11a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></span><span class="d-tag">slate + orange</span></span><h2>Keith&#x27;s Dependable Auto Service</h2><span class="d-where">Auto repair · Middletown, CT</span><span class="d-rating">5.0 ★ · 20 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="cleaning" data-search="dany cleaning services dany cleaning services hartford cleaning" data-base="slate" data-accent="amber"><a href="dany-cleaning-services/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 4c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg></span><span class="d-tag">slate + amber</span></span><h2>Dany Cleaning Services</h2><span class="d-where">Cleaning · Hartford, CT</span><span class="d-rating">4.5 ★ · 12 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="pest" data-search="reaper pest control reaper pest control newington pest control" data-base="charcoal" data-accent="copper"><a href="reaper-pest-control/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 4l11 4v8c0 6-5 10-11 12z"/><path d="M16 4L5 8v8c0 6 5 10 11 12z" opacity=".55"/></svg></span><span class="d-tag">charcoal + copper</span></span><h2>Reaper Pest Control</h2><span class="d-where">Pest control · Newington, CT</span><span class="d-rating">5.0 ★ · 3 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="plumbing" data-search="jet plumbing jet plumbing west hartford plumbing" data-base="navy" data-accent="copper"><a href="jet-plumbing/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5h10v11a10 10 0 1 1-10-11z"/></svg></span><span class="d-tag">navy + copper</span></span><h2>Jet Plumbing</h2><span class="d-where">Plumbing · West Hartford, CT</span><span class="d-rating">5.0 ★ · 62 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="auto" data-search="integrity auto integrity auto west hartford auto repair" data-base="slate" data-accent="orange"><a href="integrity-auto/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16 4l10.400 6v12L16 28 5.600 22V10zM16 11a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></span><span class="d-tag">slate + orange</span></span><h2>Integrity Auto</h2><span class="d-where">Auto repair · West Hartford, CT</span><span class="d-rating">5.0 ★ · 20 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="auto" data-search="wethersfield automotive wethersfield automotive wethersfield auto repair" data-base="charcoal" data-accent="amber"><a href="wethersfield-automotive/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16 4l10.400 6v12L16 28 5.600 22V10zM16 11a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></span><span class="d-tag">charcoal + amber</span></span><h2>Wethersfield Automotive</h2><span class="d-where">Auto repair · Wethersfield, CT</span><span class="d-rating">4.5 ★ · 42 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="hvac" data-search="billy carlson heating &amp; air conditioning billy carlson heating &amp; air conditioning southington hvac" data-base="charcoal" data-accent="copper"><a href="billy-carlson-heating-and-air-conditioning/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2l10 10-10 10L6 12z"/><path d="M6 20l10 10 10-10v-5L16 25 6 15z" opacity=".55"/></svg></span><span class="d-tag">charcoal + copper</span></span><h2>Billy Carlson Heating &amp; Air Conditioning</h2><span class="d-where">HVAC · Southington, CT</span><span class="d-rating">4.0 ★ · 14 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="painting" data-search="contrast painting plus contrast painting plus cromwell painting" data-base="navy" data-accent="copper"><a href="contrast-painting-plus/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M5 5h22v10H5z"/><path d="M5 17h10v10H5z" opacity=".55"/><path d="M17 17h10v4H17z"/></svg></span><span class="d-tag">navy + copper</span></span><h2>Contrast Painting Plus</h2><span class="d-where">Painting · Cromwell, CT</span><span class="d-rating">5.0 ★ · 4 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="auto" data-search="glastonbury automotive glastonbury automotive glastonbury auto repair" data-base="navy" data-accent="orange"><a href="glastonbury-automotive/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16 4l10.400 6v12L16 28 5.600 22V10zM16 11a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></span><span class="d-tag">navy + orange</span></span><h2>Glastonbury Automotive</h2><span class="d-where">Auto repair · Glastonbury, CT</span><span class="d-rating">4.0 ★ · 23 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="electrical" data-search="dana depercio electric dana depercio electric rocky hill electrician" data-base="charcoal" data-accent="amber"><a href="dana-depercio-electric/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M19 4v10h8L13 28V18H5z"/></svg></span><span class="d-tag">charcoal + amber</span></span><h2>Dana DePercio Electric</h2><span class="d-where">Electrician · Rocky Hill, CT</span><span class="d-rating">5.0 ★ · 10 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="electrical" data-search="mao electric mao electric llc wethersfield electrician" data-base="charcoal" data-accent="amber"><a href="mao-electric-llc/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M19 4v10h8L13 28V18H5z"/></svg></span><span class="d-tag">charcoal + amber</span></span><h2>Mao Electric</h2><span class="d-where">Electrician · Wethersfield, CT</span><span class="d-rating">5.0 ★ · 2 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="roofing" data-search="hann&#x27;s on siding hann&#x27;s on siding rocky hill siding &amp; roofing" data-base="navy" data-accent="amber"><a href="hanns-on-siding/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5l12 10v5L16 10 4 20v-5z"/><path d="M16 15l12 10v3h-5l-7-6-7 6H4v-3z" opacity=".55"/></svg></span><span class="d-tag">navy + amber</span></span><h2>Hann&#x27;s on Siding</h2><span class="d-where">Siding &amp; roofing · Rocky Hill, CT</span><span class="d-rating">4.0 ★ · 7 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="hvac" data-search="alpha techs hvac alpha techs hvac wallingford hvac" data-base="charcoal" data-accent="copper"><a href="alpha-techs-hvac/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2l10 10-10 10L6 12z"/><path d="M6 20l10 10 10-10v-5L16 25 6 15z" opacity=".55"/></svg></span><span class="d-tag">charcoal + copper</span></span><h2>Alpha Techs HVAC</h2><span class="d-where">HVAC · Wallingford, CT</span><span class="d-rating">4.0 ★ · 10 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="landscaping" data-search="tom&#x27;s landscape company tom&#x27;s landscape company rocky hill landscaping" data-base="slate" data-accent="copper"><a href="toms-landscape-company/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M15 27V15A11 11 0 0 0 4 4v12a11 11 0 0 0 11 11z"/><path d="M17 27V19A11 11 0 0 1 28 8v8a11 11 0 0 1-11 11z" opacity=".55"/></svg></span><span class="d-tag">slate + copper</span></span><h2>Tom&#x27;s Landscape Company</h2><span class="d-where">Landscaping · Rocky Hill, CT</span><span class="d-rating">5.0 ★ · 4 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="drains" data-search="ace electric sewer service jack goldberg and son/ace electric sewer service glastonbury sewer &amp; drain" data-base="navy" data-accent="copper"><a href="jack-goldberg-and-son-ace-electric-sewer-service/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M6 6h8v12h12v8H6z"/><path d="M18 6h8v8h-8z" opacity=".55"/></svg></span><span class="d-tag">navy + copper</span></span><h2>Ace Electric Sewer Service</h2><span class="d-where">Sewer &amp; drain · Glastonbury, CT</span><span class="d-rating">4.5 ★ · 6 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="auto" data-search="joe&#x27;s foreign car repair joe&#x27;s foreign car repair newington auto repair" data-base="navy" data-accent="orange"><a href="joes-foreign-car-repair/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16 4l10.400 6v12L16 28 5.600 22V10zM16 11a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></span><span class="d-tag">navy + orange</span></span><h2>Joe&#x27;s Foreign Car Repair</h2><span class="d-where">Auto repair · Newington, CT</span><span class="d-rating">5.0 ★ · 9 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="electrical" data-search="st. lawrence electric st. lawrence electric middletown electrician" data-base="slate" data-accent="amber"><a href="st-lawrence-electric/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M19 4v10h8L13 28V18H5z"/></svg></span><span class="d-tag">slate + amber</span></span><h2>St. Lawrence Electric</h2><span class="d-where">Electrician · Middletown, CT</span><span class="d-rating">5.0 ★ · 4 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="electrical" data-search="santoro electric santoro electric berlin electrician" data-base="charcoal" data-accent="amber"><a href="santoro-electric/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M19 4v10h8L13 28V18H5z"/></svg></span><span class="d-tag">charcoal + amber</span></span><h2>Santoro Electric</h2><span class="d-where">Electrician · Berlin, CT</span><span class="d-rating">4.5 ★ · 4 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="landscaping" data-search="total tree service &amp; landscaping total tree service &amp; landscaping rocky hill landscaping &amp; tree service" data-base="slate" data-accent="copper"><a href="total-tree-service-and-landscaping/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M15 27V15A11 11 0 0 0 4 4v12a11 11 0 0 0 11 11z"/><path d="M17 27V19A11 11 0 0 1 28 8v8a11 11 0 0 1-11 11z" opacity=".55"/></svg></span><span class="d-tag">slate + copper</span></span><h2>Total Tree Service &amp; Landscaping</h2><span class="d-where">Landscaping &amp; tree service · Rocky Hill, CT</span><span class="d-rating">4.0 ★ · 10 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="painting" data-search="costa pro painting costa pro painting west hartford painting" data-base="slate" data-accent="orange"><a href="costa-pro-painting/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M5 5h22v10H5z"/><path d="M5 17h10v10H5z" opacity=".55"/><path d="M17 17h10v4H17z"/></svg></span><span class="d-tag">slate + orange</span></span><h2>Costa Pro Painting</h2><span class="d-where">Painting · West Hartford, CT</span><span class="d-rating">5.0 ★ · 3 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="cleaning" data-search="lidy brazilian cleaning services lidy brazilian cleaning services west hartford cleaning" data-base="slate" data-accent="copper"><a href="lidy-brazilian-cleaning-services/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 4c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg></span><span class="d-tag">slate + copper</span></span><h2>Lidy Brazilian Cleaning Services</h2><span class="d-where">Cleaning · West Hartford, CT</span><span class="d-rating">4.0 ★ · 4 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="landscaping" data-search="lawnranger lawnranger west hartford landscaping" data-base="charcoal" data-accent="orange"><a href="lawnranger/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M15 27V15A11 11 0 0 0 4 4v12a11 11 0 0 0 11 11z"/><path d="M17 27V19A11 11 0 0 1 28 8v8a11 11 0 0 1-11 11z" opacity=".55"/></svg></span><span class="d-tag">charcoal + orange</span></span><h2>Lawnranger</h2><span class="d-where">Landscaping · West Hartford, CT</span><span class="d-rating">5.0 ★ · 4 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="cleaning" data-search="maids of hartford maids of hartford hartford cleaning" data-base="navy" data-accent="copper"><a href="maids-of-hartford/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 4c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12z"/></svg></span><span class="d-tag">navy + copper</span></span><h2>Maids of Hartford</h2><span class="d-where">Cleaning · Hartford, CT</span><span class="d-rating">5.0 ★ · 10 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="roofing" data-search="yalesville roofing yalesville roofing wallingford roofing" data-base="charcoal" data-accent="orange"><a href="yalesville-roofing/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 5l12 10v5L16 10 4 20v-5z"/><path d="M16 15l12 10v3h-5l-7-6-7 6H4v-3z" opacity=".55"/></svg></span><span class="d-tag">charcoal + orange</span></span><h2>Yalesville Roofing</h2><span class="d-where">Roofing · Wallingford, CT</span><span class="d-rating">5.0 ★ · 6 reviews on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="pest" data-search="jp bellamo &amp; sons pest controls jp bellamo &amp; sons pest controls cromwell pest control" data-base="slate" data-accent="orange"><a href="jp-bellamo-and-sons-pest-controls/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 4l11 4v8c0 6-5 10-11 12z"/><path d="M16 4L5 8v8c0 6 5 10 11 12z" opacity=".55"/></svg></span><span class="d-tag">slate + orange</span></span><h2>JP Bellamo &amp; Sons Pest Controls</h2><span class="d-where">Pest control · Cromwell, CT</span><span class="d-rating">5.0 ★ · 1 review on Yelp, via Yahoo Local</span></a></li>
+      <li data-kind="landscaping" data-search="okie&#x27;s landscaping okie&#x27;s landscaping west hartford landscaping" data-base="slate" data-accent="copper"><a href="okies-landscaping/index.html"><span class="d-top"><span class="mark-tile"><svg class="mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M15 27V15A11 11 0 0 0 4 4v12a11 11 0 0 0 11 11z"/><path d="M17 27V19A11 11 0 0 1 28 8v8a11 11 0 0 1-11 11z" opacity=".55"/></svg></span><span class="d-tag">slate + copper</span></span><h2>Okie&#x27;s Landscaping</h2><span class="d-where">Landscaping · West Hartford, CT</span><span class="d-rating">5.0 ★ · 6 reviews on Yelp, via Yahoo Local</span></a></li>
+    </ul>
+    <p class="d-empty" id="d-empty" hidden>No demo matches that. Try a town, or switch back to all trades.</p>
+  </div>
+</main>
+<footer class="footer"><div class="wrap"><p>Demo sites by William Garten</p></div></footer>
+<script>
+(function () {
+  var input = document.getElementById("d-q");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#d-grid > li"));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+  var kind = "";
+  function update() {
+    var words = input.value.toLowerCase().replace(/’/g, "'").split(/\s+/).filter(Boolean);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var text = card.getAttribute("data-search");
+      var match = (!kind || card.getAttribute("data-kind") === kind) && words.every(function (w) { return text.indexOf(w) > -1; });
+      card.hidden = !match;
+      if (match) shown++;
+    });
+    document.getElementById("d-count").textContent = shown + (shown === 1 ? " demo" : " demos");
+    document.getElementById("d-empty").hidden = shown > 0;
+  }
+  input.addEventListener("input", update);
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      kind = button.getAttribute("data-filter");
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
+      update();
+    });
+  });
+  update();
+})();
+</script>
 </body>
 </html>
