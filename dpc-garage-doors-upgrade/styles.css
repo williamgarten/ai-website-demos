@@ -136,3 +136,6 @@ h1,h2,h3{font-weight:800;letter-spacing:-.015em;line-height:1.1}
 .top img.site-logo.tall{height:58px}
 .top img.site-logo.plate{background:#fff;border-radius:8px;padding:4px 7px;box-sizing:content-box}
 @media(max-width:520px){.top img.site-logo{height:44px}.top img.site-logo.tall{height:50px}}
+
+/* phones: a slightly shorter picture keeps the call button on the first screen */
+@media(max-width:767.98px){.hl-media{height:min(27svh,270px)}}
