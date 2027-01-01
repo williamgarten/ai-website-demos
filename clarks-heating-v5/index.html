@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="thermal.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HVACBusiness","name":"Clark's Heating","telephone":"+18603461137","url":"https://williamgarten.github.io/ai-website-demos/clarks-heating-v5/","logo":"https://williamgarten.github.io/ai-website-demos/clarks-heating-v5/assets/logo-mark.svg","address":{"@type":"PostalAddress","streetAddress":"16 Alsop Ave","addressLocality":"Middletown","addressRegion":"CT","postalCode":"06457","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Middletown, CT"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Oil and gas boilers"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Furnace repair, maintenance and cleaning"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Water heater installation and repair"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Oil tanks"}}]},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":63,"bestRating":"5"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should I check before I call about no heat?","acceptedAnswer":{"@type":"Answer","text":"Thermostat batteries, the red emergency switch by the cellar stairs, the breaker, and the oil gauge if you have a tank. Reset the breaker once. If it trips again, leave it off and call."}},{"@type":"Question","name":"What do you work on?","acceptedAnswer":{"@type":"Answer","text":"Oil and gas boilers, furnaces, water heaters and oil tanks. If you're not sure what you have, tell us what's on the label or describe it over the phone."}},{"@type":"Question","name":"How often should a boiler or furnace be cleaned?","acceptedAnswer":{"@type":"Answer","text":"Once a year is a good rule, especially on oil, because oil leaves soot behind. Get it done before the cold weather. If you have a furnace, check the filter every month or so in the winter and change it when it's dirty."}},{"@type":"Question","name":"Should I fix it or replace it?","acceptedAnswer":{"@type":"Answer","text":"Look at the age, the price of the repair, and how often it has needed one. A newer unit with one bad part is usually worth fixing. An old one on its third repair usually isn't. Ask for both prices."}},{"@type":"Question","name":"When should I call right away?","acceptedAnswer":{"@type":"Answer","text":"If you smell gas or a carbon monoxide alarm goes off, get everybody out and call 911 from outside first. Call us about no heat in freezing weather, because pipes can freeze, or about water around the boiler or water heater."}},{"@type":"Question","name":"Do you come to my town?","acceptedAnswer":{"@type":"Answer","text":"The shop is at 16 Alsop Ave in Middletown, and we work in Middletown and the surrounding area. Anywhere else, call (860) 346-1137 with your address and ask."}}]}</script>
 <script type="application/json" id="site-consent">{"slug":"clarks-heating-v5","page":"home","business":"Clark's Heating","phone":"(860) 346-1137","email":null,"address":"16 Alsop Ave, Middletown, CT 06457"}</script>
 <script src="../consent/consent.js" defer></script>
 <script src="app.js" defer></script>
@@ -38,6 +40,7 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.730 18-8-14a2 2 0 0 0-3.480 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.730-3M12 9v4M12 17h.01"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
@@ -49,7 +52,7 @@
 <header class="nav glass" id="nav">
   <a class="brand" href="#hero"><img src="assets/logo-mark.svg" width="36" height="36" alt="Clark's Heating"><span aria-hidden="true">Clark's Heating</span></a>
   <nav class="links" aria-label="Sections">
-    <a href="#scanner">Photo</a><a href="#intake">Request service</a><a href="#estimate">Estimate</a><a href="#reviews">Reviews</a>
+    <a href="#scanner">Photo</a><a href="#intake">Request service</a><a href="#estimate">Estimate</a><a href="#reviews">Reviews</a><a href="#faq">Questions</a>
     <span class="tele"><i aria-hidden="true"></i><span>MIDDLETOWN, CT · <b>19°F</b> · DEMO</span></span>
   </nav>
   <div class="acts">
@@ -249,6 +252,31 @@
       <figure class="rv"><blockquote>“We are so happy we switched to Clark's Heating for our heating needs. As an owner of a 200 year old home, it is important to find skilled tradesman.”</blockquote><figcaption><b>Megan E.</b> Oct 2024<span>BestProsInTown</span></figcaption></figure>
       <figure class="rv"><blockquote>“My gas furnace stopped working since Thanksgiving . I called 3 different companies and they wanted way too much money. I was referred to Clark's by a friend and I am so pleased with the work they did... No gimmicks, just facts and great work.”</blockquote><figcaption><b>Rita J.</b> Dec 2023<span>BestProsInTown</span></figcaption></figure>
       <figure class="rv"><blockquote>“Always a pleasure. Knowledgeable, quick and efficient, friendly. Couldn't be happier.”</blockquote><figcaption><b>Suz</b> Jul 2026<span>BestProsInTown</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="sec faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="head rv"><h2 id="h-faq">Before you call.</h2><p>Quick answers about heat and hot water.</p></div>
+    <div class="faqs rv">
+      <details open><summary>What should I check before I call about no heat?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Thermostat batteries, the red emergency switch by the cellar stairs, the breaker, and the oil gauge if you have a tank. Reset the breaker once. If it trips again, leave it off and call.</p></details>
+      <details><summary>What do you work on?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oil and gas boilers, furnaces, water heaters and oil tanks. If you're not sure what you have, tell us what's on the label or describe it over the phone.</p></details>
+      <details><summary>How often should a boiler or furnace be cleaned?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Once a year is a good rule, especially on oil, because oil leaves soot behind. Get it done before the cold weather. If you have a furnace, check the filter every month or so in the winter and change it when it's dirty.</p></details>
+      <details><summary>Should I fix it or replace it?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Look at the age, the price of the repair, and how often it has needed one. A newer unit with one bad part is usually worth fixing. An old one on its third repair usually isn't. Ask for both prices.</p></details>
+      <details><summary>When should I call right away?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>If you smell gas or a carbon monoxide alarm goes off, get everybody out and call 911 from outside first. Call us about no heat in freezing weather, because pipes can freeze, or about water around the boiler or water heater.</p></details>
+      <details><summary>Do you come to my town?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The shop is at 16 Alsop Ave in Middletown, and we work in Middletown and the surrounding area. Anywhere else, call (860) 346-1137 with your address and ask.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Service area -->
+<section class="sec area" id="area" aria-labelledby="h-area">
+  <div class="wrap">
+    <div class="panel rv">
+      <div><h2 id="h-area">Based in Middletown.</h2><p>The shop is at 16 Alsop Ave. We work in Middletown and the surrounding area.</p></div>
+      <div class="a-ask"><p>Not sure if we come to your town? Call and ask.</p><a class="btn sec" href="tel:+18603461137"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call (860) 346-1137</a></div>
     </div>
   </div>
 </section>
