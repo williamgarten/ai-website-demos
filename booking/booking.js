@@ -114,7 +114,7 @@ function picker(host, { job, onPick }) {
 }
 /* hands the chosen slot to the consent layer, which saves it with the request */
 const hand = (form, pick, service, applies = () => true) => SiteConsent.extend(form, () => {
-  if (!applies()) return {};
+  if (!applies()) { const s = service().join(', '); return s ? { service: s } : {}; } /* not saved on its own; it names the job on the lead card */
   if (!pick.check() || !pick.slot) { pick.miss(); return false; }
   if (!pick.stillOpen()) { pick.draw(); pick.miss(B.customer.errors.gone); return false; }
   return pick.lead(service().join(', '));

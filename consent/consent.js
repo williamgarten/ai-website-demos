@@ -9,7 +9,7 @@ const HERE = new URL('.', document.currentScript.src);
 const site = JSON.parse(document.getElementById('site-consent').textContent);
 const ROOT = site.page === 'home' ? './' : '../';
 const KEY = 'demo-leads:' + site.slug;
-let T = null, count = 0;
+let T = null, Card = null, count = 0;
 
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const nb = s => s.replace(/\((\d{3})\) (\d{3})-(\d{4})/g, '($1)\u00a0$2\u2011$3'); /* keeps a phone number on one line */
@@ -118,9 +118,15 @@ function submit(form, ok = true) {
   if (bad) { bad.focus(); return false; }
   const more = extras.has(form) ? extras.get(form)() : null; /* false = an add-on isn't ready, and has said why */
   if (more === false) return false;
-  const lead = { ...f.lead(), ...more };
+  /* the town, issue, urgency and times they gave, for the preview card and the owner's leads. A slip here must never block a request */
+  const { service, ...saved } = more || {}, chat = !!Card && Card.isChat(form);
+  let request; try { request = Card ? Card.gather(form, { site, extra: more, isBotQuestion }) : undefined; } catch (e) { console.error('Lead details', e); }
+  const lead = { ...f.lead(), ...saved, ...(request && { request }) };
   try { localStorage.setItem(KEY, JSON.stringify([lead, ...stored()].slice(0, 50))); } catch {}
-  setTimeout(() => { confirmAs(form, lead); document.dispatchEvent(new CustomEvent('consent:lead', { detail: { form, lead } })); });
+  setTimeout(() => {
+    confirmAs(form, lead); document.dispatchEvent(new CustomEvent('consent:lead', { detail: { form, lead } }));
+    if (Card) Card.show(form, lead, { site, demo: t('demo.label') }, chat);
+  });
   return lead;
 }
 const stored = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) ? v : []; } catch { return []; } };
@@ -209,7 +215,7 @@ function setUpOwner() {
   const card = (l, sample) => {
     const li = el('li', 'cx-lead'), log = el('details'), tick = v => v ? L.checked : L.unchecked;
     li.append(el('p', 'cx-tag' + (sample ? '' : ' cx-own'), sample ? O.sampleTag : O.browserTag), el('h4', '', l.name),
-      rows([...(moreRows ? moreRows(l) : []), [L.preference, l.preference], [L.sms, l.sms ? L.yes : L.no], [L.newsletter, l.newsletter ? L.yes : L.no], [L.phone, l.phone], [L.email, l.email || L.noEmail]]));
+      rows([...(moreRows ? moreRows(l) : []), ...(Card ? Card.ownerRows(l) : []), [L.preference, l.preference], [L.sms, l.sms ? L.yes : L.no], [L.newsletter, l.newsletter ? L.yes : L.no], [L.phone, l.phone], [L.email, l.email || L.noEmail]]));
     log.append(el('summary', '', L.log), rows([[L.time, when(l.time)], [L.boxes, `${L.sms}: ${tick(l.sms)}. ${L.newsletter}: ${tick(l.newsletter)}.`], [L.version, l.version], [L.url, l.url], [L.ip, O.ipNote], [L.agent, l.agent]]));
     li.append(log); return li;
   };
@@ -255,8 +261,8 @@ p.cx-demo{grid-column:1/-1;flex-basis:100%;justify-self:start;width:fit-content;
 .cx-scroll>.log{flex:none;height:auto;min-height:0;max-height:none;overflow:visible}
 .cx-scroll>.quick{padding-top:4px;padding-bottom:12px}
 .cx-scroll>.cap{max-height:none;overflow:visible;padding-bottom:16px}
-.log:has(>form[data-consent-ready]){height:clamp(300px,calc(100dvh - 330px),640px)}
-.pane:has(>form[data-consent-ready]){height:clamp(300px,calc(100dvh - 330px),640px);max-height:none}
+.log:has(>form[data-consent-ready]),.log:not(.cx-scroll>.log):has(>.lc-host){height:clamp(300px,calc(100dvh - 330px),640px)}
+.pane:has(>form[data-consent-ready],.lc-host){height:clamp(300px,calc(100dvh - 330px),640px);max-height:none}
 .cx-ph{padding:0 4px;border-radius:3px;background:#ffe58a;color:#221a00}
 .cx-doc{max-width:46rem;padding-block:clamp(28px,6vw,64px);font-size:17px;line-height:1.6;overflow-wrap:break-word}
 .cx-doc h1{margin:0 0 10px;font-size:clamp(30px,6vw,46px);line-height:1.1;color:inherit}
@@ -296,8 +302,11 @@ function fail() {
 
 const style = el('style'); style.textContent = CSS_TEXT; document.head.append(style);
 /* no-cache: always ask the server, so a wording change shows on the next page view */
-const ready = fetch(new URL('consent.json', HERE), { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('consent.json ' + r.status); return r.json(); }).then(json => {
-  T = json;
+const words = fetch(new URL('consent.json', HERE), { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('consent.json ' + r.status); return r.json(); });
+/* the "text you'd get" card. Forms and chat work the same without it, only the preview is missing */
+const card = import(new URL('lead-card.js', HERE)).catch(e => { console.error('The lead card did not load.', e); return null; });
+const ready = Promise.all([words, card]).then(([json, mod]) => {
+  T = json; Card = mod;
   document.querySelectorAll('[data-consent-text]').forEach(n => { n.textContent = t(n.dataset.consentText); });
   setUpChats(); setUpDoc(); setUpOwner();
   document.querySelectorAll('form').forEach(build);

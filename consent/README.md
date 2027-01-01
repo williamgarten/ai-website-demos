@@ -4,6 +4,7 @@ All contact-preference, SMS, newsletter, AI-chat disclosure, privacy-policy and 
 
 - `consent.json`: the wording, plus the simulated sample leads on the owner pages
 - `consent.js`: puts that wording on each page, checks the forms, and keeps demo requests in the browser
+- `lead-card.js`: the "Here's the text [Business] would get" card shown after each request. `consent.js` loads it, so no page links to it
 
 ## Change the wording
 
@@ -24,6 +25,17 @@ Each page has a small JSON block (`#site-consent`) with the site's slug, busines
 - The site's own submit code calls `SiteConsent.submit(form, ok)`. It returns the lead, or `false` if something is missing.
 - `data-consent-chat`, `data-consent-doc` and `data-consent-owner` mark where the chat notice, legal pages and owner section go.
 - If the wording can't load, forms and chat stay closed and show the phone number.
+
+## The lead card
+
+After a booking, request or chat is confirmed, `lead-card.js` shows a phone-style card with what the customer just entered. The card's own wording is at the top of that file. Consent wording stays in `consent.json`.
+
+- **Where the details come from:** the site's own form fields, the picked calendar slot, or the chat. Chats with a "Your request" summary are read from it. Pop-up chats show the customer's own messages as the issue, and fill in town, urgency and availability only when a message plainly says them.
+- **Placeholders:** "Not asked" means that form has no such question. "Not given" means it was left blank.
+- **Saved with the lead** as `request: { town, issue, urgency, availability }`, and listed with it on the owner page.
+- **Buttons do nothing real.** "Call customer" and "Schedule visit" only show a line saying what they would do.
+- **If the script can't load,** forms and chat work as before, without the card.
+- **Check:** `PPTR=/tmp/pptr node tools/lead-card-check.mjs`. Add `1/3`, `2/3`, `3/3` to run parts side by side.
 
 ## Demo only
 
