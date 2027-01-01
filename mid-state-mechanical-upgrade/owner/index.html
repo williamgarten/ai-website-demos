@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mid-State Mechanical: owner preview</title>
+<meta name="description" content="What an upgraded website could do for Mid-State Mechanical Contractors.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#146030">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@600;700&amp;display=swap">
+<link rel="stylesheet" href="../styles.css">
+<script src="owner.js" defer></script>
+</head>
+<body class="own">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="ow-bar"><div class="wrap"><img src="https://mid-statemechanical.com/images/logo.png" width="400" height="108" class="ow-logo" alt="Mid-State Mechanical Contractors" data-fallback="MID-STATE MECHANICAL"><a href="../">See the customer site</a></div></header>
+<main id="main">
+<section class="ow-hero"><div class="wrap">
+  <h1>Nine boxes and a quiz question stand between you and a new job.</h1>
+  <p>Your customers write about Larry, Donna, Matt and Frankie by name. The website should be as easy to deal with as they are. Here is what it asks for today, and what it could ask for instead.</p>
+</div></section>
+
+<section class="sec" aria-labelledby="h-ba"><div class="wrap">
+  <div class="head"><h2 id="h-ba">Before and after</h2><p>Your site lists every service and plenty of reviews. Getting in touch is where it gets slow.</p></div>
+  <div class="ba">
+    <div>
+      <h3>Before</h3>
+      <figure><img src="./before.jpg" width="1100" height="688" loading="lazy" alt="Current Mid-State Mechanical Contractors homepage"><figcaption>Live homepage captured Jan 1, 2027</figcaption></figure>
+      <ul class="gap">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg><span>The contact form has 9 fields, including company, address, city and a state dropdown.</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg><span>It ends with a test that makes people type the word "HVAC".</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg><span>No online booking and no chat.</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg><span>The office is open 9 to 4 on weekdays. Nothing captures a request after that.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>After</h3>
+      <figure><img src="./after.jpg" width="1100" height="688" loading="lazy" alt="Upgrade concept homepage for Mid-State Mechanical Contractors"><figcaption>Upgrade concept, same screen size</figcaption></figure>
+      <ul class="add">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>A quick-book form at the top of the page: problem, time, callback number.</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>A tap-to-call number on every screen, including phones.</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>A chat that takes the details after 4 pm and leaves Donna one clean ticket.</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Reminder texts before the visit, and a review request after it.</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>All 12 services sorted by heating, cooling and mechanical.</span></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec calc-sec" aria-labelledby="h-calc"><div class="wrap">
+  <div class="head"><h2 id="h-calc">Hours saved and front-desk workload</h2><p>The starting numbers are placeholders, because we don't know yours. Move them until they look like your week.</p></div>
+  <div class="calc">
+    <div>
+      <h3>Your week</h3>
+      <div class="sl"><label for="calls">Calls and requests a week</label><output id="o-calls" for="calls">35</output><input type="range" id="calls" min="5" max="150" step="1" value="35"></div>
+      <div class="sl"><label for="mins">Minutes of phone tag per request</label><output id="o-mins" for="mins">8 min</output><input type="range" id="mins" min="1" max="25" step="1" value="8"></div>
+      <div class="sl"><label for="missed">After-hours calls missed a week</label><output id="o-missed" for="missed">5</output><input type="range" id="missed" min="0" max="40" step="1" value="5"></div>
+      <div class="sl"><label for="value">Average job value</label><output id="o-value" for="value">$400</output><input type="range" id="value" min="100" max="5000" step="50" value="400"></div>
+      <div class="sl"><label for="rate">Missed callers who become a job</label><output id="o-rate" for="rate">25%</output><input type="range" id="rate" min="5" max="80" step="5" value="25"></div>
+    </div>
+    <div class="res">
+      <p class="badge">Illustrative estimates</p>
+      <dl class="big">
+        <div><dt>hours a week saved by month 6</dt><dd id="r-hours">2.1</dd></div>
+        <div><dt>hours a year at that pace</dt><dd id="r-year">109</dd></div>
+        <div><dt>after-hours jobs captured a month</dt><dd id="r-jobs">5.4</dd></div>
+        <div><dt>in sales a month from those jobs</dt><dd id="r-sales">$2,165</dd></div>
+      </dl>
+      <h3>Phone tag left for the front desk and dispatcher, each week</h3>
+      <ul class="load">
+      <li><span>Today</span><span><i id="w-0" style="width:100%"></i></span><b id="h-0">4.7 hr</b></li>
+      <li><span>Month 1</span><span><i id="w-1" style="width:85%"></i></span><b id="h-1">4.0 hr</b></li>
+      <li><span>Month 3</span><span><i id="w-2" style="width:70%"></i></span><b id="h-2">3.3 hr</b></li>
+      <li><span>Month 6</span><span><i id="w-3" style="width:55%"></i></span><b id="h-3">2.6 hr</b></li>
+      <li><span>Month 12</span><span><i id="w-4" style="width:45%"></i></span><b id="h-4">2.1 hr</b></li>
+      </ul>
+      <p class="small">Illustrative estimates. We assume online booking and chat take on 15% of routine requests in month 1, 30% by month 3, 45% by month 6 and 55% by month 12. Sales are before parts and labor. None of this is a promise.</p>
+    </div>
+  </div>
+  <p class="guar">This frees up the office, and it isn't about cutting anyone. Time not spent on phone tag can go to quotes, maintenance contracts and the customers who ask for Donna by name.</p>
+</div></section>
+
+<section class="sec" aria-labelledby="h-ans"><div class="wrap">
+  <div class="head"><h2 id="h-ans">When your customers ask AI who to call</h2><p>Homeowners now ask ChatGPT, Google AI Overviews, Perplexity or Grok things like "who does oil to gas conversions near Middletown, CT". Those tools answer from what they can read about you.</p></div>
+  <div class="ansq">
+    <div><h3>Structured data</h3><p>A block of code behind the page that states your name, phone, trade, towns and rating in a format machines read without guessing. It's already in this concept.</p></div>
+    <div><h3>Plain questions and answers</h3><p>The FAQ answers what homeowners type, in full sentences. That gives ChatGPT, Google AI Overviews, Perplexity or Grok something clear to quote.</p></div>
+    <div><h3>An llms.txt file</h3><p>A one-page text summary of the business for these tools. Not all of them read it yet. It takes little effort to keep, so it's worth having.</p></div>
+    <div><h3>Google Business Profile</h3><p>Keep hours, services, towns and photos current. Google leans on this profile for local answers, and it matters as much as the website.</p></div>
+    <div><h3>Matching listings</h3><p>Your name, address and phone should read the same on your site, Google, Facebook and the directories. Yours should read 770 Newfield St, Middletown and (860) 635-3230 everywhere.</p></div>
+    <div><h3>Steady reviews</h3><p>A few new reviews every month say more than a pile from years ago. The after-job text asks each customer, so nobody has to remember to.</p></div>
+  </div>
+  <p class="guar">No ranking guarantees. Nobody controls what these tools recommend, and anyone who promises a spot is guessing. This work makes you easier to find and harder to get wrong.</p>
+</div></section>
+
+<section class="sec" aria-labelledby="h-real"><div class="wrap">
+  <div class="head"><h2 id="h-real">What's real in this demo</h2></div>
+  <div class="two">
+    <div><h3>What works, what is simulated</h3><ul>
+      <li>The call buttons dial (860) 635-3230.</li>
+      <li>Reviews and facts come from your website and BestProsInTown.</li>
+      <li>Booking, chat and text messages are simulated. Nothing is sent, and no one's details are saved.</li>
+      <li>This concept is hidden from search engines until you say otherwise.</li>
+    </ul></div>
+    <div><h3>What we'd confirm with you first</h3><ul>
+      <li>Your ZIP code and full mailing address, so every listing matches.</li>
+      <li>How weekend appointments should be offered online.</li>
+      <li>Who gets booking requests, and how: text, email or both.</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><div class="ft-sub"><p>Demo built for Mid-State Mechanical Contractors by William Garten</p><p><a href="../">Back to the customer site</a></p><p class="note">This is an unofficial upgrade concept and is not affiliated with the company.</p></div></div></footer>
+</body>
+</html>
