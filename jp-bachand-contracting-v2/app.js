@@ -1,7 +1,7 @@
 /* JP Bachand Contracting demo. Everything runs in this tab: nothing is sent, saved or booked. */
 (() => {
 'use strict';
-const C = {"short":"JP Bachand","phone":"(860) 666-9737","tel":"+18606669737","demo":"Demo preview — nothing is sent or saved","towns":["Newington","West Hartford","Hartford","Wethersfield","Rocky Hill","Another town"],"more":["Hartford","West Hartford","East Hartford","Wethersfield","Newington","Rocky Hill","Glastonbury","East Glastonbury","Cromwell","Middletown","Portland","Berlin","New Britain","Farmington","Manchester","Marlborough","East Hampton","Durham","Middlefield","Haddam"],"syms":[["Water on the basement floor","basement|cellar|floor|water (in|coming)|flood|wet","Okay. See where it comes in: the wall, the floor edge or up through the floor."],["Crack in the foundation wall","crack|foundation|wall","Okay. Put a pencil mark at each end with today’s date."],["Hatchway leaking","hatch|bulkhead|stairwell","Okay. Look at the joint between the stairwell and the foundation."],["Window well filling up","window well|well","Okay. Scoop out leaves so it can drain."],["Sump pump quit","sump|pump","Okay. Check that the pump is plugged in and the outlet has not tripped."],["Yard won’t drain","yard|lawn|drain|grade|soggy","Got it."]]};
+const C = {"first":"What’s going on? Tap one or type it out.","short":"JP Bachand","phone":"(860) 666-9737","tel":"+18606669737","demo":"Demo preview — nothing is sent or saved","towns":["Newington","West Hartford","Hartford","Wethersfield","Rocky Hill","Another town"],"more":["Hartford","West Hartford","East Hartford","Wethersfield","Newington","Rocky Hill","Glastonbury","East Glastonbury","Cromwell","Middletown","Portland","Berlin","New Britain","Farmington","Manchester","Marlborough","East Hampton","Durham","Middlefield","Haddam"],"syms":[["Water on the basement floor","basement|cellar|floor|water (in|coming)|flood|wet","Okay. See where it comes in: the wall, the floor edge or up through the floor."],["Crack in the foundation wall","crack|foundation|wall","Okay. Put a pencil mark at each end with today’s date."],["Hatchway leaking","hatch|bulkhead|stairwell","Okay. Look at the joint between the stairwell and the foundation."],["Window well filling up","window well|well","Okay. Scoop out leaves so it can drain."],["Sump pump quit","sump|pump","Okay. Check that the pump is plugged in and the outlet has not tripped."],["Yard won’t drain","yard|lawn|drain|grade|soggy","Got it."]]};
 const $ = id => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -26,6 +26,17 @@ const seen = new Set(), io = new IntersectionObserver(es => { es.forEach(e => e.
 const wheel = document.querySelector('.wheel');
 if (wheel && !calm) addEventListener('scroll', () => { if (scrollY < innerHeight) wheel.style.setProperty('--turn', (scrollY * .14).toFixed(1) + 'deg'); }, { passive: true });
 
+/* optional hero clip: loads after the page is done, and not for reduced motion, data saver or slow connections */
+const hv = $('hv'), hvp = $('hvp'), net = navigator.connection || {};
+if (hv && !calm && !net.saveData && !/2g|3g/.test(net.effectiveType || '')) {
+  let held = false;
+  const load = () => { hv.src = hv.dataset.src; hv.addEventListener('playing', () => { hv.classList.add('on'); hvp.hidden = false; }, { once: true }); hv.play().catch(() => {}); };
+  const later = () => setTimeout(load, 1200);
+  document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
+  hvp.addEventListener('click', () => { held = !held; held ? hv.pause() : hv.play(); hvp.textContent = held ? 'Play video' : 'Pause video'; });
+  new IntersectionObserver(([e]) => { if (!hv.src || held) return; e.isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
+}
+
 /* symptom helper */
 const btns = $$('#sym button'), panels = $$('.ans');
 const pick = id => { btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.sym === id)); panels.forEach(p => { p.hidden = p.dataset.sym !== id; }); };
@@ -36,7 +47,7 @@ pick(btns[0].dataset.sym);
 const S = { what: null, town: null, when: null, photo: null, name: null, tel: null };
 const WHEN = [['Right away', /right (away|now)|\bnow\b|today|tonight|asap|urgent|emergency|flooding/i], ['This week', /this week|tomorrow|soon|few days|couple days/i], ['No rush', /no rush|when ?ever|plan|next (week|month|year)|not urgent/i]];
 const STEPS = [
-  { k: 'what', ask: 'What’s going on? Tap one or type it out.', opts: [...C.syms.map(s => s[0]), 'Something else'] },
+  { k: 'what', ask: C.first, opts: [...C.syms.map(s => s[0]), 'Something else'] },
   { k: 'town', ask: 'What town is the house in?', opts: C.towns },
   { k: 'when', ask: 'How soon do you need somebody?', opts: WHEN.map(w => w[0]) }];
 const HAZ = /\b(smell\w*|odou?r|rotten)\b.{0,24}\b(gas|propane|egg)|\bgas\b.{0,14}\b(smell|leak|odou?r)|carbon monoxide|\bco\b.{0,8}(alarm|detector)|on fire|smoke\b|sparks|wire.{0,10}down/i;

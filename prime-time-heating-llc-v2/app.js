@@ -1,7 +1,7 @@
 /* Prime Time Heating, LLC demo. Everything runs in this tab: nothing is sent, saved or booked. */
 (() => {
 'use strict';
-const C = {"short":"Prime Time Heating","phone":"(860) 834-8797","tel":"+18608348797","demo":"Demo preview — nothing is sent or saved","towns":["Middletown","Cromwell","Portland","Middlefield","Durham","Another town"],"more":["Hartford","West Hartford","East Hartford","Wethersfield","Newington","Rocky Hill","Glastonbury","East Glastonbury","Cromwell","Middletown","Portland","Berlin","New Britain","Farmington","Manchester","Marlborough","East Hampton","Durham","Middlefield","Haddam"],"syms":[["No heat","no heat|not heating|no warm|freezing|furnace.{0,14}(out|quit|died|stopped|off)|boiler.{0,14}(out|quit|died|stopped|off)|radiators? cold","Okay. Put fresh batteries in the thermostat, even if the screen still lights up."],["Boiler pressure or leak","pressure|gauge|relief valve|boiler","Okay. Most house boilers sit around 12 to 15 psi when cold. Write yours down."],["No hot water","no hot water|hot water.{0,12}(out|gone|cold)|out of hot water|lukewarm","Okay. Try hot water at two different sinks. If only one runs cold, it is probably that faucet."],["Water heater leaking","(water heater|hot water tank|tank).{0,18}(leak|drip|puddle|water)|leak.{0,18}(water heater|tank)","Okay. Close the cold water valve above the tank if you can reach it safely."],["Banging or strange noise","nois|bang|rattl|squeal|grind|clank|knock|loud","Okay. Note if it is at start-up, while running or when it shuts off."]]};
+const C = {"first":"What’s going on? Tap one or type it out.","short":"Prime Time Heating","phone":"(860) 834-8797","tel":"+18608348797","demo":"Demo preview — nothing is sent or saved","towns":["Middletown","Cromwell","Portland","Middlefield","Durham","Another town"],"more":["Hartford","West Hartford","East Hartford","Wethersfield","Newington","Rocky Hill","Glastonbury","East Glastonbury","Cromwell","Middletown","Portland","Berlin","New Britain","Farmington","Manchester","Marlborough","East Hampton","Durham","Middlefield","Haddam"],"syms":[["No heat","no heat|not heating|no warm|freezing|furnace.{0,14}(out|quit|died|stopped|off)|boiler.{0,14}(out|quit|died|stopped|off)|radiators? cold","Okay. Put fresh batteries in the thermostat, even if the screen still lights up."],["Boiler pressure or leak","pressure|gauge|relief valve|boiler","Okay. Most house boilers sit around 12 to 15 psi when cold. Write yours down."],["No hot water","no hot water|hot water.{0,12}(out|gone|cold)|out of hot water|lukewarm","Okay. Try hot water at two different sinks. If only one runs cold, it is probably that faucet."],["Water heater leaking","(water heater|hot water tank|tank).{0,18}(leak|drip|puddle|water)|leak.{0,18}(water heater|tank)","Okay. Close the cold water valve above the tank if you can reach it safely."],["Banging or strange noise","nois|bang|rattl|squeal|grind|clank|knock|loud","Okay. Note if it is at start-up, while running or when it shuts off."]]};
 const $ = id => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -26,6 +26,17 @@ const seen = new Set(), io = new IntersectionObserver(es => { es.forEach(e => e.
 const wheel = document.querySelector('.wheel');
 if (wheel && !calm) addEventListener('scroll', () => { if (scrollY < innerHeight) wheel.style.setProperty('--turn', (scrollY * .14).toFixed(1) + 'deg'); }, { passive: true });
 
+/* optional hero clip: loads after the page is done, and not for reduced motion, data saver or slow connections */
+const hv = $('hv'), hvp = $('hvp'), net = navigator.connection || {};
+if (hv && !calm && !net.saveData && !/2g|3g/.test(net.effectiveType || '')) {
+  let held = false;
+  const load = () => { hv.src = hv.dataset.src; hv.addEventListener('playing', () => { hv.classList.add('on'); hvp.hidden = false; }, { once: true }); hv.play().catch(() => {}); };
+  const later = () => setTimeout(load, 1200);
+  document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
+  hvp.addEventListener('click', () => { held = !held; held ? hv.pause() : hv.play(); hvp.textContent = held ? 'Play video' : 'Pause video'; });
+  new IntersectionObserver(([e]) => { if (!hv.src || held) return; e.isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
+}
+
 /* symptom helper */
 const btns = $$('#sym button'), panels = $$('.ans');
 const pick = id => { btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.sym === id)); panels.forEach(p => { p.hidden = p.dataset.sym !== id; }); };
@@ -36,7 +47,7 @@ pick(btns[0].dataset.sym);
 const S = { what: null, town: null, when: null, photo: null, name: null, tel: null };
 const WHEN = [['Right away', /right (away|now)|\bnow\b|today|tonight|asap|urgent|emergency|flooding/i], ['This week', /this week|tomorrow|soon|few days|couple days/i], ['No rush', /no rush|when ?ever|plan|next (week|month|year)|not urgent/i]];
 const STEPS = [
-  { k: 'what', ask: 'What’s going on? Tap one or type it out.', opts: [...C.syms.map(s => s[0]), 'Something else'] },
+  { k: 'what', ask: C.first, opts: [...C.syms.map(s => s[0]), 'Something else'] },
   { k: 'town', ask: 'What town is the house in?', opts: C.towns },
   { k: 'when', ask: 'How soon do you need somebody?', opts: WHEN.map(w => w[0]) }];
 const HAZ = /\b(smell\w*|odou?r|rotten)\b.{0,24}\b(gas|propane|egg)|\bgas\b.{0,14}\b(smell|leak|odou?r)|carbon monoxide|\bco\b.{0,8}(alarm|detector)|on fire|smoke\b|sparks|wire.{0,10}down/i;
