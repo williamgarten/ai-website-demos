@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Owner preview: Clark's Heating</title>
+<meta name="description" content="What missed calls might be worth to Clark's Heating, and how follow-up texts could work. A demo with sample numbers.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060709">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23060709'/%3E%3Cpath d='M12.3 3c.6 3.6 6.5 5.5 6.5 11.1a6.8 6.8 0 0 1-13.6 0c0-2.8 1.5-4.5 2.8-6 .2 1.6.7 2.6 1.6 3.1C9.5 8.1 10.3 5.2 12.3 3Z' fill='%23FF5A1F'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../styles.css">
+<script src="owner.js" defer></script>
+</head>
+<body class="own-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-ember" viewBox="0 0 17 21"><path d="M8.8 0c.7 4.2 7.7 6.3 7.7 13A8 8 0 0 1 .5 13c0-3.3 1.8-5.3 3.3-7 .2 1.9.8 3 1.9 3.6C5.5 6 6.5 2.6 8.8 0Z" fill="#FF5A1F"/><path d="M8.6 10.5c.4 2.1 3.3 2.9 3.3 5.4a3.4 3.4 0 0 1-6.8 0c0-2.2 2.2-3.2 3.5-5.4Z" fill="#FFB020"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav glass">
+  <a class="brand" href="../"><svg class="em" aria-hidden="true"><use href="#i-ember"/></svg><span>Clark's Heating</span></a>
+  <div class="acts"><a class="back" href="../">Customer site</a><a class="call" href="tel:+18603461137" aria-label="Call (860) 346-1137"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call<span class="num">(860) 346-1137</span></a></div>
+</header>
+
+<main id="main">
+<section class="own-top"><div class="wrap">
+  <h1>The phone rings while you're under a boiler.</h1>
+  <p>Some of those callers leave a message. Some just dial the next name on the list. Here's a way to put a rough number on it, and a look at what the follow-up could be.</p>
+</div></section>
+
+<section class="sec" aria-labelledby="h-calc"><div class="wrap">
+  <div class="head split"><h2 id="h-calc">What a missed call is worth.</h2>
+    <p>The starting numbers are placeholders. We don't know yours, so move them until they look like your week.</p></div>
+  <div class="duo">
+    <div class="panel">
+      <div class="p-head"><h3>Your week</h3><span class="badge">Illustrative demo model</span></div>
+      <div class="d-sliders" id="sliders">
+        <div class="field"><label for="calls">Calls missed a week while on a job</label><output for="calls" id="o-calls">4</output><input type="range" id="calls" min="0" max="20" value="4"></div>
+        <div class="field"><label for="ticket">Average ticket</label><output for="ticket" id="o-ticket">$425</output><input type="range" id="ticket" min="100" max="2000" step="25" value="425"></div>
+        <div class="field"><label for="rate">Share of those you'd win back</label><output for="rate" id="o-rate">50%</output><input type="range" id="rate" min="5" max="100" step="5" value="50"></div>
+        <div class="field"><label for="months">Busy heating months a year</label><output for="months" id="o-months">6</output><input type="range" id="months" min="1" max="12" value="6"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div aria-live="polite">
+        <dl class="d-big"><dt>Over a heating season</dt><dd id="r-season">$22,083</dd></dl>
+        <dl class="d-two"><div><dt>Calls missed a month</dt><dd id="r-missed">17.3</dd></div><div><dt>Calls won back a month</dt><dd id="r-won">8.7</dd></div><div><dt>Work won back a month</dt><dd id="r-month">$3,681</dd></div></dl>
+      </div>
+      <p class="fine">Missed calls × 4.33 weeks × share won back × average ticket × months. That's sales before parts, labor and fuel, not profit, and it isn't a promise.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec desk" aria-labelledby="h-texts"><div class="wrap">
+  <div class="head split"><h2 id="h-texts">Four texts nobody has to remember to send.</h2>
+    <p>One job, start to finish, the way a customer would see it.</p></div>
+  <div class="panel follow">
+    <div class="p-head"><h3>Follow-up texts</h3><span class="badge">Simulated demo</span></div>
+    <div class="f-grid">
+      <div class="stages" role="tablist" aria-label="Follow-up texts" id="stages">
+        <button role="tab" type="button" id="st0" aria-controls="thread" aria-selected="true"><b>You're on the list</b><small>Right after booking</small></button>
+        <button role="tab" type="button" id="st1" aria-controls="thread" aria-selected="false" tabindex="-1"><b>On the way</b><small>Day of the visit</small></button>
+        <button role="tab" type="button" id="st2" aria-controls="thread" aria-selected="false" tabindex="-1"><b>Still running right?</b><small>The day after</small></button>
+        <button role="tab" type="button" id="st3" aria-controls="thread" aria-selected="false" tabindex="-1"><b>Fall tune-up</b><small>Next September</small></button>
+      </div>
+      <div class="phone"><div class="ph-top"><svg class="em" aria-hidden="true"><use href="#i-ember"/></svg><b>Clark's Heating</b><small>Sample texts</small></div><div class="thread" id="thread" role="tabpanel" aria-labelledby="st0" tabindex="0"><div class="step"><time>Right after booking</time><p class="sms in">Clark's Heating: you're down for Thursday morning, boiler, no heat upstairs. Need to change it? Reply here or call (860)&nbsp;346&#8209;1137.</p></div><div class="step"><time>Day of the visit</time><p class="sms in">Clark's Heating: heading to you now, about 25 minutes out. If you can, clear a few feet around the boiler.</p></div><div class="step"><time>The day after</time><p class="sms in">Clark's Heating: checking in on that boiler. Heat holding steady? If anything's off, or anything wasn't clear, tell us.</p></div><div class="step"><time>Next September</time><p class="sms in">Clark's Heating: cold weather's coming. Want the boiler cleaned before you need it? Reply YES and we'll send a couple of times.</p></div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h-real"><div class="wrap">
+  <div class="head"><h2 id="h-real">What's real and what's pretend.</h2></div>
+  <div class="duo real">
+    <div class="panel"><div class="p-head"><h3>Works today</h3></div><ul><li>Every phone number on the site dials the shop</li><li>The microphone under “Chat with us”, in browsers that support it</li><li>Reviews, quoted from BestProsInTown</li></ul></div>
+    <div class="panel show"><div class="p-head"><h3>Just for show, for now</h3></div><ul><li>Photo readings and the thermal overlay</li><li>Estimates, which use made-up prices</li><li>Chat replies, service requests and texts</li></ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="f-main"><p class="brand"><svg class="em" aria-hidden="true"><use href="#i-ember"/></svg><span>Clark's Heating</span></p><a class="f-call" href="tel:+18603461137">(860) 346-1137</a></div>
+  <div class="f-sub"><p>Demo built for Clark's Heating by William Garten</p><a href="../">Back to the customer site</a></div>
+</div></footer>
+</body>
+</html>
