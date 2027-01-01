@@ -260,3 +260,10 @@ h1,h2,h3{font-weight:800;letter-spacing:-.02em;color:#1E557B}
 @media (max-width:1040px){.top nav{display:none}.top .btn{margin-left:auto}.bar .steps{grid-template-columns:1fr 1fr}.bar .who{grid-column:1/-1}}
 @media (max-width:900px){.hero{padding:44px 0 130px}.hero-grid,.rv-grid,.ed{grid-template-columns:minmax(0,1fr);gap:28px}.rv-grid,.ed{gap:16px}.towns ul{columns:3}}
 @media (max-width:640px){.wm b{font-size:25px}.wm{font-size:14px}.top .wrap{min-height:76px;gap:10px}.top .btn{min-height:44px;padding:8px 14px;font-size:16px}.top .btn .ic{display:none}.hero .call{width:100%}.her{padding:24px 22px}.bar .steps{grid-template-columns:minmax(0,1fr);padding:24px 18px 4px}.bar .book>.sim{padding:0 18px 20px}.kind button{font-size:17px;min-height:58px}.towns ul{columns:2}.ed li,.rev{padding:24px 20px}.emg .btn{width:100%}}
+
+
+/* real logo in header */
+.top img.site-logo{display:block;height:52px;width:auto;max-width:min(240px,58vw);object-fit:contain}
+.top img.site-logo.tall{height:58px}
+.top img.site-logo.plate{background:#fff;border-radius:8px;padding:4px 7px;box-sizing:content-box}
+@media(max-width:520px){.top img.site-logo{height:44px}.top img.site-logo.tall{height:50px}}

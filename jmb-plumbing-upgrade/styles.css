@@ -57,3 +57,12 @@ h2{font-size:clamp(1.75rem,3.8vw,2.7rem);line-height:1.16}
 .foot{background:#111;color:#fff;padding:48px 0}.ft-name{font:400 1.25rem/1.2 var(--disp)}
 @media(max-width:940px){.hero{background:linear-gradient(#fff 0 420px,#082F57 420px)}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:34px}.rc-w{max-width:480px;width:100%;margin:auto}.mem .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
 @media(max-width:760px){.top nav{display:none}.top .wrap{justify-content:center}.hero{background:#fff}.hero .wrap{padding:26px 0 44px}.logo{width:180px;margin-bottom:20px}.rc{padding:22px 18px 36px}.week .wrap{grid-template-columns:minmax(0,1fr)}.week li{font-size:.92rem;padding:8px 1px}.how dl div{grid-template-columns:minmax(0,1fr)}.how,.jobs,.rev,.mem{padding:50px 0}.towns{padding-top:50px}.faqs{columns:1}.qa{padding-bottom:50px}}
+
+
+/* real logo in header */
+.top img.site-logo{display:block;height:52px;width:auto;max-width:min(240px,58vw);object-fit:contain}
+.top img.site-logo.tall{height:58px}
+.top img.site-logo.plate{background:#fff;border-radius:8px;padding:4px 7px;box-sizing:content-box}
+@media(max-width:520px){.top img.site-logo{height:44px}.top img.site-logo.tall{height:50px}}
+
+.top .brand{display:flex;align-items:center;margin-right:auto}
