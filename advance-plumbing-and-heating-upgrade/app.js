@@ -1,9 +1,9 @@
 /* Advance Plumbing & Heating, Inc.: booking, after-hours chat and message previews.
-   Everything runs in this tab. No network calls, and nothing is stored. */
+   Everything runs in this tab. Nothing is sent. ../consent/consent.js supplies the consent wording and keeps demo requests in this browser. */
 (() => {
 'use strict';
 const SITE = {
-  "hello": "Hi, this is the Advance after-hours desk. What's going on at the house?",
+  "hello": "What's going on at the house?",
   "askNumber": "Leave your name and a callback number so someone can get back to you.",
   "urgent": "If this is a plumbing emergency, call (860) 232-3053 now. Technicians go out evenings and weekends too.",
   "fallback": "Thanks. If you can, add where in the house it is and when it started. That saves time on the call.",
@@ -107,7 +107,7 @@ const checkPerson = form => {
   const a = flag(name, name.value.trim() ? '' : 'Add your name so we know who to ask for.');
   const b = flag(phone, digits(phone.value).length === 10 ? '' : 'Add a 10-digit number we can call back.');
   if (!a) name.focus(); else if (!b) phone.focus();
-  return a && b;
+  return SiteConsent.submit(form, a && b);
 };
 
 /* ---------- Tabs (arrow keys, Home and End work) ---------- */
@@ -226,7 +226,7 @@ const fillTicket = (name, phone) => {
   Object.keys(t).forEach(k => { $(`[data-tk=${k}]`).textContent = t[k]; });
 };
 const hear = text => {
-  say('you', text); heard.push(text); say('us', answer(text)); quick.hidden = true;
+  say('you', text); heard.push(text); say('us', SiteConsent.answer(text, answer(text))); quick.hidden = true;
   if (ticketed) { $('[data-tk=issue]').textContent = heard.join(' / '); say('us', 'Added to your ticket.'); return; }
   if (cap.hidden) { say('us', SITE.askNumber); cap.hidden = false; log.scrollTop = log.scrollHeight; }
   const m = text.match(/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
@@ -234,7 +234,7 @@ const hear = text => {
 };
 SITE.quick.forEach(q => { const b = el('button', 'qchip', q); b.type = 'button'; b.addEventListener('click', () => { hear(q); cap.elements.name.focus(); }); quick.append(b); });
 const openChat = issue => {
-  if (!log.children.length) say('us', SITE.hello);
+  if (!log.children.length) say('us', SiteConsent.greet(SITE.hello));
   if (!chat.open) chat.showModal();
   if (issue) { hear(issue); if (!cap.hidden) cap.elements.name.focus(); } else askIn.focus();
 };
@@ -246,7 +246,7 @@ cap.addEventListener('submit', ev => {
   if (!checkPerson(cap)) return;
   const name = cap.elements.name.value.trim(), phone = pretty(cap.elements.phone.value);
   ticketed = true; cap.hidden = true; fillTicket(name, phone);
-  say('us', `Got it, ${name}. The morning ticket reads: ${heard.join(' / ')}. Call back ${phone}. ${SITE.urgent}`);
+  say('us', `Got it, ${name}. The morning ticket reads: ${heard.join(' / ')}. Phone: ${phone}. ${SITE.urgent}`);
   say('us', 'Simulated demo. No message is sent.');
   askIn.focus();
 });

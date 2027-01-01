@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="thermal.js" defer></script>
+<script type="application/json" id="site-consent">{"slug":"clarks-heating-v5","page":"home","business":"Clark's Heating","phone":"(860) 346-1137","email":null,"address":"16 Alsop Ave, Middletown, CT 06457"}</script>
+<script src="../consent/consent.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -181,13 +183,15 @@
     <div class="duo">
       <div class="panel chatp">
         <div class="p-head"><h3>Request service</h3><span class="badge ok">Working chat · Simulated request</span></div>
-        <div class="slots" id="slots" role="group" aria-label="Your request"></div>
+        <div data-consent-chat></div>
+<div class="slots" id="slots" role="group" aria-label="Your request"></div>
         <div class="pane" id="pane" tabindex="0" role="region" aria-label="Conversation"><div class="log" id="log" role="log"></div><div class="chips" id="chips" role="group" aria-label="Quick replies"></div></div>
         <form class="say" id="sayForm" autocomplete="off"><label class="vh" for="say">Chat with us</label><input id="say" type="text" placeholder="No heat, oil boiler, Westfield" maxlength="240" enterkeyhint="send"><button type="submit" aria-label="Send message"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button></form>
       </div>
       <div class="panel voicep" id="desk">
         <div class="p-head"><h3>Chat with us</h3><span class="badge" id="vBadge">Simulated demo</span></div>
-        <div class="v-stage">
+        <div data-consent-chat></div>
+<div class="v-stage">
           <canvas id="wave" aria-hidden="true"></canvas>
           <button type="button" class="ptt" id="ptt" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-mic" id="pttIcon"/></svg><span class="vh" id="pttLabel">Start talking</span></button>
           <p class="v-status" id="vStatus" role="status">Tap to talk, or hold while you speak.</p>
@@ -257,7 +261,7 @@
         <address>16 Alsop Ave, Middletown, CT 06457</address></div>
       <a class="f-call" href="tel:+18603461137">(860) 346-1137</a>
     </div>
-    <div class="f-sub"><p>Demo built for Clark's Heating by William Garten</p><a href="owner/">Owner preview</a></div>
+    <div class="f-sub"><p>Demo built for Clark's Heating by William Garten</p><a href="owner/">Owner preview</a><span data-legal> · <a href="privacy/">Privacy Policy</a> · <a href="sms-terms/">SMS Terms</a></span></div>
   </div>
 </footer>
 

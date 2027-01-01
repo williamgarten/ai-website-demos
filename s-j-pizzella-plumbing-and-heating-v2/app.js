@@ -1,7 +1,8 @@
-/* S J Pizzella Plumbing & Heating demo. Everything runs in this tab: nothing is sent, saved or booked. */
+/* S J Pizzella Plumbing & Heating demo. Nothing is sent or booked. Finished demo requests are kept in this browser only, by ../consent/consent.js,
+   which also supplies the contact-preference, consent and chat-disclosure wording. */
 (() => {
 'use strict';
-const C = {"first":"What’s going on? Tap one or type it out.","short":"S J Pizzella","phone":"(860) 666-6229","tel":"+18606666229","demo":"Demo preview — nothing is sent or saved","towns":["Newington","Wethersfield","New Britain","West Hartford","Berlin","Another town"],"more":["Hartford","West Hartford","East Hartford","Wethersfield","Newington","Rocky Hill","Glastonbury","East Glastonbury","Cromwell","Middletown","Portland","Berlin","New Britain","Farmington","Manchester","Marlborough","East Hampton","Durham","Middlefield","Haddam"],"syms":[["No hot water","no hot water|hot water.{0,12}(out|gone|cold)|out of hot water|lukewarm","Okay. Try hot water at two different sinks. If only one runs cold, it is probably that faucet."],["Water heater leaking","(water heater|hot water tank|tank).{0,18}(leak|drip|puddle|water)|leak.{0,18}(water heater|tank)","Okay. Close the cold water valve above the tank if you can reach it safely."],["Boiler pressure or leak","pressure|gauge|relief valve|boiler","Okay. Most house boilers sit around 12 to 15 psi when cold. Write yours down."],["No heat","no heat|not heating|no warm|freezing|furnace.{0,14}(out|quit|died|stopped|off)|boiler.{0,14}(out|quit|died|stopped|off)|radiators? cold","Okay. Put fresh batteries in the thermostat, even if the screen still lights up."],["Leak or dripping pipe","leak|drip|burst|puddle|pipe","Okay. Under a sink or toilet, turn the small valve clockwise until it stops."],["Toilet running or backed up","toilet|clog|backed up|overflow","Okay. Turn the valve behind the toilet clockwise to shut it off."]]};
+const C = {"first":"What’s going on? Tap one or type it out.","short":"S J Pizzella","phone":"(860) 666-6229","tel":"+18606666229","towns":["Newington","Wethersfield","New Britain","West Hartford","Berlin","Another town"],"more":["Hartford","West Hartford","East Hartford","Wethersfield","Newington","Rocky Hill","Glastonbury","East Glastonbury","Cromwell","Middletown","Portland","Berlin","New Britain","Farmington","Manchester","Marlborough","East Hampton","Durham","Middlefield","Haddam"],"syms":[["No hot water","no hot water|hot water.{0,12}(out|gone|cold)|out of hot water|lukewarm","Okay. Try hot water at two different sinks. If only one runs cold, it is probably that faucet."],["Water heater leaking","(water heater|hot water tank|tank).{0,18}(leak|drip|puddle|water)|leak.{0,18}(water heater|tank)","Okay. Close the cold water valve above the tank if you can reach it safely."],["Boiler pressure or leak","pressure|gauge|relief valve|boiler","Okay. Most house boilers sit around 12 to 15 psi when cold. Write yours down."],["No heat","no heat|not heating|no warm|freezing|furnace.{0,14}(out|quit|died|stopped|off)|boiler.{0,14}(out|quit|died|stopped|off)|radiators? cold","Okay. Put fresh batteries in the thermostat, even if the screen still lights up."],["Leak or dripping pipe","leak|drip|burst|puddle|pipe","Okay. Under a sink or toilet, turn the small valve clockwise until it stops."],["Toilet running or backed up","toilet|clog|backed up|overflow","Okay. Turn the valve behind the toilet clockwise to shut it off."]]};
 const $ = id => document.getElementById(id), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -51,7 +52,7 @@ btns.forEach(b => b.addEventListener('click', () => pick(b.dataset.sym)));
 pick(btns[0].dataset.sym);
 
 /* chat */
-const S = { what: null, town: null, when: null, photo: null, name: null, tel: null };
+const S = { what: null, town: null, when: null, photo: null, name: null, tel: null, pref: null };
 const WHEN = [['Right away', /right (away|now)|\bnow\b|today|tonight|asap|urgent|emergency|flooding/i], ['This week', /this week|tomorrow|soon|few days|couple days/i], ['No rush', /no rush|when ?ever|plan|next (week|month|year)|not urgent/i]];
 const STEPS = [
   { k: 'what', ask: C.first, opts: [...C.syms.map(s => s[0]), 'Something else'] },
@@ -60,9 +61,9 @@ const STEPS = [
 const HAZ = /\b(smell\w*|odou?r|rotten)\b.{0,24}\b(gas|propane|egg)|\bgas\b.{0,14}\b(smell|leak|odou?r)|carbon monoxide|\bco\b.{0,8}(alarm|detector)|on fire|smoke\b|sparks|wire.{0,10}down/i;
 const log = $('log'), chips = $('chips'), form = $('say'), box = $('sayIn');
 let want = 'what', turn = 0, who = null, free = false;
-const add = (me, text, cls = '') => { const m = el('div', 'msg ' + (me ? 'me' : cls)); m.append(el('b', '', me ? 'You' : C.short), el('p', '', text)); log.append(m); log.scrollTop = log.scrollHeight; return m; };
+const add = (me, text, cls = '') => { const m = el('div', 'msg ' + (me ? 'me' : cls)); m.append(el('b', '', me ? 'You' : `${C.short} ${SiteConsent.t('chat.sender')}`), el('p', '', text)); log.append(m); log.scrollTop = log.scrollHeight; return m; };
 const setChips = list => { chips.replaceChildren(...list.map(t => { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', () => user(t)); return b; })); log.scrollTop = log.scrollHeight; };
-const slip = () => ['what', 'town', 'when', 'name', 'tel'].forEach(k => { $('s-' + k).textContent = S[k] ? S[k] + (k === 'what' && S.photo ? ' (photo attached)' : '') : 'Not yet'; });
+const slip = () => ['what', 'town', 'when', 'name', 'tel', 'pref'].forEach(k => { $('s-' + k).textContent = S[k] ? S[k] + (k === 'what' && S.photo ? ' (photo attached)' : '') : 'Not yet'; });
 const reply = fn => { const id = ++turn; chips.replaceChildren(); setTimeout(() => { if (id === turn) fn(); }, calm ? 30 : 420); };
 const closeWho = () => { if (who) { who.remove(); who = null; } };
 const next = lead => { closeWho(); slip(); const s = STEPS.find(s => !S[s.k]);
@@ -73,14 +74,14 @@ function askWho() {
   who = el('form', 'who'); who.noValidate = true; who.autocomplete = 'off'; who.setAttribute('aria-label', 'Name and callback number');
   const field = (key, label, type, bad) => { const l = el('label', '', label), i = el('input', 'fld'), e = el('p', 'err'); i.type = type; i.name = key; i.maxLength = 60; i.autocomplete = 'off'; i.required = true; e.id = 'e-' + key; i.setAttribute('aria-describedby', e.id); e.setAttribute('role', 'alert'); l.append(i); who.append(l, e);
     return { i, ok: () => { const m = bad(i.value); e.textContent = m; i.setAttribute('aria-invalid', !!m); return !m; } }; };
-  who.append(el('p', 'demo', C.demo));
   const n = field('name', 'Your name', 'text', v => v.trim() ? '' : 'Put in a name so we know who to ask for.');
   const t = field('tel', 'Callback number', 'tel', v => digits(v).length === 10 ? '' : 'That needs 10 digits, area code first.');
   const b = el('button', 'btn pri', 'Finish request'); b.type = 'submit'; who.append(b);
-  who.addEventListener('submit', e => { e.preventDefault(); const miss = [n, t].filter(x => !x.ok()); if (miss.length) { miss[0].i.focus(); return; }
-    S.name = n.i.value.trim(); S.tel = digits(t.i.value).replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3'); closeWho(); slip(); want = 'done';
-    reply(() => { add(0, `Thanks, ${S.name}. On a live site this would go to the shop, and they’d call you at ${S.tel}. This one is a demo, so nothing was sent or saved.`); const m = add(0, 'Need somebody now? Call '); const a = el('a', '', C.phone); a.href = 'tel:' + C.tel; m.lastChild.append(a, '.'); setChips(['Start over']); log.focus({ preventScroll: true }); }); });
-  log.append(who); setChips(['Start over']); log.scrollTop = log.scrollHeight;
+  who.addEventListener('submit', e => { e.preventDefault(); const miss = [n, t].filter(x => !x.ok()); if (miss.length) { SiteConsent.submit(who, false); miss[0].i.focus(); return; }
+    const lead = SiteConsent.submit(who); if (!lead) return;
+    S.pref = lead.preference; S.name = n.i.value.trim(); S.tel = digits(t.i.value).replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3'); closeWho(); slip(); want = 'done';
+    reply(() => { add(0, `Thanks, ${S.name}. On a live site this would go to the shop, and they’d ${SiteConsent.reach(lead)}. This one is a demo, so nothing was sent.`); const m = add(0, 'Need somebody now? Call '); const a = el('a', '', C.phone); a.href = 'tel:' + C.tel; m.lastChild.append(a, '.'); setChips(['Start over']); log.focus({ preventScroll: true }); }); });
+  log.append(who); SiteConsent.attach(who); setChips(['Start over']); log.scrollTop = log.scrollHeight;
 }
 function reset() { Object.keys(S).forEach(k => { S[k] = null; }); closeWho(); clearPhoto(); free = false; reply(() => next('Okay, starting over.')); }
 function parse(t) {
@@ -92,7 +93,9 @@ function parse(t) {
 }
 function user(t) {
   t = t.trim(); if (!t) return; add(1, t);
-  if (HAZ.test(t)) { closeWho(); reply(() => { const m = add(0, 'Get everybody out and away from it now. Don’t touch any switches. Then call ', 'warn'), a = el('a', '', '911'); a.href = 'tel:911'; m.lastChild.append(a, ' from outside. The rest can wait.'); setChips(['Everybody’s safe, keep going']); }); return; }
+  const bot = SiteConsent.bot(t);
+  if (HAZ.test(t)) { closeWho(); reply(() => { const m = add(0, 'Get everybody out and away from it now. Don’t touch any switches. Then call ', 'warn'), a = el('a', '', '911'); a.href = 'tel:911'; m.lastChild.append(a, ' from outside. The rest can wait.'); if (bot) add(0, bot); setChips(['Everybody’s safe, keep going']); }); return; }
+  if (bot) { reply(() => { add(0, bot); const s = STEPS.find(s => s.k === want); if (s) { add(0, s.ask); setChips(s.opts); } else setChips(['Start over']); }); return; }
   if (/^start over$/i.test(t)) { reset(); return; }
   if (/keep going/i.test(t)) { reply(() => next('Good.')); return; }
   if (want === 'done') { reply(() => { add(0, `That one’s written down. Start over for a new one, or call ${C.phone}.`); setChips(['Start over']); }); return; }
@@ -107,7 +110,7 @@ function user(t) {
   reply(() => next(!Object.keys(got).length ? 'I didn’t catch that.' : tip ? tip[2] : 'Got it.'));
 }
 form.addEventListener('submit', e => { e.preventDefault(); const v = box.value; box.value = ''; user(v); });
-const hand = (what, lead) => { S.what = what; if (want === 'done') { S.name = S.tel = null; } go('chat'); reply(() => next(lead)); };
+const hand = (what, lead) => { S.what = what; if (want === 'done') { S.name = S.tel = S.pref = null; } go('chat'); reply(() => next(lead)); };
 
 /* photo stays on this device */
 const file = $('file'), shot = $('shot'); let url = null;
@@ -118,5 +121,7 @@ $('shotAdd').addEventListener('click', () => { S.photo = true; const b = btns.fi
 
 document.addEventListener('click', e => { const a = e.target.closest('[data-sym],[data-ask]'); if (!a || a.closest('#sym')) return;
   if (a.dataset.ask) { e.preventDefault(); hand(a.dataset.ask, `${a.dataset.ask}, got it.`); } else if (a.dataset.sym && a.tagName.toLowerCase() === 'a') pick(a.dataset.sym); });
-slip(); add(0, `Hi, you’ve reached the ${C.short} demo chat. ${STEPS[0].ask}`); setChips(STEPS[0].opts); log.scrollTop = 0;
+slip();
+/* the chat opens once the notice above it is showing, and not before */
+SiteConsent.ready.then(() => { if (!log.querySelector('.msg')) { add(0, SiteConsent.greet(STEPS[0].ask)); setChips(STEPS[0].opts); log.scrollTop = 0; } }, () => {});
 })();

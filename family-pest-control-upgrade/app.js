@@ -1,5 +1,5 @@
 /* Family Pest Control: booking, chat and page features.
-   Everything runs in this tab. No network calls, and nothing is stored. */
+   Everything runs in this tab. Nothing is sent. ../consent/consent.js supplies the consent wording and keeps demo requests in this browser. */
 (() => {
 'use strict';
 const SITE = {
@@ -19,7 +19,7 @@ const SITE = {
   "I hear mice",
   "Is it safe for my dog?"
  ],
- "hello": "Hi, you've reached Family Pest Control in Wallingford. What did you find?",
+ "hello": "What did you find?",
  "fallback": "I'm not sure about that one. Call (203) 265-7328, or leave your number and someone can call you.",
  "askNumber": "Leave your name and number and someone from the office can call you.",
  "afterChat": "The office would call you back.",
@@ -154,7 +154,7 @@ const checkPerson = f => {
   const a = flag(name, name.value.trim() ? '' : 'Please add your name.');
   const b = flag(phone, digits(phone.value).length === 10 ? '' : 'Please add a 10-digit phone number.');
   if (!a) name.focus(); else if (!b) phone.focus();
-  return a && b;
+  return SiteConsent.submit(f, a && b);
 };
 const checkGroups = scope => {
   let first = null;
@@ -188,7 +188,7 @@ form.addEventListener('submit', ev => {
   if (!checkGroups(form) || !checkPerson(form)) return;
   const who = form.elements.name.value.trim();
   const rows = $$('[data-row]', form).map(b => [b.dataset.row, valueOf(b)]).filter(r => r[1]);
-  rows.push(['Name', who], ['Call back', pretty(form.elements.phone.value)]);
+  rows.push(['Name', who], ['Phone', pretty(form.elements.phone.value)]);
   $('dl', done).replaceChildren(...rows.map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); return d; }));
   $('[data-who]', done).textContent = who.split(/\s+/)[0];
   $('.next', done).textContent = $('input[data-urgent]:checked', form) ? SITE.afterUrgent : SITE.after;
@@ -225,7 +225,7 @@ const answer = text => {
 };
 const offer = () => { if (!left) { cap.hidden = false; log.scrollTop = log.scrollHeight; } };
 const hear = text => {
-  say('you', text); heard.push(text); say('us', answer(text));
+  say('you', text); heard.push(text); say('us', SiteConsent.answer(text, answer(text)));
   const m = text.match(/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
   if (m) cap.elements.phone.value = pretty(m[0]);
   if ((m || heard.length === 3) && !left && cap.hidden) { say('us', SITE.askNumber); offer(); }
@@ -238,7 +238,7 @@ chip('Call me back', () => {
   offer(); cap.elements.name.focus();
 });
 $$('[data-chat]').forEach(b => b.addEventListener('click', () => {
-  if (!log.children.length) say('us', SITE.hello);
+  if (!log.children.length) say('us', SiteConsent.greet(SITE.hello));
   chat.showModal(); askIn.focus({ preventScroll: true });
 }));
 ask.addEventListener('submit', ev => { ev.preventDefault(); const t = askIn.value.trim(); if (!t) return; askIn.value = ''; hear(t); });
@@ -246,7 +246,7 @@ cap.addEventListener('submit', ev => {
   ev.preventDefault();
   if (!checkPerson(cap)) return;
   left = true; cap.hidden = true;
-  say('us', `Thanks, ${cap.elements.name.value.trim()}. We have ${pretty(cap.elements.phone.value)} as the number to call. ${SITE.afterChat}`);
+  say('us', `Thanks, ${cap.elements.name.value.trim()}. We have ${pretty(cap.elements.phone.value)}. ${SITE.afterChat}`);
   say('us', 'This is a preview, so nothing was actually sent.');
   askIn.focus({ preventScroll: true });
 });

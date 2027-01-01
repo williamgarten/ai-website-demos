@@ -1,4 +1,5 @@
-/* Clark's Heating · page behaviour. Everything runs in this tab: nothing is sent, stored or booked. */
+/* Clark's Heating · page behaviour. Everything runs in this tab: nothing is sent or booked.
+   ../consent/consent.js supplies the consent and AI-disclosure wording and keeps finished demo requests in this browser. */
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -136,23 +137,23 @@ const chat=(()=>{
    i.id='c-'+key;i.name=key;i.type=type;i.maxLength=max;i.value=who[key];i.required=true;i.autocomplete='off';l.htmlFor=i.id;e.id=i.id+'-err';e.setAttribute('aria-live','polite');i.setAttribute('aria-describedby',e.id);
    const check=()=>{const m=bad(i.value);if(e.textContent!==m)e.textContent=m;m?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid');return!m};
    i.addEventListener('input',()=>{if(i.hasAttribute('aria-invalid'))check()});d.append(l,i,e);f.append(d);return{i,check}};
-  f.append(el('span','badge',DEMO));
   const n=field('name','text','Your name',60,nameBad),t=field('tel','tel','Callback number',24,telBad);n.i.autocapitalize='words';t.i.placeholder='(860) 555-0123';
   const b=el('button','btn pri','Send request');b.type='submit';f.append(b);
-  f.addEventListener('submit',e=>{e.preventDefault();const bad=[n,t].filter(x=>!x.check());if(bad.length){bad[0].i.focus();return}
+  f.addEventListener('submit',e=>{e.preventDefault();const bad=[n,t].filter(x=>!x.check());const lead=SiteConsent.submit(f,!bad.length);if(bad.length)bad[0].i.focus();if(!lead)return;
    const name=n.i.value.trim().replace(/\s+/g,' '),tel=digits(t.i.value).replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3');
-   later(()=>{who={name,tel};const m=add('bot',`Okay, ${name}. The number to call back is ${tel}.`);book();reveal(m)});pane.focus({preventScroll:true})});
-  form=f;log.after(f);setChips(['Start over']);reveal(f);if(focus)n.i.focus({preventScroll:true})};
+   later(()=>{who={name,tel,pref:lead.preference};const m=add('bot',`Okay, ${name}. On the live site we'd ${SiteConsent.reach(lead)}.`);book();reveal(m)});pane.focus({preventScroll:true})});
+  form=f;log.after(f);SiteConsent.attach(f);setChips(['Start over']);reveal(f);if(focus)n.i.focus({preventScroll:true})};
  const book=()=>{const code='CH-'+(1000+Math.floor(Math.random()*9000));want='done';set({code});
   const t=el('div','tix'),h=el('header');h.append(el('b','','Service request'),el('span','',code));const dl=el('dl');
-  [['Name',who.name],['Callback number',who.tel]].forEach(([k,v])=>{const d=el('div');d.append(el('dt','',k),el('dd','',v));dl.append(d)});
+  [['Name',who.name],['Callback number',who.tel],[SiteConsent.t('form.summaryLabel'),who.pref]].forEach(([k,v])=>{const d=el('div');d.append(el('dt','',k),el('dd','',v));dl.append(d)});
   STEPS.forEach(s=>{const d=el('div');d.append(el('dt','',s.label),el('dd','',show(s.k,S[s.k])));dl.append(d)});
   const a=el('a','tk-call',`Call ${PHONE}`);a.href=TEL;t.append(h,el('span','badge',DEMO),dl,el('p','','If you need heat today, pick up the phone.'),a);log.append(t);setChips(['See the ballpark estimate','Start over'])};
  const restart=()=>{closeForm();who={name:'',tel:''};log.replaceChildren();$('say').value='';set({symptom:null,equip:null,area:null,urgency:null,window:null,code:null});later(()=>next('Okay, starting over.'))};
  function user(text){text=text.trim();if(!text)return;
   if(text==='See the ballpark estimate'){go('calc');return}
   add('me',text);
-  if(HAZARD.test(text)){later(()=>{const m=add('bot warn','');m.append('Get everybody out of the house now. Leave the switches alone, and call ');const a=el('a','','911');a.href='tel:911';m.append(a,' from outside. The heat can wait.');setChips(['Everybody\'s safe, keep going'])});return}
+  if(HAZARD.test(text)){later(()=>{const m=add('bot warn','');m.append('Get everybody out of the house now. Leave the switches alone, and call ');const a=el('a','','911');a.href='tel:911';m.append(a,' from outside. The heat can wait.');const ai=SiteConsent.bot(text);if(ai)add('bot',ai);setChips(['Everybody\'s safe, keep going'])});return}
+  if(SiteConsent.bot(text)){later(()=>{add('bot',SiteConsent.bot(text));if(want==='done')setChips(['See the ballpark estimate','Start over']);else next('')});return}
   if(/^start over/i.test(text)){restart();return}
   const got=parse(text);
   if(want==='done'){if(!Object.keys(got).length){later(()=>{add('bot',`That one's written down as ${S.code}. Start over for a new one, or call the shop at ${PHONE}.`);setChips(['See the ballpark estimate','Start over'])});return}got.code=null}
@@ -165,7 +166,8 @@ const chat=(()=>{
   later(()=>next(tip,true))}
  $('sayForm').addEventListener('submit',e=>{e.preventDefault();const v=$('say').value;$('say').value='';user(v)});
  subs.push(slots);slots();
- add('bot','Hi, this is the Clark\'s Heating demo chat. What\'s it doing? Tap one or type it out.');setChips(STEPS[0].opts);
+ /* the chat opens once the AI disclosure above it is showing */
+ SiteConsent.ready.then(()=>{if(!log.children.length){add('bot',SiteConsent.greet('What\'s it doing? Tap one or type it out.'));setChips(STEPS[0].opts)}},()=>{});
  $$('.svc').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.equip;set({equip:k,code:null});calc.load({sys:k});later(()=>next(`${EQ[k]}, got it.`))}));
  return{handoff(p,lead){set({...p,code:null});later(()=>next(lead))}}
 })();
@@ -179,7 +181,7 @@ const chat=(()=>{
   {t:{symptom:'Needs a cleaning',equip:'furnace',urgency:'Just planning'},l:[['You','I\'d like to get my furnace cleaned. Nothing\'s wrong with it.'],['Desk','Easy one. Changed the filter lately? Any new noises?'],['You','New filter last month. No noises.'],['Desk','Okay. Furnace, needs a cleaning, no rush. Want to put it on a request?']]}];
  let run=0,mode='idle',rec=null,found=null,level=0,mic=null;
  const M=m=>{mode=m;ptt.setAttribute('aria-pressed',m==='listen');$('pttIcon').setAttribute('href',m==='listen'||m==='call'?'#i-stop':'#i-mic');$('pttLabel').textContent=m==='listen'?'Stop':m==='call'?'Stop the message':SR?'Start talking':'Play a sample message'};
- const line=(who,text,cls='')=>{$('vLog').querySelector('.v-empty')?.remove();const p=el('p',(who==='Desk'?'desk-l ':'')+cls);const s=el('span','',text);p.append(el('b','',who==='Desk'?'Clark\'s Heating':who),s);vlog.append(p);vlog.scrollTop=vlog.scrollHeight;return s};
+ const line=(who,text,cls='')=>{$('vLog').querySelector('.v-empty')?.remove();const p=el('p',(who==='Desk'?'desk-l ':'')+cls);const s=el('span','',text);p.append(el('b','',who==='Desk'?`Clark\'s Heating ${SiteConsent.t('chat.sender')}`:who),s);vlog.append(p);vlog.scrollTop=vlog.scrollHeight;return s};
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const speak=text=>new Promise(r=>{if(!$('speak').checked||!window.speechSynthesis){r(false);return}const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=1.04;let k;const fin=ok=>{clearTimeout(k);r(ok)};u.onend=()=>fin(true);u.onerror=()=>fin(false);k=setTimeout(()=>fin(false),text.length*95+2500);speechSynthesis.cancel();speechSynthesis.speak(u)});
  const hush=()=>{run++;window.speechSynthesis?.cancel();if(rec){rec.onend=rec.onresult=rec.onerror=null;try{rec.abort()}catch{}rec=null}closeMic();M('idle')};
@@ -197,6 +199,7 @@ const chat=(()=>{
    r=bits?`Okay. I wrote down ${bits}.`:'Got it, I wrote that down.';
    if(p.symptom==='No heat')r+=' Check the red switch by the cellar stairs while you wait.';if(p.symptom==='Leaking')r+=' If you can reach it safely, shut off the water feeding it.';
    r+=!p.equip?' Is it a boiler, a furnace, a water heater or an oil tank?':!p.urgency?' How soon do you need us?':!p.window?' What time of day works?':' Want to put it on a request?'}
+  r=SiteConsent.answer(text,r);
   M('call');mode='reply';status('Replying…');line('Desk',r);await speak(r);if(id===run)finish(p)}
  function listen(){hush();const id=run;let final='',out=null;vlog.replaceChildren();$('vSend').hidden=true;rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=false;M('listen');status('Go ahead. What\'s wrong?');
   rec.onaudiostart=()=>openMic(id);

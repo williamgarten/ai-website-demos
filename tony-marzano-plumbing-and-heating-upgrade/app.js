@@ -1,8 +1,8 @@
-/* Tony Marzano Plumbing & Heating: booking and chat preview. Runs in this tab only; no network calls, nothing stored. */
+/* Tony Marzano Plumbing & Heating: booking and chat preview. Runs in this tab only; nothing is sent. ../consent/consent.js supplies the consent wording and keeps demo requests in this browser. */
 (() => {
 'use strict';
 const SITE = {
- "hello": "Hi, you've reached Tony Marzano Plumbing & Heating. What's happening at the house?",
+ "hello": "What's happening at the house?",
  "fallback": "Thanks. Which part of the house is it in, and is water running right now?",
  "after": "The phone is answered 24/7, holidays included.",
  "chips": [
@@ -128,7 +128,7 @@ const checkPerson = f => {
   const a = flag(n, n.value.trim() ? '' : 'Add your name.');
   const b = flag(p, digits(p.value).length === 10 ? '' : 'Add a 10-digit number.');
   if (!a) n.focus(); else if (!b) p.focus();
-  return a && b;
+  return SiteConsent.submit(f, a && b);
 };
 
 /* Tabs: click, arrow keys, Home and End */
@@ -222,15 +222,15 @@ SITE.chips.forEach(([q, a, wantsCall]) => {
   b.addEventListener('click', () => { say('you', q); say('us', a); if (wantsCall) { heard.push(q); offer(); } b.remove(); askIn.focus(); });
   quick.append(b);
 });
-$$('[data-chat]').forEach(b => b.addEventListener('click', () => { if (!log.children.length) say('us', SITE.hello); chat.showModal(); askIn.focus(); }));
+$$('[data-chat]').forEach(b => b.addEventListener('click', () => { if (!log.children.length) say('us', SiteConsent.greet(SITE.hello)); chat.showModal(); askIn.focus(); }));
 $('#ask').addEventListener('submit', ev => {
   ev.preventDefault(); const t = askIn.value.trim(); if (!t) return;
-  askIn.value = ''; say('you', t); heard.push(t); say('us', answer(t)); offer();
+  askIn.value = ''; say('you', t); heard.push(t); say('us', SiteConsent.answer(t, answer(t))); offer();
 });
 cap.addEventListener('submit', ev => {
   ev.preventDefault(); if (!checkPerson(cap)) return;
   taken = true; cap.hidden = true;
-  say('us', `Thanks, ${cap.elements.name.value.trim()}. The office would see: ${heard.join(' / ')}. Call back ${pretty(cap.elements.phone.value)}. ${SITE.after}`);
+  say('us', `Thanks, ${cap.elements.name.value.trim()}. The office would see: ${heard.join(' / ')}. Phone: ${pretty(cap.elements.phone.value)}. ${SITE.after}`);
   say('us', `This is a preview, so nothing was sent. To reach us now, call ${SITE.phone}.`);
   askIn.focus();
 });

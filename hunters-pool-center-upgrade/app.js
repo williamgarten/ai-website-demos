@@ -1,5 +1,5 @@
 /* Hunter's Pool Center: booking, chat and page features.
-   Everything runs in this tab. No network calls, and nothing is stored. */
+   Everything runs in this tab. Nothing is sent. ../consent/consent.js supplies the consent wording and keeps demo requests in this browser. */
 (() => {
 'use strict';
 const SITE = {
@@ -20,7 +20,7 @@ const SITE = {
   "When are you open?",
   "Do you sell spas?"
  ],
- "hello": "Hi, this is Hunter's Pool Center in Wallingford. What does your pool need?",
+ "hello": "What does your pool need?",
  "fallback": "I don't have that answer here, but the store will. Call (203) 269-2183, or leave your number.",
  "askNumber": "Leave your name and number and the store can call you back.",
  "afterChat": "The store would call during business hours.",
@@ -136,7 +136,7 @@ const checkPerson = f => {
   const a = flag(name, name.value.trim() ? '' : 'Please add your name.');
   const b = flag(phone, digits(phone.value).length === 10 ? '' : 'Please add a 10-digit phone number.');
   if (!a) name.focus(); else if (!b) phone.focus();
-  return a && b;
+  return SiteConsent.submit(f, a && b);
 };
 const checkGroups = scope => {
   let first = null;
@@ -170,7 +170,7 @@ form.addEventListener('submit', ev => {
   if (!checkGroups(form) || !checkPerson(form)) return;
   const who = form.elements.name.value.trim();
   const rows = $$('[data-row]', form).map(b => [b.dataset.row, valueOf(b)]).filter(r => r[1]);
-  rows.push(['Name', who], ['Call back', pretty(form.elements.phone.value)]);
+  rows.push(['Name', who], ['Phone', pretty(form.elements.phone.value)]);
   $('dl', done).replaceChildren(...rows.map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); return d; }));
   $('[data-who]', done).textContent = who.split(/\s+/)[0];
   $('.next', done).textContent = $('input[data-urgent]:checked', form) ? SITE.afterUrgent : SITE.after;
@@ -207,7 +207,7 @@ const answer = text => {
 };
 const offer = () => { if (!left) { cap.hidden = false; log.scrollTop = log.scrollHeight; } };
 const hear = text => {
-  say('you', text); heard.push(text); say('us', answer(text));
+  say('you', text); heard.push(text); say('us', SiteConsent.answer(text, answer(text)));
   const m = text.match(/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
   if (m) cap.elements.phone.value = pretty(m[0]);
   if ((m || heard.length === 3) && !left && cap.hidden) { say('us', SITE.askNumber); offer(); }
@@ -220,7 +220,7 @@ chip('Call me back', () => {
   offer(); cap.elements.name.focus();
 });
 $$('[data-chat]').forEach(b => b.addEventListener('click', () => {
-  if (!log.children.length) say('us', SITE.hello);
+  if (!log.children.length) say('us', SiteConsent.greet(SITE.hello));
   chat.showModal(); askIn.focus({ preventScroll: true });
 }));
 ask.addEventListener('submit', ev => { ev.preventDefault(); const t = askIn.value.trim(); if (!t) return; askIn.value = ''; hear(t); });
@@ -228,7 +228,7 @@ cap.addEventListener('submit', ev => {
   ev.preventDefault();
   if (!checkPerson(cap)) return;
   left = true; cap.hidden = true;
-  say('us', `Thanks, ${cap.elements.name.value.trim()}. We have ${pretty(cap.elements.phone.value)} as the number to call. ${SITE.afterChat}`);
+  say('us', `Thanks, ${cap.elements.name.value.trim()}. We have ${pretty(cap.elements.phone.value)}. ${SITE.afterChat}`);
   say('us', 'This is a preview, so nothing was actually sent.');
   askIn.focus({ preventScroll: true });
 });

@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&amp;display=swap">
 <link rel="stylesheet" href="styles.css">
+<script type="application/json" id="site-consent">{"slug":"ugo-digrazia-ac-and-heating-upgrade","page":"home","business":"Ugo DiGrazia Air Conditioning & Heating","phone":"(860) 296-1281","email":"ugo@ugohvac.com","address":"436 Franklin Ave, Hartford, CT 06114"}</script>
+<script src="../consent/consent.js" defer></script>
 <script src="app.js" defer></script>
 <script type="application/ld+json">
 {
@@ -294,7 +296,7 @@
     <p class="tip" data-today hidden>For today, calling is the fastest way: <a href="tel:+18602961281">(860) 296-1281</a></p>
   </fieldset>
   <fieldset class="step who" hidden>
-    <legend><span class="n" aria-hidden="true">3</span>Who do we call back?</legend>
+    <legend><span class="n" aria-hidden="true">3</span>Who do we get back to?</legend>
     <div class="field f-name">
       <label for="bk-name">Your name</label>
       <input id="bk-name" name="name" type="text" autocomplete="name" aria-describedby="bk-name-err">
@@ -321,7 +323,7 @@
     <div><dt>Problem</dt><dd data-d="problem"></dd></div>
     <div><dt>Time asked for</dt><dd data-d="window"></dd></div>
     <div><dt>Name</dt><dd data-d="name"></dd></div>
-    <div><dt>Callback</dt><dd data-d="phone"></dd></div>
+    <div><dt>Phone</dt><dd data-d="phone"></dd></div>
     <div data-noterow><dt>Note</dt><dd data-d="note"></dd></div>
   </dl>
   <p class="sim">Simulated demo — nothing is sent or booked.</p>
@@ -435,7 +437,7 @@
     <dl>
       <div><dt>Problem</dt><dd data-tk="issue">No heat</dd></div>
       <div><dt>Name</dt><dd data-tk="name">Sample customer</dd></div>
-      <div><dt>Call back</dt><dd data-tk="phone">(860) 555-0142</dd></div>
+      <div><dt>Phone</dt><dd data-tk="phone">(860) 555-0142</dd></div>
       <div><dt>Left at</dt><dd data-tk="time">9:40 PM</dd></div>
     </dl>
     <p class="sim">Simulated demo — no message is sent. Use the chat and this ticket fills in with what you typed.</p>
@@ -462,7 +464,7 @@
   <div class="ft-main"><div class="ft-brand"><img src="https://ugodigraziaheatingandcooling.com/wp-content/uploads/2023/10/ugo-logo.png" loading="lazy" width="740" height="384" alt="Ugo DiGrazia Air Conditioning &amp; Heating" data-fallback="Ugo DiGrazia Air Conditioning &amp; Heating"><p>436 Franklin Ave<br>Hartford, CT 06114<br>License 306632</p></div>
   <div><p class="ft-l">Hours</p><p>Monday to Friday, 8:00 am to 4:30 pm<br>24/7 emergency service available</p></div>
   <div><p class="ft-l">Phone</p><p><a class="ft-tel" href="tel:+18602961281">(860) 296-1281</a></p></div></div>
-  <div class="ft-sub"><p>Demo built for Ugo DiGrazia Air Conditioning &amp; Heating by William Garten</p><p><a href="./owner/">Owner preview</a></p>
+  <div class="ft-sub"><p>Demo built for Ugo DiGrazia Air Conditioning &amp; Heating by William Garten</p><p><a href="./owner/">Owner preview</a><span data-legal> · <a href="./privacy/">Privacy Policy</a> · <a href="./sms-terms/">SMS Terms</a></span></p>
   <p class="note">This is an unofficial upgrade concept. It is not the company's live website, which is at <a href="https://ugodigraziaheatingandcooling.com/" rel="noopener">ugodigraziaheatingandcooling.com</a>.</p></div>
 </div></footer>
 <aside class="dock" aria-label="Call or chat">
@@ -471,8 +473,9 @@
 </aside>
 
 <dialog class="chat" id="chat" aria-labelledby="chat-h">
-  <div class="chat-top"><div><h2 id="chat-h">Chat with us</h2><p>After-hours desk</p></div><button type="button" class="xbtn" data-close aria-label="Close chat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
-  <div class="log" id="log" role="log" aria-label="Conversation" tabindex="0"></div>
+  <div class="chat-top"><div><h2 id="chat-h">Chat with us</h2><p>After-hours assistant</p></div><button type="button" class="xbtn" data-close aria-label="Close chat"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+  <div data-consent-chat></div>
+<div class="log" id="log" role="log" aria-label="Conversation" tabindex="0"></div>
   <div class="quick" id="quick" role="group" aria-label="Common problems"></div>
   <form class="cap" id="cap" novalidate hidden>
     <div class="field f-name">

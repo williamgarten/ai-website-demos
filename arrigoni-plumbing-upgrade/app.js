@@ -1,5 +1,5 @@
 /* Arrigoni Plumbing: booking form and chat preview.
-   Everything runs in this tab. No network calls, and nothing is stored. */
+   Everything runs in this tab. Nothing is sent. ../consent/consent.js supplies the consent wording and keeps demo requests in this browser. */
 (() => {
 'use strict';
 const SITE = {
@@ -13,7 +13,7 @@ const SITE = {
     "Test my water",
     "Do you do commercial work?"
   ],
-  "hello": "Hi, Arrigoni Plumbing here. Is this urgent, or something to schedule?",
+  "hello": "Is this urgent, or something to schedule?",
   "fallback": "Jason or Matt would know better. Call or text (860) 395-7007, or leave your number here.",
   "replies": [
     [
@@ -115,7 +115,7 @@ const checkPerson = f => {
   const a = flag(name, name.value.trim() ? '' : 'Add your name so we know who to ask for.');
   const b = flag(phone, digits(phone.value).length === 10 ? '' : 'Add a 10-digit number we can call back.');
   if (!a) name.focus(); else if (!b) phone.focus();
-  return a && b;
+  return SiteConsent.submit(f, a && b);
 };
 
 /* ---------- Booking form ---------- */
@@ -163,7 +163,7 @@ form.addEventListener('submit', ev => {
   if (!checkPerson(form)) return;
   const rows = $$('[data-row]', form).filter(live).map(e => [e.dataset.row, e.dataset.err ? val(e.dataset.err) : e.dataset.text || e.value]);
   const who = form.elements.name.value.trim();
-  rows.push(['Name', who], ['Call back', pretty(form.elements.phone.value)]);
+  rows.push(['Name', who], ['Phone', pretty(form.elements.phone.value)]);
   const note = form.elements.note && form.elements.note.value.trim();
   if (note) rows.push(['Note', note]);
   $('dl', done).replaceChildren(...rows.filter(r => r[1]).map(([k, v]) => { const d = el('div'); d.append(el('dt', '', k), el('dd', '', v)); return d; }));
@@ -207,7 +207,7 @@ const answer = text => {
 };
 const offerCap = () => { if (!left && cap.hidden) { cap.hidden = false; log.scrollTop = log.scrollHeight; } };
 const hear = text => {
-  say('you', text); heard.push(text); say('us', answer(text));
+  say('you', text); heard.push(text); say('us', SiteConsent.answer(text, answer(text)));
   const m = text.match(/(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/);
   if (m) cap.elements.phone.value = pretty(m[0]);
   if (m || heard.length === 2) { if (!left && cap.hidden) say('us', SITE.askNumber); offerCap(); }
@@ -216,7 +216,7 @@ const chip = (label, fn) => { const b = el('button', '', label); b.type = 'butto
 SITE.quick.forEach(q => chip(q, () => hear(q)));
 chip('Have someone call me', () => { if (left) { say('us', 'We have your number in this chat already.'); return; } say('us', SITE.askNumber); offerCap(); cap.elements.name.focus(); });
 $$('[data-chat]').forEach(b => b.addEventListener('click', () => {
-  if (!log.children.length) say('us', SITE.hello);
+  if (!log.children.length) say('us', SiteConsent.greet(SITE.hello));
   chat.showModal();
   if (b.dataset.chat) hear(b.dataset.chat);
   askIn.focus({ preventScroll: true });

@@ -16,6 +16,8 @@
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
+<script type="application/json" id="site-consent">{"slug":"clarks-heating-v5","page":"owner","business":"Clark's Heating","phone":"(860) 346-1137","email":null,"address":"16 Alsop Ave, Middletown, CT 06457"}</script>
+<script src="../../consent/consent.js" defer></script>
 <script src="owner.js" defer></script>
 </head>
 <body class="own-page">
@@ -65,13 +67,14 @@
         <button role="tab" type="button" id="st0" aria-controls="thread" aria-selected="true"><b>You're on the list</b><small>Right after booking</small></button>
         <button role="tab" type="button" id="st1" aria-controls="thread" aria-selected="false" tabindex="-1"><b>On the way</b><small>Day of the visit</small></button>
         <button role="tab" type="button" id="st2" aria-controls="thread" aria-selected="false" tabindex="-1"><b>Still running right?</b><small>The day after</small></button>
-        <button role="tab" type="button" id="st3" aria-controls="thread" aria-selected="false" tabindex="-1"><b>Fall tune-up</b><small>Next September</small></button>
+        <button role="tab" type="button" id="st3" aria-controls="thread" aria-selected="false" tabindex="-1"><b>Fall tune-up</b><small>Next September, if they opted in</small></button>
       </div>
       <div class="phone"><div class="ph-top"><b>Clark's Heating</b><small>Sample texts</small></div><div class="thread" id="thread" role="tabpanel" aria-labelledby="st0" tabindex="0"><div class="step"><time>Right after booking</time><p class="sms in">Clark's Heating: you're down for Thursday morning, boiler, no heat upstairs. Need to change it? Reply here or call (860)&nbsp;346&#8209;1137.</p></div><div class="step"><time>Day of the visit</time><p class="sms in">Clark's Heating: heading to you now, about 25 minutes out. If you can, clear a few feet around the boiler.</p></div><div class="step"><time>The day after</time><p class="sms in">Clark's Heating: checking in on that boiler. Heat holding steady? If anything's off, or anything wasn't clear, tell us.</p></div><div class="step"><time>Next September</time><p class="sms in">Clark's Heating: cold weather's coming. Want the boiler cleaned before you need it? Reply YES and we'll send a couple of times.</p></div></div></div>
     </div>
   </div>
 </div></section>
 
+<section class="sec" id="leads" aria-labelledby="h-leads"><div class="wrap"><div data-consent-owner></div></div></section>
 <section class="sec" aria-labelledby="h-real"><div class="wrap">
   <div class="head"><h2 id="h-real">What's real and what's pretend.</h2></div>
   <div class="duo real">
@@ -83,7 +86,7 @@
 
 <footer class="foot"><div class="wrap">
   <div class="f-main"><p class="brand"><img src="../assets/logo-mark.svg" width="68" height="68" alt="Clark's Heating"><span aria-hidden="true">Clark's<br>Heating</span></p><a class="f-call" href="tel:+18603461137">(860) 346-1137</a></div>
-  <div class="f-sub"><p>Demo built for Clark's Heating by William Garten</p><a href="../">Back to the customer site</a></div>
+  <div class="f-sub"><p>Demo built for Clark's Heating by William Garten</p><a href="../">Back to the customer site</a><span data-legal> · <a href="../privacy/">Privacy Policy</a> · <a href="../sms-terms/">SMS Terms</a></span></div>
 </div></footer>
 </body>
 </html>

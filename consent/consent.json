@@ -1,0 +1,218 @@
+{
+  "version": "2027-01-01.1",
+  "linkText": {
+    "privacy": "Privacy Policy",
+    "sms": "SMS Terms"
+  },
+  "placeholders": {
+    "email": "[email address]",
+    "address": "[mailing address]"
+  },
+  "demo": {
+    "label": "Demo – submissions aren't sent",
+    "stored": "Demo requests stay in this browser only."
+  },
+  "form": {
+    "preferenceLabel": "How should we reach you about this request?",
+    "preferenceOptions": ["Text", "Call", "Email"],
+    "phoneNote": "[Business] will use this number to respond to your request. If you choose Text, msg & data rates may apply. Reply STOP to opt out or HELP for help.",
+    "emailLabel": "Email (optional)",
+    "emailLabelRequired": "Email (required)",
+    "smsMarketing": "Yes, send me text offers and maintenance reminders from [Business] at the number above. Texts may be sent using automated technology, including an AI assistant. Consent is not a condition of any purchase or service. Up to 4 msgs/month. Msg & data rates may apply. Reply STOP to cancel, HELP for help. See our Privacy Policy and SMS Terms.",
+    "newsletter": "Email me [Business]'s newsletter with seasonal home tips and offers. Unsubscribe anytime with the link in every email. See our Privacy Policy.",
+    "submitNotice": "By submitting, you agree that [Business] may contact you about this request by the method you chose. [Business] sends all messages from this site. We don't sell your personal information or share your mobile number with third parties for their marketing. Privacy Policy",
+    "summaryLabel": "Reach you by",
+    "errors": {
+      "preference": "Pick Text, Call or Email.",
+      "emailMissing": "Add your email so we can reach you that way.",
+      "emailForNewsletter": "Add your email to get the newsletter, or uncheck that box.",
+      "emailInvalid": "Check the email address. It should look like name@example.com."
+    }
+  },
+  "chat": {
+    "disclosure": "You're chatting with [Business]'s AI assistant, not a person. A team member can follow up. Please don't share payment or health details. Emergency? If you smell gas or a CO alarm goes off, leave the home and call 911. If you're in crisis, call or text 988.",
+    "greeting": "Hi, I'm [Business]'s AI assistant.",
+    "botReply": "I'm an AI assistant for [Business], not a person. A team member can follow up if you leave your details, or you can call {phone}.",
+    "sender": "AI assistant"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "effective": "January 1, 2027",
+    "demoNote": "This is a demo website. Forms and chat on it aren't connected to [Business], and nothing you enter is sent anywhere. Demo requests stay in this browser until you clear them. The policy below shows what the live site would publish. Items in [brackets] are placeholders to confirm before launch.",
+    "intro": "This policy explains what [Business] collects when you use this website, why we collect it, and the choices you have.",
+    "sections": [
+      {
+        "heading": "Who we are",
+        "facts": [
+          ["Business", "[Business]"],
+          ["Phone", "{phone}"],
+          ["Email", "{email}"],
+          ["Mail", "{address}"]
+        ]
+      },
+      {
+        "heading": "What we collect",
+        "list": [
+          "Your name",
+          "Your phone number",
+          "Your email address, if you give it",
+          "Your contact preference (text, call or email) and your choices about marketing texts and the newsletter",
+          "What you tell us about the job",
+          "Chat transcripts",
+          "Basic device and IP data, such as your IP address, browser type and the page you used"
+        ],
+        "after": ["We don't ask for health information, payment details or your precise location. Please don't put them in a form or the chat."]
+      },
+      {
+        "heading": "Why we collect it",
+        "list": [
+          "To answer your request and schedule or carry out work",
+          "To contact you by the method you chose",
+          "To send marketing texts or the newsletter, only if you checked the box for them",
+          "To keep a record of the consent you gave",
+          "To keep the site working and secure"
+        ]
+      },
+      {
+        "heading": "Vendors who help us",
+        "text": ["These vendors handle information for us so we can run the site and reply to you. They may use it only to provide that service."],
+        "list": [
+          "Website host: serves the site and logs basic device and IP data",
+          "SMS provider: sends and receives our text messages",
+          "Email provider: sends our replies and the newsletter",
+          "AI chat provider: runs the AI assistant and processes chat transcripts"
+        ]
+      },
+      {
+        "heading": "No sale of personal data",
+        "text": [
+          "We do not sell personal data.",
+          "Mobile numbers and SMS opt-in data are not shared with third parties or affiliates for marketing."
+        ]
+      },
+      {
+        "heading": "How long we keep it",
+        "list": [
+          "Requests and chat transcripts: as long as we need them to answer you, do the work and meet tax, warranty and legal record requirements. Then we delete them.",
+          "Consent records: 5 years.",
+          "Marketing lists: until you opt out. We then keep only what we need to honor the opt-out.",
+          "Device and IP logs: only as long as we need them for security and troubleshooting."
+        ]
+      },
+      {
+        "heading": "Your Connecticut privacy rights",
+        "text": ["If you live in Connecticut, you can ask us to:"],
+        "list": [
+          "Confirm whether we have your personal data and give you access to it",
+          "Correct it",
+          "Delete it",
+          "Give you a portable copy of it",
+          "Opt you out of targeted advertising, the sale of personal data, and profiling"
+        ],
+        "after": [
+          "To make a request, call {phone} or email {email}. We will respond within 45 days. We may need to confirm who you are first.",
+          "If we turn down a request, you can appeal by contacting us the same way. You can also contact the Connecticut Attorney General."
+        ]
+      },
+      {
+        "heading": "Children",
+        "text": ["This site is not aimed at children under 13, and we don't knowingly collect their information."]
+      },
+      {
+        "heading": "How to unsubscribe",
+        "list": [
+          "Texts: reply STOP to any message. Reply HELP for help. See our SMS Terms.",
+          "Newsletter: use the unsubscribe link in any email.",
+          "Anything else: call {phone} or email {email}."
+        ]
+      },
+      {
+        "heading": "Changes",
+        "text": ["If we change this policy, we will post the new version here with a new effective date."]
+      }
+    ]
+  },
+  "smsTerms": {
+    "title": "SMS Terms",
+    "effective": "January 1, 2027",
+    "demoNote": "This is a demo website, and no texts are sent from it. These terms show what the live site would publish. Items in [brackets] are placeholders to confirm before launch.",
+    "intro": "These terms cover the text messages [Business] sends.",
+    "sections": [
+      {
+        "heading": "Program name",
+        "text": ["[Business] Text Messages"]
+      },
+      {
+        "heading": "Messages you may get, and how often",
+        "list": [
+          "Replies about your request, if you chose Text. The number of messages depends on your request.",
+          "Offers and maintenance reminders, only if you checked the box for them. Up to 4 msgs/month."
+        ],
+        "after": ["Texts may be sent using automated technology, including an AI assistant. Consent is not a condition of any purchase or service."]
+      },
+      {
+        "heading": "Cost",
+        "text": ["Msg & data rates may apply. Check your mobile plan for details."]
+      },
+      {
+        "heading": "How to get help",
+        "text": ["Reply HELP to any message, call {phone} or email {email}."]
+      },
+      {
+        "heading": "How to stop",
+        "text": ["Reply STOP to any message. QUIT, END, REVOKE, OPT OUT, CANCEL and UNSUBSCRIBE work too. You may get one last text confirming that you opted out."]
+      },
+      {
+        "heading": "Carriers",
+        "text": ["Mobile carriers are not liable for delayed or undelivered messages."]
+      },
+      {
+        "heading": "Privacy",
+        "text": ["Mobile numbers and SMS opt-in data are not shared with third parties or affiliates for marketing. Read our Privacy Policy."]
+      }
+    ]
+  },
+  "owner": {
+    "title": "Compliant lead capture",
+    "intro": "Every form and the chat ask how the customer wants to be reached, and keep marketing texts and the newsletter as separate, unchecked boxes. On the live site, each request would come with:",
+    "points": [
+      ["A consent log", "Timestamp, checkbox states, consent text version, page URL, IP address and user agent for every request, kept 5 years."],
+      ["Opt-outs honored", "STOP, QUIT, END, REVOKE, OPT OUT, CANCEL and UNSUBSCRIBE honored within 10 business days."],
+      ["Quiet hours", "Marketing texts sent only 9 a.m.–8 p.m. ET."],
+      ["Carrier registration", "10DLC registration in your business's name ([Business])."]
+    ],
+    "leadsTitle": "Leads",
+    "leadsIntro": "Requests you submit on the demo site in this browser show up here. The rest are simulated samples, not real people.",
+    "sampleTag": "Simulated sample",
+    "browserTag": "Captured in this browser",
+    "empty": "No demo requests in this browser yet. Submit the form or chat on the customer site, then come back.",
+    "clear": "Clear my demo requests",
+    "labels": {
+      "phone": "Phone",
+      "email": "Email",
+      "noEmail": "Not given",
+      "preference": "Prefers",
+      "sms": "Marketing texts",
+      "newsletter": "Newsletter",
+      "yes": "Opted in",
+      "no": "Not opted in",
+      "log": "Consent log",
+      "time": "Timestamp",
+      "boxes": "Checkboxes",
+      "checked": "checked",
+      "unchecked": "unchecked",
+      "version": "Consent text version",
+      "url": "URL",
+      "ip": "IP",
+      "agent": "User agent"
+    },
+    "ipNote": "not collected in this demo",
+    "sampleAgent": "simulated, no real device",
+    "samples": [
+      { "name": "Sample customer A", "phone": "(860) 555-0101", "email": "", "preference": "Text", "sms": true, "newsletter": false, "hoursAgo": 1 },
+      { "name": "Sample customer B", "phone": "(860) 555-0102", "email": "", "preference": "Call", "sms": false, "newsletter": false, "hoursAgo": 3 },
+      { "name": "Sample customer C", "phone": "(860) 555-0103", "email": "sample.c@example.com", "preference": "Email", "sms": false, "newsletter": true, "hoursAgo": 6 },
+      { "name": "Sample customer D", "phone": "(860) 555-0104", "email": "sample.d@example.com", "preference": "Text", "sms": true, "newsletter": true, "hoursAgo": 9 }
+    ]
+  }
+}
